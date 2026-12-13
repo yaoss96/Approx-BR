@@ -1,5 +1,11 @@
 # Approx-RL — reproduction package
 
+> This file documents the pipeline of the conference version (Approx-RL, CPU
+> only, `run_all.sh`), on which the journal version (Approx-LE) builds. The
+> journal version adds a GPU for the PPO updates and the exhaustive error
+> evaluation; its runs, results and job scripts are described in the
+> repository's root `README.md` and in `tools_tcad/README.md`.
+
 Everything the paper reports is produced by the scripts in this directory from
 open-source tools only. No step needs a commercial EDA licence.
 
