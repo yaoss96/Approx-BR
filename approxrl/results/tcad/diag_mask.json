@@ -1,0 +1,146 @@
+[
+ {
+  "eps": 0.0005,
+  "netlist": "rule_t13_k16_AP42-Ahma_K0.v",
+  "t": 13,
+  "k": 16,
+  "cell": "AP42-Ahma",
+  "adp": 872.888384958198,
+  "MRED": 0.00048718885504968573,
+  "n_actions": 126,
+  "blocked": 1,
+  "first_blocked": {
+   "step": 10,
+   "col": 12
+  },
+  "proxy_MRED": 0.0034326685793795667,
+  "limit": 0.00075,
+  "kappa": 71.27403654476592
+ },
+ {
+  "eps": 0.001,
+  "netlist": "rule_t15_k16_AP42-Ranjbar1_K0.v",
+  "t": 15,
+  "k": 16,
+  "cell": "AP42-Ranjbar1",
+  "adp": 787.300657863291,
+  "MRED": 0.000853144647578798,
+  "n_actions": 115,
+  "blocked": 1,
+  "first_blocked": {
+   "step": 11,
+   "col": 13
+  },
+  "proxy_MRED": 0.00448627011273119,
+  "limit": 0.0015,
+  "kappa": 71.27403654476592
+ },
+ {
+  "eps": 0.002,
+  "netlist": "rule_t15_k18_AP42-Ahma_K0.v",
+  "t": 15,
+  "k": 18,
+  "cell": "AP42-Ahma",
+  "adp": 629.142876162,
+  "MRED": 0.0015458384563862202,
+  "n_actions": 104,
+  "blocked": 1,
+  "first_blocked": {
+   "step": 12,
+   "col": 14
+  },
+  "proxy_MRED": 0.013560838158050013,
+  "limit": 0.003,
+  "kappa": 71.27403654476592
+ },
+ {
+  "eps": 0.005,
+  "netlist": "rule_t17_k20_AP42-Ahma_K0.v",
+  "t": 17,
+  "k": 20,
+  "cell": "AP42-Ahma",
+  "adp": 429.240588586527,
+  "MRED": 0.0043647833933785135,
+  "n_actions": 80,
+  "blocked": 1,
+  "first_blocked": {
+   "step": 13,
+   "col": 15
+  },
+  "proxy_MRED": 0.04866956022102509,
+  "limit": 0.0075,
+  "kappa": 71.27403654476592
+ },
+ {
+  "eps": 0.01,
+  "netlist": "rule_t18_k22_AP42-Akbar2_K0.v",
+  "t": 18,
+  "k": 22,
+  "cell": "AP42-Akbar2",
+  "adp": 322.34057810375197,
+  "MRED": 0.00967960526796277,
+  "n_actions": 68,
+  "blocked": 1,
+  "first_blocked": {
+   "step": 14,
+   "col": 16
+  },
+  "proxy_MRED": 0.1392113177967904,
+  "limit": 0.015,
+  "kappa": 71.27403654476592
+ },
+ {
+  "eps": 0.02,
+  "netlist": "rule_t20_k22_AP42-Ranjbar1_K0.v",
+  "t": 20,
+  "k": 22,
+  "cell": "AP42-Ranjbar1",
+  "adp": 249.820954539501,
+  "MRED": 0.014179490271346355,
+  "n_actions": 58,
+  "blocked": 1,
+  "first_blocked": {
+   "step": 15,
+   "col": 17
+  },
+  "proxy_MRED": 0.1598755027089771,
+  "limit": 0.03,
+  "kappa": 71.27403654476592
+ },
+ {
+  "eps": 0.05,
+  "netlist": "rule_t20_k24_AP42-Ahma_K0.v",
+  "t": 20,
+  "k": 24,
+  "cell": "AP42-Ahma",
+  "adp": 187.226383112952,
+  "MRED": 0.029349249722671802,
+  "n_actions": 53,
+  "blocked": 1,
+  "first_blocked": {
+   "step": 17,
+   "col": 19
+  },
+  "proxy_MRED": 0.5002907594202629,
+  "limit": 0.07500000000000001,
+  "kappa": 71.27403654476592
+ },
+ {
+  "eps": 0.1,
+  "netlist": "rule_t20_k24_AP42-Akbar1.v",
+  "t": 20,
+  "k": 24,
+  "cell": "AP42-Akbar1",
+  "adp": 182.23653844589998,
+  "MRED": 0.07038510598933471,
+  "n_actions": 53,
+  "blocked": 1,
+  "first_blocked": {
+   "step": 20,
+   "col": 20
+  },
+  "proxy_MRED": 0.7776258727154001,
+  "limit": 0.15000000000000002,
+  "kappa": 71.27403654476592
+ }
+]

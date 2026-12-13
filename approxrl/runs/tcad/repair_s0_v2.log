@@ -1,0 +1,6 @@
+  [ADP eps=2.33e-03] repaired with candidate 1: exh MRED 0.2075% ADP 976 -> 1055 (81s)
+  [ADP eps=4.61e-03] repaired with candidate 1: exh MRED 0.4498% ADP 956 -> 928 (74s)
+  [ADP eps=2.15e-02] repaired with candidate 1: exh MRED 2.1187% ADP 563 -> 587 (81s)
+  [ADP eps=4.25e-02] repaired with candidate 1: exh MRED 4.1298% ADP 470 -> 451 (99s)
+  [ADP eps=7.10e-02] repaired with candidate 1: exh MRED 6.2105% ADP 391 -> 374 (79s)
+done in 418s

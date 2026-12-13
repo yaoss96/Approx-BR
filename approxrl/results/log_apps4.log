@@ -1,0 +1,13 @@
+image (600, 512), 307200 pixels
+  APPROX-RL($\epsilon$=0.2\%)  blend= 62.84dB blur= 57.53dB gemm=1.388e-05
+  APPROX-RL($\epsilon$=1\%)    blend= 60.83dB blur= 52.95dB gemm=9.268e-05
+  eps=0.05: no feasible design
+  BAM(HOR=0,VER=8)             blend= 71.87dB blur= 71.97dB
+  BAM(HOR=0,VER=14)            blend= 59.23dB blur= 59.02dB
+  IterLM                       blend= 54.31dB blur= 66.58dB
+  DRUM(k=8)                    blend= 53.66dB blur= 57.65dB
+  SSM(m=8)                     blend= 48.16dB blur= 40.37dB
+  BAM(HOR=0,VER=20)            blend= 52.34dB blur= 35.12dB
+  DRUM(k=5)                    blend= 39.38dB blur= 36.11dB
+  ALM_SOA                      blend= 34.30dB blur= 38.73dB
+wrote 10 rows to /mnt/c/Users/75416/Desktop/Approx-RL/approxrl/results/apps.json

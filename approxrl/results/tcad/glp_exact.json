@@ -1,0 +1,82 @@
+{
+ "greedy EX4:2": {
+  "vectorless": {
+   "internal": 0.01041816,
+   "switching": 0.008805913,
+   "leakage": 5.018594e-05,
+   "total": 0.01927426
+  },
+  "zero": {
+   "internal": 0.0007739562,
+   "switching": 0.0007058466,
+   "leakage": 5.010911e-05,
+   "total": 0.001529912
+  },
+  "delay": {
+   "internal": 0.001244172,
+   "switching": 0.001084493,
+   "leakage": 5.010877e-05,
+   "total": 0.002378773
+  }
+ },
+ "greedy EX3:2": {
+  "vectorless": {
+   "internal": 0.008425182,
+   "switching": 0.007303537,
+   "leakage": 3.767594e-05,
+   "total": 0.0157664
+  },
+  "zero": {
+   "internal": 0.0006001038,
+   "switching": 0.0005632623,
+   "leakage": 3.763516e-05,
+   "total": 0.001201001
+  },
+  "delay": {
+   "internal": 0.0009497436,
+   "switching": 0.0008635445,
+   "leakage": 3.763571e-05,
+   "total": 0.001850924
+  }
+ },
+ "dadda": {
+  "vectorless": {
+   "internal": 0.007402327,
+   "switching": 0.006233043,
+   "leakage": 3.777771e-05,
+   "total": 0.01367315
+  },
+  "zero": {
+   "internal": 0.0005969026,
+   "switching": 0.0005489335,
+   "leakage": 3.776538e-05,
+   "total": 0.001183601
+  },
+  "delay": {
+   "internal": 0.0009214837,
+   "switching": 0.0008191469,
+   "leakage": 3.776518e-05,
+   "total": 0.001778396
+  }
+ },
+ "wallace": {
+  "vectorless": {
+   "internal": 0.008646924,
+   "switching": 0.007357814,
+   "leakage": 3.910925e-05,
+   "total": 0.01604385
+  },
+  "zero": {
+   "internal": 0.0006087222,
+   "switching": 0.0005608098,
+   "leakage": 3.914195e-05,
+   "total": 0.001208674
+  },
+  "delay": {
+   "internal": 0.0009090588,
+   "switching": 0.0008156603,
+   "leakage": 3.914039e-05,
+   "total": 0.001763859
+  }
+ }
+}

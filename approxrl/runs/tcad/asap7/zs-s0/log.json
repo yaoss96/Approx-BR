@@ -1,0 +1,43 @@
+{
+ "log": [],
+ "archive": {},
+ "kappa_final": 18.594297534089872,
+ "ref": {
+  "area_yosys": 127.51668,
+  "n_gates": 959,
+  "target_ps": 50,
+  "period_ns": 2000.0,
+  "area": 127.51667,
+  "delay": 0.9992696529999999,
+  "wns": 1.000730276423667,
+  "p_internal": 0.001470673,
+  "p_switching": 0.001101321,
+  "p_leakage": 1.107817e-07,
+  "p_total": 0.002572104,
+  "adp": 127.4235385826155,
+  "pdp": 2.5702254715599118,
+  "tag": "asap7_test_dadda"
+ },
+ "ref_kind": "dadda",
+ "nsynth": 0,
+ "cal": {},
+ "cal_state": {
+  "X": [],
+  "Y": {
+   "area": [],
+   "delay": [],
+   "power": []
+  }
+ },
+ "holdout": [],
+ "tm": {
+  "rollout": 0.0,
+  "t1": 0.0,
+  "t2": 0.0,
+  "t3": 0.0,
+  "ppo": 0.0,
+  "dual": 0.0,
+  "calfit": 0.0,
+  "t3_async": 0.0
+ }
+}

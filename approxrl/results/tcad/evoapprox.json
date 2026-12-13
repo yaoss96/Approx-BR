@@ -1,0 +1,348 @@
+{
+ "meta": {
+  "source": "C:/Users/Razer/AppData/Local/Temp/claude/D--0906-------Approx-RL/117b459f-3fe4-4494-932c-d59bcfe75377/scratchpad/tcad/evoapprox"
+ },
+ "rows": [
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_0ZG",
+   "netlist": "mul16u_0ZG.v",
+   "area": 1301.803955,
+   "delay": 1.552122,
+   "power": 0.01153305,
+   "adp": 2020.5585582425101,
+   "pdp": 17.900700632099998
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_34S",
+   "netlist": "mul16u_34S.v",
+   "area": 1888.599976,
+   "delay": 1.824344,
+   "power": 0.02191446,
+   "adp": 3445.456034615744,
+   "pdp": 39.97951361424
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_3BB",
+   "netlist": "mul16u_3BB.v",
+   "area": 1067.724121,
+   "delay": 1.485676,
+   "power": 0.01418838,
+   "adp": 1586.2921011907958,
+   "pdp": 21.07933564488
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_3HJ",
+   "netlist": "mul16u_3HJ.v",
+   "area": 1685.375977,
+   "delay": 1.720117,
+   "power": 0.02726558,
+   "adp": 2899.043869429309,
+   "pdp": 46.89998767286
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_4YJ",
+   "netlist": "mul16u_4YJ.v",
+   "area": 1840.986084,
+   "delay": 1.872174,
+   "power": 0.03014762,
+   "adp": 3446.646280826616,
+   "pdp": 56.44159032588
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_52B",
+   "netlist": "mul16u_52B.v",
+   "area": 1902.697998,
+   "delay": 1.778103,
+   "power": 0.03316209,
+   "adp": 3383.193018337794,
+   "pdp": 58.96561171527
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_5FA",
+   "netlist": "mul16u_5FA.v",
+   "area": 1831.410034,
+   "delay": 1.80806,
+   "power": 0.03189321,
+   "adp": 3311.29922607404,
+   "pdp": 57.664837272599996
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_60L",
+   "netlist": "mul16u_60L.v",
+   "area": 1889.66394,
+   "delay": 1.82868,
+   "power": 0.0215017,
+   "adp": 3455.5906537992,
+   "pdp": 39.319728755999996
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_679",
+   "netlist": "mul16u_679.v",
+   "area": 1652.657959,
+   "delay": 1.717202,
+   "power": 0.02312316,
+   "adp": 2837.9475525107177,
+   "pdp": 39.70713659832
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_6NY",
+   "netlist": "mul16u_6NY.v",
+   "area": 848.274048,
+   "delay": 1.362752,
+   "power": 0.01130798,
+   "adp": 1155.987155460096,
+   "pdp": 15.409972360960001
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_8VH",
+   "netlist": "mul16u_8VH.v",
+   "area": 910.518005,
+   "delay": 1.389379,
+   "power": 0.010844,
+   "adp": 1265.054595268895,
+   "pdp": 15.066425875999998
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_94L",
+   "netlist": "mul16u_94L.v",
+   "area": 1207.640015,
+   "delay": 1.658616,
+   "power": 0.01947074,
+   "adp": 2003.01105111924,
+   "pdp": 32.29448089584
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_A7Z",
+   "netlist": "mul16u_A7Z.v",
+   "area": 1755.599976,
+   "delay": 1.720117,
+   "power": 0.02968516,
+   "adp": 3019.837363917192,
+   "pdp": 51.06194836371999
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_AQ1",
+   "netlist": "mul16u_AQ1.v",
+   "area": 1911.476196,
+   "delay": 1.783863,
+   "power": 0.0333396,
+   "adp": 3409.811661425148,
+   "pdp": 59.473278874799995
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_BMC",
+   "netlist": "mul16u_BMC.v",
+   "area": 1946.322021,
+   "delay": 1.830578,
+   "power": 0.03486778,
+   "adp": 3562.894272558138,
+   "pdp": 63.828190976840006
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_C37",
+   "netlist": "mul16u_C37.v",
+   "area": 1817.578003,
+   "delay": 1.886194,
+   "power": 0.02945444,
+   "adp": 3428.304723790582,
+   "pdp": 55.55678800136
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_CG0",
+   "netlist": "mul16u_CG0.v",
+   "area": 1906.156006,
+   "delay": 1.824344,
+   "power": 0.03078257,
+   "adp": 3477.4842726100637,
+   "pdp": 56.15799688408
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_CK3",
+   "netlist": "mul16u_CK3.v",
+   "area": 1234.23999,
+   "delay": 1.727238,
+   "power": 0.01947052,
+   "adp": 2131.82621184762,
+   "pdp": 33.630222023760005
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_DAE",
+   "netlist": "mul16u_DAE.v",
+   "area": 1705.592041,
+   "delay": 1.6591,
+   "power": 0.02881209,
+   "adp": 2829.7477552231003,
+   "pdp": 47.802138518999996
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_EHF",
+   "netlist": "mul16u_EHF.v",
+   "area": 1614.619995,
+   "delay": 1.71386,
+   "power": 0.02249176,
+   "adp": 2767.2326246307,
+   "pdp": 38.5477277936
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_F6B",
+   "netlist": "mul16u_F6B.v",
+   "area": 1492.526001,
+   "delay": 1.763788,
+   "power": 0.01949813,
+   "adp": 2632.499450251788,
+   "pdp": 34.390567716439996
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_FGL",
+   "netlist": "mul16u_FGL.v",
+   "area": 1876.364014,
+   "delay": 1.867612,
+   "power": 0.03111285,
+   "adp": 3504.319948914568,
+   "pdp": 58.106732014200006
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_FGN",
+   "netlist": "mul16u_FGN.v",
+   "area": 1911.476196,
+   "delay": 1.824344,
+   "power": 0.02881747,
+   "adp": 3487.190129315424,
+   "pdp": 52.572978489680004
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_G9P",
+   "netlist": "mul16u_G9P.v",
+   "area": 2.128,
+   "delay": 0.034578,
+   "power": 2.572296e-06,
+   "adp": 0.073581984,
+   "pdp": 8.894485108799998e-05
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_GPE",
+   "netlist": "mul16u_GPE.v",
+   "area": 335.691986,
+   "delay": 1.17893,
+   "power": 0.002422431,
+   "adp": 395.75735305498,
+   "pdp": 2.8558765788300002
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_GPF",
+   "netlist": "mul16u_GPF.v",
+   "area": 394.743988,
+   "delay": 1.222735,
+   "power": 0.003161482,
+   "adp": 482.66729016717994,
+   "pdp": 3.86565469327
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_GZ7",
+   "netlist": "mul16u_GZ7.v",
+   "area": 1310.315918,
+   "delay": 1.837357,
+   "power": 0.03025348,
+   "adp": 2407.5181241487257,
+   "pdp": 55.58644325235999
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_H6G",
+   "netlist": "mul16u_H6G.v",
+   "area": 113.316002,
+   "delay": 0.608112,
+   "power": 0.0003109255,
+   "adp": 68.90882060822399,
+   "pdp": 0.18907752765599997
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_HF0",
+   "netlist": "mul16u_HF0.v",
+   "area": 1.064,
+   "delay": 0.034578,
+   "power": 1.286148e-06,
+   "adp": 0.036790992,
+   "pdp": 4.447242554399999e-05
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_HGK",
+   "netlist": "mul16u_HGK.v",
+   "area": 194.712006,
+   "delay": 0.655735,
+   "power": 0.0006344267,
+   "adp": 127.67947725440999,
+   "pdp": 0.4160157921245
+  },
+  {
+   "pref": "evoapprox",
+   "eps": 0.0,
+   "name": "mul16u_HGP",
+   "netlist": "mul16u_HGP.v",
+   "area": 127.945999,
+   "delay": 0.476531,
+   "power": 0.0003186831,
+   "adp": 60.970234849469,
+   "pdp": 0.15186237632609997
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+[
+ {
+  "pref": "PDP",
+  "eps": 0.0004999999999999999,
+  "feasible": false,
+  "MRED15": 0.0014824370187664106,
+  "NMED15": 1.0357297263449422e-05,
+  "MRED": 0.0005138182920333639,
+  "NMED": 1.910650615303834e-05,
+  "ER": 0.999406099319458,
+  "MED": 82059.31475925446,
+  "WCE": 48699872,
+  "bias": -8.755262247617275e-06,
+  "K": 0,
+  "cells": 125,
+  "est": {
+   "area": 1209.6808846338977,
+   "delay": 1.0687534530014338,
+   "power": 0.006015455072625882
+  },
+  "area": 1262.702026,
+  "delay": 1.119798,
+  "power": 0.00635,
+  "adp": 1413.971203310748,
+  "pdp": 7.1107173,
+  "n_gates": 1097,
+  "hist": {
+   "A3-3": 21,
+   "A3-6": 4,
+   "AP42-Ranjbar2": 2,
+   "A3-2": 8,
+   "AP42-Ranjbar3": 2,
+   "AP42-Momeni": 1,
+   "AP42-Yang3": 1,
+   "AP42-Akbar1": 2,
+   "A3-1": 6,
+   "A2-1": 2,
+   "AP42-Venka": 3,
+   "AP42-A": 6,
+   "AP42-C": 5,
+   "AP42-Strollo2": 3,
+   "EX4:2": 25,
+   "EX3:2": 25,
+   "EX2:2": 7,
+   "AP42-B": 2,
+   "_dropped": 43
+  },
+  "n_feasible_samples": 1,
+  "first_feasible_sample": 63,
+  "best_sample": 63,
+  "rank": 0,
+  "n_candidates": 1,
+  "query_mult": 1.25,
+  "cost_real": 0.6757868402288595,
+  "netlist": "aprl_PDP_5.000e-04.v",
+  "selected": true,
+  "seconds": 31.76375937461853
+ },
+ {
+  "pref": "PDP",
+  "eps": 0.0005931940393163672,
+  "feasible": false,
+  "n_feasible_samples": 0,
+  "seconds": 20.18605875968933
+ },
+ {
+  "pref": "PDP",
+  "eps": 0.0007037583365609364,
+  "feasible": false,
+  "n_feasible_samples": 0,
+  "seconds": 20.388293743133545
+ },
+ {
+  "pref": "PDP",
+  "eps": 0.0008349305007342988,
+  "feasible": false,
+  "n_feasible_samples": 0,
+  "seconds": 17.29614019393921
+ }
+]

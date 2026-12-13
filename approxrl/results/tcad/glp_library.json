@@ -1,0 +1,925 @@
+{
+ "ALM_SOA|AM-Lib": {
+  "vectorless": {
+   "internal": 0.0009557956,
+   "switching": 0.001053769,
+   "leakage": 1.984328e-05,
+   "total": 0.002029408
+  },
+  "zero": {
+   "internal": 0.0001320444,
+   "switching": 0.0001389895,
+   "leakage": 2.060426e-05,
+   "total": 0.0002916382
+  },
+  "delay": {
+   "internal": 0.0001938617,
+   "switching": 0.0002003014,
+   "leakage": 2.061905e-05,
+   "total": 0.0004147822
+  }
+ },
+ "APP/APP2|AM-Lib": {
+  "vectorless": {
+   "internal": 0.001141212,
+   "switching": 0.0009758833,
+   "leakage": 2.122402e-05,
+   "total": 0.002138319
+  },
+  "zero": {
+   "internal": 0.000252978,
+   "switching": 0.0002090013,
+   "leakage": 2.120752e-05,
+   "total": 0.0004831868
+  },
+  "delay": {
+   "internal": 0.0003427862,
+   "switching": 0.0002858813,
+   "leakage": 2.120766e-05,
+   "total": 0.0006498752
+  }
+ },
+ "APP|AM-Lib": {
+  "vectorless": {
+   "internal": 0.00103904,
+   "switching": 0.0008853416,
+   "leakage": 2.429831e-05,
+   "total": 0.00194868
+  },
+  "zero": {
+   "internal": 0.0002902674,
+   "switching": 0.0002356378,
+   "leakage": 2.420607e-05,
+   "total": 0.0005501112
+  },
+  "delay": {
+   "internal": 0.0003499736,
+   "switching": 0.0002882098,
+   "leakage": 2.420693e-05,
+   "total": 0.0006623904
+  }
+ },
+ "AW|AM-Lib": {
+  "vectorless": {
+   "internal": 0.003096941,
+   "switching": 0.002546277,
+   "leakage": 2.342057e-05,
+   "total": 0.005666639
+  },
+  "zero": {
+   "internal": 0.0004085447,
+   "switching": 0.0003487208,
+   "leakage": 2.335155e-05,
+   "total": 0.0007806171
+  },
+  "delay": {
+   "internal": 0.0006129182,
+   "switching": 0.000511109,
+   "leakage": 2.335225e-05,
+   "total": 0.001147379
+  }
+ },
+ "BAM(HOR=0,VER=8)|AM-Lib": {
+  "vectorless": {
+   "internal": 0.03561404,
+   "switching": 0.03205497,
+   "leakage": 3.554054e-05,
+   "total": 0.06770455
+  },
+  "zero": {
+   "internal": 0.0005491218,
+   "switching": 0.0004965506,
+   "leakage": 3.564774e-05,
+   "total": 0.00108132
+  },
+  "delay": {
+   "internal": 0.002284541,
+   "switching": 0.002015679,
+   "leakage": 3.564632e-05,
+   "total": 0.004335867
+  }
+ },
+ "BAM(HOR=0,VER=12)|AM-Lib": {
+  "vectorless": {
+   "internal": 0.03077771,
+   "switching": 0.02774687,
+   "leakage": 2.90864e-05,
+   "total": 0.05855367
+  },
+  "zero": {
+   "internal": 0.0004470871,
+   "switching": 0.0004038767,
+   "leakage": 2.920432e-05,
+   "total": 0.0008801681
+  },
+  "delay": {
+   "internal": 0.00191095,
+   "switching": 0.001684905,
+   "leakage": 2.920386e-05,
+   "total": 0.003625059
+  }
+ },
+ "BAM(HOR=0,VER=14)|AM-Lib": {
+  "vectorless": {
+   "internal": 0.02562825,
+   "switching": 0.02312449,
+   "leakage": 2.485325e-05,
+   "total": 0.04877758
+  },
+  "zero": {
+   "internal": 0.0003811701,
+   "switching": 0.0003440221,
+   "leakage": 2.49757e-05,
+   "total": 0.0007501678
+  },
+  "delay": {
+   "internal": 0.001602399,
+   "switching": 0.001412319,
+   "leakage": 2.4977e-05,
+   "total": 0.003039696
+  }
+ },
+ "BAM(HOR=0,VER=16)|AM-Lib": {
+  "vectorless": {
+   "internal": 0.01730684,
+   "switching": 0.01559915,
+   "leakage": 1.994575e-05,
+   "total": 0.03292594
+  },
+  "zero": {
+   "internal": 0.0003021345,
+   "switching": 0.0002722405,
+   "leakage": 2.009277e-05,
+   "total": 0.0005944677
+  },
+  "delay": {
+   "internal": 0.001197287,
+   "switching": 0.001054274,
+   "leakage": 2.009048e-05,
+   "total": 0.002271651
+  }
+ },
+ "BAM(HOR=0,VER=18)|AM-Lib": {
+  "vectorless": {
+   "internal": 0.009608145,
+   "switching": 0.008638123,
+   "leakage": 1.539972e-05,
+   "total": 0.01826167
+  },
+  "zero": {
+   "internal": 0.0002272852,
+   "switching": 0.0002043814,
+   "leakage": 1.552863e-05,
+   "total": 0.0004471952
+  },
+  "delay": {
+   "internal": 0.0007959275,
+   "switching": 0.0007006258,
+   "leakage": 1.552872e-05,
+   "total": 0.001512082
+  }
+ },
+ "BAM(HOR=0,VER=20)|AM-Lib": {
+  "vectorless": {
+   "internal": 0.004745798,
+   "switching": 0.00425004,
+   "leakage": 1.152215e-05,
+   "total": 0.009007361
+  },
+  "zero": {
+   "internal": 0.0001621772,
+   "switching": 0.0001454983,
+   "leakage": 1.16341e-05,
+   "total": 0.0003193096
+  },
+  "delay": {
+   "internal": 0.0005016038,
+   "switching": 0.0004412289,
+   "leakage": 1.163526e-05,
+   "total": 0.0009544679
+  }
+ },
+ "DRUM(k=4)|AM-Lib": {
+  "vectorless": {
+   "internal": 0.001473351,
+   "switching": 0.001518319,
+   "leakage": 1.284175e-05,
+   "total": 0.003004512
+  },
+  "zero": {
+   "internal": 0.0001550327,
+   "switching": 0.0001605427,
+   "leakage": 1.301055e-05,
+   "total": 0.0003285859
+  },
+  "delay": {
+   "internal": 0.0003835676,
+   "switching": 0.0003648837,
+   "leakage": 1.297771e-05,
+   "total": 0.0007614289
+  }
+ },
+ "DRUM(k=5)|AM-Lib": {
+  "vectorless": {
+   "internal": 0.002754874,
+   "switching": 0.002311429,
+   "leakage": 1.523798e-05,
+   "total": 0.005081541
+  },
+  "zero": {
+   "internal": 0.0002145661,
+   "switching": 0.0002147642,
+   "leakage": 1.556817e-05,
+   "total": 0.0004448985
+  },
+  "delay": {
+   "internal": 0.0006139891,
+   "switching": 0.0005265318,
+   "leakage": 1.553005e-05,
+   "total": 0.001156051
+  }
+ },
+ "DRUM(k=6)|AM-Lib": {
+  "vectorless": {
+   "internal": 0.004395871,
+   "switching": 0.003277196,
+   "leakage": 1.708017e-05,
+   "total": 0.007690147
+  },
+  "zero": {
+   "internal": 0.0002500059,
+   "switching": 0.0002293582,
+   "leakage": 1.727727e-05,
+   "total": 0.0004966413
+  },
+  "delay": {
+   "internal": 0.0007217684,
+   "switching": 0.0005833241,
+   "leakage": 1.723713e-05,
+   "total": 0.00132233
+  }
+ },
+ "DRUM(k=8)|AM-Lib": {
+  "vectorless": {
+   "internal": 0.007619505,
+   "switching": 0.005670368,
+   "leakage": 2.270788e-05,
+   "total": 0.01331258
+  },
+  "zero": {
+   "internal": 0.0003460543,
+   "switching": 0.000349492,
+   "leakage": 2.28986e-05,
+   "total": 0.000718445
+  },
+  "delay": {
+   "internal": 0.001175293,
+   "switching": 0.0009837751,
+   "leakage": 2.283903e-05,
+   "total": 0.002181907
+  }
+ },
+ "IALM_SL(M1=5,M2=11)|AM-Lib": {
+  "vectorless": {
+   "internal": 0.005192899,
+   "switching": 0.007384808,
+   "leakage": 5.885757e-05,
+   "total": 0.01263656
+  },
+  "zero": {
+   "internal": 0.000480743,
+   "switching": 0.0006014096,
+   "leakage": 6.242903e-05,
+   "total": 0.001144582
+  },
+  "delay": {
+   "internal": 0.001164972,
+   "switching": 0.001461721,
+   "leakage": 6.20196e-05,
+   "total": 0.002688713
+  }
+ },
+ "ImprLM|AM-Lib": {
+  "vectorless": {
+   "internal": 0.00801968,
+   "switching": 0.006044752,
+   "leakage": 5.108929e-05,
+   "total": 0.01411552
+  },
+  "zero": {
+   "internal": 0.0005571748,
+   "switching": 0.0004467251,
+   "leakage": 5.068035e-05,
+   "total": 0.00105458
+  },
+  "delay": {
+   "internal": 0.001253953,
+   "switching": 0.0009850212,
+   "leakage": 5.068693e-05,
+   "total": 0.002289661
+  }
+ },
+ "IterLM|AM-Lib": {
+  "vectorless": {
+   "internal": 0.008086102,
+   "switching": 0.0131444,
+   "leakage": 6.617513e-05,
+   "total": 0.02129668
+  },
+  "zero": {
+   "internal": 0.0005509273,
+   "switching": 0.0008400729,
+   "leakage": 6.797908e-05,
+   "total": 0.001458979
+  },
+  "delay": {
+   "internal": 0.00148161,
+   "switching": 0.002074332,
+   "leakage": 6.754036e-05,
+   "total": 0.003623483
+  }
+ },
+ "LM|AM-Lib": {
+  "vectorless": {
+   "internal": 0.001241096,
+   "switching": 0.0016341,
+   "leakage": 2.389178e-05,
+   "total": 0.002899087
+  },
+  "zero": {
+   "internal": 0.0001842979,
+   "switching": 0.0002579347,
+   "leakage": 2.411129e-05,
+   "total": 0.0004663439
+  },
+  "delay": {
+   "internal": 0.0003212303,
+   "switching": 0.0004204938,
+   "leakage": 2.41088e-05,
+   "total": 0.0007658329
+  }
+ },
+ "R4ABE2(p=8)|AM-Lib": {
+  "vectorless": {
+   "internal": 0.01968197,
+   "switching": 0.01426073,
+   "leakage": 5.510121e-05,
+   "total": 0.0339978
+  },
+  "zero": {
+   "internal": 0.0007816088,
+   "switching": 0.0005689663,
+   "leakage": 5.435693e-05,
+   "total": 0.001404932
+  },
+  "delay": {
+   "internal": 0.001147216,
+   "switching": 0.000836491,
+   "leakage": 5.435192e-05,
+   "total": 0.002038059
+  }
+ },
+ "R4ABE2(p=12)|AM-Lib": {
+  "vectorless": {
+   "internal": 0.01932303,
+   "switching": 0.01401479,
+   "leakage": 5.190746e-05,
+   "total": 0.03338973
+  },
+  "zero": {
+   "internal": 0.0007432587,
+   "switching": 0.0005515382,
+   "leakage": 5.123674e-05,
+   "total": 0.001346034
+  },
+  "delay": {
+   "internal": 0.001071326,
+   "switching": 0.0007900366,
+   "leakage": 5.123241e-05,
+   "total": 0.001912595
+  }
+ },
+ "R4ABE2(p=15)|AM-Lib": {
+  "vectorless": {
+   "internal": 0.01901844,
+   "switching": 0.01381016,
+   "leakage": 4.870502e-05,
+   "total": 0.0328773
+  },
+  "zero": {
+   "internal": 0.0007042851,
+   "switching": 0.0005336774,
+   "leakage": 4.809128e-05,
+   "total": 0.001286054
+  },
+  "delay": {
+   "internal": 0.0009976982,
+   "switching": 0.0007455596,
+   "leakage": 4.808714e-05,
+   "total": 0.001791345
+  }
+ },
+ "R4ACC|AM-Lib": {
+  "vectorless": {
+   "internal": 0.02275993,
+   "switching": 0.01716065,
+   "leakage": 5.91405e-05,
+   "total": 0.03997972
+  },
+  "zero": {
+   "internal": 0.0008317201,
+   "switching": 0.0006003484,
+   "leakage": 5.842556e-05,
+   "total": 0.001490494
+  },
+  "delay": {
+   "internal": 0.00128316,
+   "switching": 0.0009402748,
+   "leakage": 5.841881e-05,
+   "total": 0.002281853
+  }
+ },
+ "R4SA|AM-Lib": {
+  "vectorless": {
+   "internal": 0.02000942,
+   "switching": 0.01449043,
+   "leakage": 5.800846e-05,
+   "total": 0.03455785
+  },
+  "zero": {
+   "internal": 0.0008150875,
+   "switching": 0.0005834317,
+   "leakage": 5.713842e-05,
+   "total": 0.001455658
+  },
+  "delay": {
+   "internal": 0.001217857,
+   "switching": 0.0008806775,
+   "leakage": 5.713315e-05,
+   "total": 0.002155668
+  }
+ },
+ "R8ACC|AM-Lib": {
+  "vectorless": {
+   "internal": 0.01694972,
+   "switching": 0.01430397,
+   "leakage": 8.006363e-05,
+   "total": 0.03133376
+  },
+  "zero": {
+   "internal": 0.001146187,
+   "switching": 0.0009487504,
+   "leakage": 7.731334e-05,
+   "total": 0.002172251
+  },
+  "delay": {
+   "internal": 0.002734931,
+   "switching": 0.002239838,
+   "leakage": 7.730217e-05,
+   "total": 0.005052072
+  }
+ },
+ "R8ATM|AM-Lib": {
+  "vectorless": {
+   "internal": 0.01769128,
+   "switching": 0.01514314,
+   "leakage": 7.471145e-05,
+   "total": 0.03290913
+  },
+  "zero": {
+   "internal": 0.001137571,
+   "switching": 0.0009990701,
+   "leakage": 7.444872e-05,
+   "total": 0.00221109
+  },
+  "delay": {
+   "internal": 0.003620144,
+   "switching": 0.003015207,
+   "leakage": 7.445386e-05,
+   "total": 0.006709805
+  }
+ },
+ "SSM(m=8)|AM-Lib": {
+  "vectorless": {
+   "internal": 0.002450167,
+   "switching": 0.001468107,
+   "leakage": 1.700929e-05,
+   "total": 0.003935284
+  },
+  "zero": {
+   "internal": 0.0002228686,
+   "switching": 0.0002174276,
+   "leakage": 1.636046e-05,
+   "total": 0.0004566567
+  },
+  "delay": {
+   "internal": 0.0004482321,
+   "switching": 0.0003748745,
+   "leakage": 1.635687e-05,
+   "total": 0.0008394635
+  }
+ },
+ "UDM|AM-Lib": {
+  "vectorless": {
+   "internal": 0.01879008,
+   "switching": 0.01632247,
+   "leakage": 4.116956e-05,
+   "total": 0.03515372
+  },
+  "zero": {
+   "internal": 0.0005886611,
+   "switching": 0.0005261377,
+   "leakage": 4.067408e-05,
+   "total": 0.001155473
+  },
+  "delay": {
+   "internal": 0.001410976,
+   "switching": 0.001219106,
+   "leakage": 4.067787e-05,
+   "total": 0.00267076
+  }
+ },
+ "ALM_SOA_W10|MulApprox": {
+  "vectorless": {
+   "internal": 0.006115806,
+   "switching": 0.006565989,
+   "leakage": 2.731461e-05,
+   "total": 0.01270911
+  },
+  "zero": {
+   "internal": 0.0002458702,
+   "switching": 0.0003202685,
+   "leakage": 2.835923e-05,
+   "total": 0.0005944979
+  },
+  "delay": {
+   "internal": 0.0004722404,
+   "switching": 0.0005209745,
+   "leakage": 2.835155e-05,
+   "total": 0.001021566
+  }
+ },
+ "ALM_SOA_W11|MulApprox": {
+  "vectorless": {
+   "internal": 0.005638424,
+   "switching": 0.006028601,
+   "leakage": 2.67728e-05,
+   "total": 0.0116938
+  },
+  "zero": {
+   "internal": 0.0002367947,
+   "switching": 0.0003004991,
+   "leakage": 2.786712e-05,
+   "total": 0.0005651609
+  },
+  "delay": {
+   "internal": 0.0004555972,
+   "switching": 0.0004963598,
+   "leakage": 2.786407e-05,
+   "total": 0.0009798211
+  }
+ },
+ "ALM_SOA_W12|MulApprox": {
+  "vectorless": {
+   "internal": 0.005990462,
+   "switching": 0.006257296,
+   "leakage": 2.671228e-05,
+   "total": 0.01227447
+  },
+  "zero": {
+   "internal": 0.0002325822,
+   "switching": 0.0002892437,
+   "leakage": 2.786892e-05,
+   "total": 0.0005496949
+  },
+  "delay": {
+   "internal": 0.000443715,
+   "switching": 0.0004693472,
+   "leakage": 2.786092e-05,
+   "total": 0.0009409232
+  }
+ },
+ "ALM_SOA_W13|MulApprox": {
+  "vectorless": {
+   "internal": 0.005528643,
+   "switching": 0.005691549,
+   "leakage": 2.640882e-05,
+   "total": 0.0112466
+  },
+  "zero": {
+   "internal": 0.0002266313,
+   "switching": 0.0002758788,
+   "leakage": 2.763632e-05,
+   "total": 0.0005301464
+  },
+  "delay": {
+   "internal": 0.0004403174,
+   "switching": 0.0004547795,
+   "leakage": 2.76274e-05,
+   "total": 0.0009227243
+  }
+ },
+ "DRALM_W4|MulApprox": {
+  "vectorless": {
+   "internal": 0.001839418,
+   "switching": 0.002187468,
+   "leakage": 1.647365e-05,
+   "total": 0.004043359
+  },
+  "zero": {
+   "internal": 0.0001499752,
+   "switching": 0.0002162095,
+   "leakage": 1.684148e-05,
+   "total": 0.0003830262
+  },
+  "delay": {
+   "internal": 0.0002382562,
+   "switching": 0.0003002472,
+   "leakage": 1.684974e-05,
+   "total": 0.0005553531
+  }
+ },
+ "DRALM_W5|MulApprox": {
+  "vectorless": {
+   "internal": 0.002126321,
+   "switching": 0.002554345,
+   "leakage": 1.675032e-05,
+   "total": 0.004697416
+  },
+  "zero": {
+   "internal": 0.0001561709,
+   "switching": 0.0002259742,
+   "leakage": 1.686711e-05,
+   "total": 0.0003990122
+  },
+  "delay": {
+   "internal": 0.0002514962,
+   "switching": 0.0003228295,
+   "leakage": 1.687884e-05,
+   "total": 0.0005912045
+  }
+ },
+ "MITCH_TRUNC_W6_C1|MulApprox": {
+  "vectorless": {
+   "internal": 0.003396486,
+   "switching": 0.003820016,
+   "leakage": 2.103361e-05,
+   "total": 0.007237535
+  },
+  "zero": {
+   "internal": 0.000185894,
+   "switching": 0.0002699118,
+   "leakage": 2.112122e-05,
+   "total": 0.000476927
+  },
+  "delay": {
+   "internal": 0.0003259433,
+   "switching": 0.0004074728,
+   "leakage": 2.113241e-05,
+   "total": 0.0007545485
+  }
+ },
+ "MITCH_TRUNC_W6_C2|MulApprox": {
+  "vectorless": {
+   "internal": 0.00494666,
+   "switching": 0.005570175,
+   "leakage": 2.153765e-05,
+   "total": 0.01053837
+  },
+  "zero": {
+   "internal": 0.0001919893,
+   "switching": 0.0002765382,
+   "leakage": 2.165278e-05,
+   "total": 0.0004901802
+  },
+  "delay": {
+   "internal": 0.0003477436,
+   "switching": 0.0004298949,
+   "leakage": 2.166352e-05,
+   "total": 0.000799302
+  }
+ },
+ "MITCH_TRUNC_W8_C1|MulApprox": {
+  "vectorless": {
+   "internal": 0.004011032,
+   "switching": 0.004576222,
+   "leakage": 2.249557e-05,
+   "total": 0.008609749
+  },
+  "zero": {
+   "internal": 0.0002046191,
+   "switching": 0.0002999343,
+   "leakage": 2.277216e-05,
+   "total": 0.0005273256
+  },
+  "delay": {
+   "internal": 0.0003751253,
+   "switching": 0.0004691661,
+   "leakage": 2.277388e-05,
+   "total": 0.0008670652
+  }
+ },
+ "MITCH_TRUNC_W8_C2|MulApprox": {
+  "vectorless": {
+   "internal": 0.005786543,
+   "switching": 0.006540002,
+   "leakage": 2.305692e-05,
+   "total": 0.0123496
+  },
+  "zero": {
+   "internal": 0.0002118304,
+   "switching": 0.0003074305,
+   "leakage": 2.334588e-05,
+   "total": 0.0005426068
+  },
+  "delay": {
+   "internal": 0.0003973241,
+   "switching": 0.0004912511,
+   "leakage": 2.334924e-05,
+   "total": 0.0009119243
+  }
+ },
+ "TL16_6_4|MulApprox": {
+  "vectorless": {
+   "internal": 0.001022856,
+   "switching": 0.001177896,
+   "leakage": 1.115454e-05,
+   "total": 0.002211906
+  },
+  "zero": {
+   "internal": 9.942003e-05,
+   "switching": 0.0001164754,
+   "leakage": 1.104851e-05,
+   "total": 0.0002269439
+  },
+  "delay": {
+   "internal": 0.0001444319,
+   "switching": 0.0001753856,
+   "leakage": 1.105004e-05,
+   "total": 0.0003308675
+  }
+ },
+ "TL16_7_4|MulApprox": {
+  "vectorless": {
+   "internal": 0.00113248,
+   "switching": 0.001274432,
+   "leakage": 1.040266e-05,
+   "total": 0.002417315
+  },
+  "zero": {
+   "internal": 9.937845e-05,
+   "switching": 0.0001136537,
+   "leakage": 1.034444e-05,
+   "total": 0.0002233766
+  },
+  "delay": {
+   "internal": 0.0001446687,
+   "switching": 0.0001680793,
+   "leakage": 1.034343e-05,
+   "total": 0.0003230915
+  }
+ },
+ "TL16_8_4|MulApprox": {
+  "error": "yosys failed:\nWarning: Driver-driver conflict for \\select [2] between cell Middle.data_o and constant 1'0 in LOD8: Resolved using constant.\nWarning: Found unsupported expression 'SE*SI+D*!SE' in pin attribute of cell 'SDFFRS_X1' - skipping.\nWarning: Found unsupported expression 'SE*SI+D*!SE' in pin "
+ },
+ "R4ABM2p16|MulApprox": {
+  "vectorless": {
+   "internal": 0.009348124,
+   "switching": 0.007601197,
+   "leakage": 3.511585e-05,
+   "total": 0.01698444
+  },
+  "zero": {
+   "internal": 0.0005786343,
+   "switching": 0.00044311,
+   "leakage": 3.505431e-05,
+   "total": 0.001056799
+  },
+  "delay": {
+   "internal": 0.0009397555,
+   "switching": 0.0007422372,
+   "leakage": 3.505363e-05,
+   "total": 0.001717046
+  }
+ },
+ "R4ABM2p20|MulApprox": {
+  "vectorless": {
+   "internal": 0.009290696,
+   "switching": 0.007595527,
+   "leakage": 3.079733e-05,
+   "total": 0.01691702
+  },
+  "zero": {
+   "internal": 0.0005294011,
+   "switching": 0.0004233997,
+   "leakage": 3.070905e-05,
+   "total": 0.0009835099
+  },
+  "delay": {
+   "internal": 0.0008914829,
+   "switching": 0.0007227212,
+   "leakage": 3.070728e-05,
+   "total": 0.001644911
+  }
+ },
+ "LOBO_10_12_6|MulApprox": {
+  "vectorless": {
+   "internal": 0.006388602,
+   "switching": 0.005219492,
+   "leakage": 2.372037e-05,
+   "total": 0.01163181
+  },
+  "zero": {
+   "internal": 0.0004194785,
+   "switching": 0.0003902895,
+   "leakage": 2.333114e-05,
+   "total": 0.0008330991
+  },
+  "delay": {
+   "internal": 0.001065682,
+   "switching": 0.00093073,
+   "leakage": 2.333667e-05,
+   "total": 0.002019749
+  }
+ },
+ "LOBO_10_8_6|MulApprox": {
+  "vectorless": {
+   "internal": 0.006573722,
+   "switching": 0.005378936,
+   "leakage": 2.513476e-05,
+   "total": 0.01197779
+  },
+  "zero": {
+   "internal": 0.0004336257,
+   "switching": 0.0004100628,
+   "leakage": 2.491764e-05,
+   "total": 0.0008686061
+  },
+  "delay": {
+   "internal": 0.001052899,
+   "switching": 0.0009336887,
+   "leakage": 2.492232e-05,
+   "total": 0.00201151
+  }
+ },
+ "LOBO_12_12_8|MulApprox": {
+  "vectorless": {
+   "internal": 0.003883647,
+   "switching": 0.003362802,
+   "leakage": 1.836721e-05,
+   "total": 0.007264817
+  },
+  "zero": {
+   "internal": 0.0003295082,
+   "switching": 0.000318032,
+   "leakage": 1.801937e-05,
+   "total": 0.0006655595
+  },
+  "delay": {
+   "internal": 0.0008351957,
+   "switching": 0.0007448447,
+   "leakage": 1.801851e-05,
+   "total": 0.001598059
+  }
+ },
+ "LOBO_12_8_8|MulApprox": {
+  "vectorless": {
+   "internal": 0.003965596,
+   "switching": 0.003450878,
+   "leakage": 1.992759e-05,
+   "total": 0.007436401
+  },
+  "zero": {
+   "internal": 0.0003459248,
+   "switching": 0.0003382438,
+   "leakage": 1.971947e-05,
+   "total": 0.0007038881
+  },
+  "delay": {
+   "internal": 0.0008323902,
+   "switching": 0.0007554617,
+   "leakage": 1.971951e-05,
+   "total": 0.001607571
+  }
+ },
+ "rad4_16bit|MulApprox": {
+  "vectorless": {
+   "internal": 0.01222615,
+   "switching": 0.0101219,
+   "leakage": 5.070697e-05,
+   "total": 0.02239875
+  },
+  "zero": {
+   "internal": 0.0008057184,
+   "switching": 0.0006048182,
+   "leakage": 5.002135e-05,
+   "total": 0.001460558
+  },
+  "delay": {
+   "internal": 0.001346899,
+   "switching": 0.001047467,
+   "leakage": 5.001836e-05,
+   "total": 0.002444384
+  }
+ }
+}

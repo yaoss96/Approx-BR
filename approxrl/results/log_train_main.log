@@ -1,0 +1,82 @@
+[ref] exact multiplier: area=2180.7 um^2  delay=2.2656 ns  power=19.2743 mW
+[it   1] ep=   32 feas= 0.56 slack=-0.005 cost=0.5061 R=-0.8257 lam=4.98 kap= 43.0 syn=1 cal=1 t=    22s
+[it   2] ep=   64 feas= 0.81 slack=+0.264 cost=0.4675 R=-0.5367 lam=4.32 kap= 55.6 syn=3 cal=3 t=    48s
+[it   3] ep=   96 feas= 0.94 slack=+0.367 cost=0.5288 R=-0.5567 lam=3.63 kap= 67.5 syn=6 cal=6 t=    73s
+[it   4] ep=  128 feas= 1.00 slack=+0.542 cost=0.5510 R=-0.5510 lam=2.84 kap= 69.9 syn=8 cal=8 t=    98s
+[it   5] ep=  160 feas= 1.00 slack=+0.536 cost=0.4575 R=-0.4575 lam=2.04 kap= 74.9 syn=10 cal=10 t=   123s
+[it   6] ep=  192 feas= 1.00 slack=+0.609 cost=0.4416 R=-0.4416 lam=1.40 kap= 73.3 syn=14 cal=14 t=   156s
+[it   7] ep=  224 feas= 1.00 slack=+0.560 cost=0.4794 R=-0.4794 lam=0.94 kap= 81.5 syn=16 cal=16 t=   177s
+[it   8] ep=  256 feas= 0.97 slack=-0.155 cost=0.4596 R=-0.4842 lam=0.61 kap= 83.5 syn=17 cal=17 t=   198s
+[it   9] ep=  288 feas= 1.00 slack=+0.597 cost=0.4502 R=-0.4502 lam=0.40 kap= 88.3 syn=21 cal=21 t=   231s
+[it  10] ep=  320 feas= 1.00 slack=+0.607 cost=0.4666 R=-0.4666 lam=0.21 kap= 94.3 syn=21 cal=21 t=   244s
+[it  11] ep=  352 feas= 1.00 slack=+0.650 cost=0.4653 R=-0.4653 lam=0.12 kap= 95.6 syn=21 cal=21 t=   261s
+[it  12] ep=  384 feas= 0.97 slack=+0.595 cost=0.4070 R=-0.4080 lam=0.08 kap= 96.8 syn=21 cal=21 t=   274s
+[it  13] ep=  416 feas= 1.00 slack=+0.654 cost=0.4131 R=-0.4131 lam=0.04 kap= 97.2 syn=23 cal=23 t=   297s
+[it  14] ep=  449 feas= 1.00 slack=+0.640 cost=0.3613 R=-0.3613 lam=0.04 kap=103.7 syn=23 cal=23 t=   309s
+[it  15] ep=  481 feas= 1.00 slack=+0.676 cost=0.3495 R=-0.3495 lam=0.02 kap=104.1 syn=29 cal=29 t=   343s
+[it  16] ep=  513 feas= 1.00 slack=+0.684 cost=0.4560 R=-0.4560 lam=0.02 kap=102.1 syn=30 cal=30 t=   359s
+[it  17] ep=  545 feas= 1.00 slack=+0.696 cost=0.4346 R=-0.4346 lam=0.01 kap=101.8 syn=34 cal=34 t=   387s
+[it  18] ep=  577 feas= 1.00 slack=+0.684 cost=0.4802 R=-0.4802 lam=0.01 kap=100.6 syn=35 cal=35 t=   406s
+[it  19] ep=  609 feas= 1.00 slack=+0.648 cost=0.4808 R=-0.4808 lam=0.00 kap=105.2 syn=39 cal=39 t=   431s
+[it  20] ep=  641 feas= 1.00 slack=+0.661 cost=0.4546 R=-0.4546 lam=0.00 kap=106.5 syn=43 cal=43 t=   458s
+[it  21] ep=  673 feas= 1.00 slack=+0.672 cost=0.4720 R=-0.4720 lam=0.00 kap=108.6 syn=47 cal=47 t=   484s
+[it  22] ep=  705 feas= 1.00 slack=+0.630 cost=0.4552 R=-0.4552 lam=0.00 kap=117.0 syn=51 cal=51 t=   504s
+[it  23] ep=  737 feas= 1.00 slack=+0.619 cost=0.4552 R=-0.4552 lam=0.00 kap=124.6 syn=51 cal=51 t=   517s
+[it  24] ep=  769 feas= 1.00 slack=+0.653 cost=0.4592 R=-0.4592 lam=0.00 kap=128.1 syn=54 cal=54 t=   535s
+[it  25] ep=  801 feas= 1.00 slack=+0.682 cost=0.4561 R=-0.4561 lam=0.00 kap=133.9 syn=55 cal=55 t=   551s
+[it  26] ep=  833 feas= 1.00 slack=+0.681 cost=0.4558 R=-0.4558 lam=0.00 kap=134.4 syn=57 cal=57 t=   566s
+[it  27] ep=  865 feas= 1.00 slack=+0.693 cost=0.4154 R=-0.4154 lam=0.00 kap=137.5 syn=58 cal=58 t=   577s
+[it  28] ep=  897 feas= 1.00 slack=+0.717 cost=0.4765 R=-0.4765 lam=0.00 kap=136.6 syn=59 cal=59 t=   592s
+[it  29] ep=  930 feas= 1.00 slack=+0.747 cost=0.4759 R=-0.4759 lam=0.00 kap=130.3 syn=61 cal=61 t=   606s
+[it  30] ep=  962 feas= 1.00 slack=+0.689 cost=0.4371 R=-0.4371 lam=0.00 kap=137.5 syn=67 cal=67 t=   629s
+[it  31] ep=  994 feas= 1.00 slack=+0.701 cost=0.4476 R=-0.4476 lam=0.00 kap=139.1 syn=68 cal=68 t=   639s
+[it  32] ep= 1026 feas= 1.00 slack=+0.758 cost=0.4883 R=-0.4883 lam=0.00 kap=133.6 syn=72 cal=72 t=   658s
+[it  33] ep= 1058 feas= 1.00 slack=+0.727 cost=0.4744 R=-0.4744 lam=0.00 kap=136.2 syn=72 cal=72 t=   667s
+[it  34] ep= 1090 feas= 1.00 slack=+0.749 cost=0.4875 R=-0.4875 lam=0.00 kap=136.0 syn=72 cal=72 t=   676s
+[it  35] ep= 1122 feas= 1.00 slack=+0.759 cost=0.4808 R=-0.4808 lam=0.00 kap=133.0 syn=74 cal=74 t=   692s
+[it  36] ep= 1154 feas= 1.00 slack=+0.773 cost=0.4930 R=-0.4930 lam=0.00 kap=126.5 syn=79 cal=79 t=   712s
+[it  37] ep= 1186 feas= 1.00 slack=+0.699 cost=0.4580 R=-0.4580 lam=0.00 kap=129.6 syn=80 cal=80 t=   723s
+[it  38] ep= 1218 feas= 1.00 slack=+0.715 cost=0.4702 R=-0.4702 lam=0.00 kap=133.2 syn=82 cal=82 t=   739s
+[it  39] ep= 1250 feas= 1.00 slack=+0.759 cost=0.4650 R=-0.4650 lam=0.00 kap=127.3 syn=84 cal=84 t=   751s
+[it  40] ep= 1282 feas= 1.00 slack=+0.730 cost=0.4952 R=-0.4952 lam=0.00 kap=125.0 syn=85 cal=85 t=   763s
+[it  41] ep= 1314 feas= 1.00 slack=+0.677 cost=0.4652 R=-0.4652 lam=0.00 kap=134.9 syn=86 cal=86 t=   773s
+[it  42] ep= 1346 feas= 1.00 slack=+0.723 cost=0.5012 R=-0.5012 lam=0.00 kap=132.7 syn=90 cal=90 t=   792s
+[it  43] ep= 1378 feas= 1.00 slack=+0.719 cost=0.4655 R=-0.4655 lam=0.00 kap=136.5 syn=92 cal=92 t=   809s
+[it  44] ep= 1410 feas= 1.00 slack=+0.732 cost=0.5191 R=-0.5191 lam=0.00 kap=134.1 syn=92 cal=92 t=   816s
+[it  45] ep= 1442 feas= 1.00 slack=+0.717 cost=0.4958 R=-0.4958 lam=0.00 kap=136.6 syn=95 cal=95 t=   829s
+[it  46] ep= 1474 feas= 1.00 slack=+0.728 cost=0.5197 R=-0.5197 lam=0.00 kap=136.2 syn=98 cal=98 t=   845s
+[it  47] ep= 1506 feas= 1.00 slack=+0.727 cost=0.5596 R=-0.5596 lam=0.00 kap=136.2 syn=102 cal=102 t=   861s
+[it  48] ep= 1538 feas= 1.00 slack=+0.741 cost=0.5392 R=-0.5392 lam=0.00 kap=133.8 syn=103 cal=103 t=   874s
+[it  49] ep= 1570 feas= 1.00 slack=+0.747 cost=0.5088 R=-0.5088 lam=0.00 kap=129.3 syn=105 cal=105 t=   885s
+[it  50] ep= 1603 feas= 1.00 slack=+0.715 cost=0.4876 R=-0.4876 lam=0.00 kap=130.4 syn=110 cal=110 t=   908s
+[it  51] ep= 1635 feas= 1.00 slack=+0.688 cost=0.4982 R=-0.4982 lam=0.00 kap=133.8 syn=112 cal=112 t=   918s
+[it  52] ep= 1667 feas= 1.00 slack=+0.665 cost=0.4778 R=-0.4778 lam=0.00 kap=137.4 syn=116 cal=116 t=   932s
+[it  53] ep= 1699 feas= 1.00 slack=+0.719 cost=0.4935 R=-0.4935 lam=0.00 kap=133.2 syn=117 cal=117 t=   945s
+[it  54] ep= 1731 feas= 1.00 slack=+0.706 cost=0.4639 R=-0.4639 lam=0.00 kap=136.4 syn=118 cal=118 t=   954s
+[it  55] ep= 1763 feas= 1.00 slack=+0.700 cost=0.4522 R=-0.4522 lam=0.00 kap=136.9 syn=121 cal=121 t=   967s
+[it  56] ep= 1795 feas= 1.00 slack=+0.675 cost=0.4510 R=-0.4510 lam=0.00 kap=138.6 syn=122 cal=122 t=   981s
+[it  57] ep= 1827 feas= 1.00 slack=+0.673 cost=0.4413 R=-0.4413 lam=0.00 kap=139.1 syn=123 cal=123 t=   992s
+[it  58] ep= 1860 feas= 1.00 slack=+0.669 cost=0.4386 R=-0.4386 lam=0.00 kap=138.7 syn=126 cal=126 t=  1007s
+[it  59] ep= 1892 feas= 1.00 slack=+0.657 cost=0.4571 R=-0.4571 lam=0.00 kap=142.4 syn=127 cal=127 t=  1022s
+[it  60] ep= 1924 feas= 1.00 slack=+0.672 cost=0.4545 R=-0.4545 lam=0.00 kap=142.4 syn=129 cal=129 t=  1036s
+[it  61] ep= 1956 feas= 1.00 slack=+0.651 cost=0.4578 R=-0.4578 lam=0.00 kap=141.9 syn=132 cal=132 t=  1056s
+[it  62] ep= 1988 feas= 1.00 slack=+0.648 cost=0.4846 R=-0.4846 lam=0.00 kap=140.2 syn=132 cal=132 t=  1066s
+[it  63] ep= 2020 feas= 1.00 slack=+0.659 cost=0.4702 R=-0.4702 lam=0.00 kap=137.0 syn=133 cal=133 t=  1078s
+[it  64] ep= 2052 feas= 1.00 slack=+0.675 cost=0.4614 R=-0.4614 lam=0.00 kap=135.2 syn=134 cal=134 t=  1093s
+[it  65] ep= 2084 feas= 1.00 slack=+0.668 cost=0.4786 R=-0.4786 lam=0.00 kap=132.0 syn=138 cal=138 t=  1113s
+[it  66] ep= 2116 feas= 1.00 slack=+0.650 cost=0.4454 R=-0.4454 lam=0.00 kap=128.3 syn=143 cal=143 t=  1137s
+[it  67] ep= 2148 feas= 1.00 slack=+0.632 cost=0.4248 R=-0.4248 lam=0.00 kap=131.0 syn=146 cal=146 t=  1153s
+[it  68] ep= 2180 feas= 1.00 slack=+0.559 cost=0.4189 R=-0.4189 lam=0.00 kap=129.1 syn=146 cal=146 t=  1166s
+[it  69] ep= 2212 feas= 1.00 slack=+0.594 cost=0.4374 R=-0.4374 lam=0.00 kap=130.8 syn=148 cal=148 t=  1181s
+[it  70] ep= 2244 feas= 1.00 slack=+0.587 cost=0.4544 R=-0.4544 lam=0.00 kap=132.7 syn=152 cal=152 t=  1205s
+[it  71] ep= 2276 feas= 1.00 slack=+0.600 cost=0.5047 R=-0.5047 lam=0.00 kap=136.8 syn=154 cal=154 t=  1219s
+[it  72] ep= 2308 feas= 1.00 slack=+0.657 cost=0.6531 R=-0.6531 lam=0.00 kap=137.3 syn=156 cal=156 t=  1235s
+[it  73] ep= 2340 feas= 1.00 slack=+0.620 cost=0.5401 R=-0.5401 lam=0.00 kap=140.4 syn=157 cal=157 t=  1247s
+[it  74] ep= 2372 feas= 1.00 slack=+0.668 cost=0.4569 R=-0.4569 lam=0.00 kap=137.6 syn=159 cal=159 t=  1266s
+[it  75] ep= 2404 feas= 1.00 slack=+0.655 cost=0.4707 R=-0.4707 lam=0.00 kap=135.8 syn=161 cal=161 t=  1282s
+[it  76] ep= 2436 feas= 1.00 slack=+0.662 cost=0.5040 R=-0.5040 lam=0.00 kap=132.5 syn=165 cal=165 t=  1304s
+[it  77] ep= 2468 feas= 1.00 slack=+0.631 cost=0.4925 R=-0.4925 lam=0.00 kap=131.1 syn=167 cal=167 t=  1318s
+[it  78] ep= 2500 feas= 1.00 slack=+0.646 cost=0.4544 R=-0.4544 lam=0.00 kap=132.1 syn=169 cal=169 t=  1337s
+[it  79] ep= 2533 feas= 1.00 slack=+0.641 cost=0.4293 R=-0.4293 lam=0.00 kap=134.3 syn=169 cal=169 t=  1347s
+[it  80] ep= 2565 feas= 1.00 slack=+0.642 cost=0.6678 R=-0.6678 lam=0.00 kap=133.2 syn=169 cal=169 t=  1358s
+done in 1358s, 169 synthesis runs

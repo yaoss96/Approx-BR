@@ -1,0 +1,26 @@
+dadda n=8 k= 0 MRED=  0.00000% ADP=  266.1
+dadda n=8 k= 1 MRED=  0.01786% ADP=  265.4
+dadda n=8 k= 2 MRED=  0.07745% ADP=  262.6
+dadda n=8 k= 3 MRED=  0.15330% ADP=  235.1
+dadda n=8 k= 4 MRED=  0.39187% ADP=  234.3
+dadda n=8 k= 5 MRED=  1.04597% ADP=  244.3
+dadda n=8 k= 6 MRED=  2.73744% ADP=  215.5
+dadda n=8 k= 7 MRED=  7.03492% ADP=  180.0
+dadda n=8 k= 8 MRED= 17.71911% ADP=  126.1
+dadda n=8 k= 9 MRED= 37.97850% ADP=   81.1
+dadda n=8 k=10 MRED= 74.76919% ADP=   50.4
+dadda n=8 k=11 MRED=138.99429% ADP=   23.3
+dadda n=8 k=12 MRED=245.78531% ADP=    8.8
+wallace n=8 k= 0 MRED=  0.00000% ADP=  315.0
+wallace n=8 k= 1 MRED=  0.01786% ADP=  314.2
+wallace n=8 k= 2 MRED=  0.07745% ADP=  302.9
+wallace n=8 k= 3 MRED=  0.15330% ADP=  271.6
+wallace n=8 k= 4 MRED=  0.39187% ADP=  273.2
+wallace n=8 k= 5 MRED=  1.04597% ADP=  272.5
+wallace n=8 k= 6 MRED=  2.73744% ADP=  233.6
+wallace n=8 k= 7 MRED=  7.03492% ADP=  169.3
+wallace n=8 k= 8 MRED= 17.71911% ADP=   92.6
+wallace n=8 k= 9 MRED= 37.97850% ADP=   68.2
+wallace n=8 k=10 MRED= 74.76919% ADP=   40.1
+wallace n=8 k=11 MRED=138.99429% ADP=   19.0
+wallace n=8 k=12 MRED=245.78531% ADP=    6.7

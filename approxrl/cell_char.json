@@ -1,0 +1,152 @@
+{
+ "EX2:2": {
+  "area": 2.66,
+  "delay": 0.055611,
+  "power": 4.056908e-06,
+  "n_gates": 2
+ },
+ "EX3:2": {
+  "area": 5.852,
+  "delay": 0.085284,
+  "power": 9.569112e-06,
+  "n_gates": 5
+ },
+ "EX4:2": {
+  "area": 16.757999,
+  "delay": 0.160618,
+  "power": 2.494939e-05,
+  "n_gates": 15
+ },
+ "A2-1": {
+  "area": 2.128,
+  "delay": 0.05118,
+  "power": 2.553886e-06,
+  "n_gates": 2
+ },
+ "A3-1": {
+  "area": 5.586,
+  "delay": 0.072398,
+  "power": 6.973293e-06,
+  "n_gates": 6
+ },
+ "A3-2": {
+  "area": 4.256,
+  "delay": 0.085284,
+  "power": 7.697437e-06,
+  "n_gates": 3
+ },
+ "A3-3": {
+  "area": 4.256,
+  "delay": 0.085284,
+  "power": 7.715847e-06,
+  "n_gates": 3
+ },
+ "A3-4": {
+  "area": 2.394,
+  "delay": 0.083607,
+  "power": 2.297398e-06,
+  "n_gates": 2
+ },
+ "A3-5": {
+  "area": 3.458,
+  "delay": 0.075957,
+  "power": 4.79686e-06,
+  "n_gates": 3
+ },
+ "A3-6": {
+  "area": 2.66,
+  "delay": 0.117259,
+  "power": 4.411007e-06,
+  "n_gates": 2
+ },
+ "AP42-A": {
+  "area": 11.97,
+  "delay": 0.171945,
+  "power": 1.693891e-05,
+  "n_gates": 9
+ },
+ "AP42-B": {
+  "area": 9.044,
+  "delay": 0.141786,
+  "power": 1.174067e-05,
+  "n_gates": 8
+ },
+ "AP42-Yang3": {
+  "area": 7.182,
+  "delay": 0.09587,
+  "power": 1.084925e-05,
+  "n_gates": 6
+ },
+ "AP42-C": {
+  "area": 8.246,
+  "delay": 0.097605,
+  "power": 1.353273e-05,
+  "n_gates": 6
+ },
+ "AP42-D": {
+  "area": 7.182,
+  "delay": 0.107222,
+  "power": 9.122934e-06,
+  "n_gates": 7
+ },
+ "AP42-Strollo2": {
+  "area": 8.246,
+  "delay": 0.140825,
+  "power": 1.108495e-05,
+  "n_gates": 7
+ },
+ "AP42-Momeni": {
+  "area": 5.32,
+  "delay": 0.110179,
+  "power": 6.527552e-06,
+  "n_gates": 5
+ },
+ "AP42-Venka": {
+  "area": 7.182,
+  "delay": 0.070541,
+  "power": 8.479392e-06,
+  "n_gates": 7
+ },
+ "AP42-Akbar1": {
+  "area": 3.99,
+  "delay": 0.056481,
+  "power": 5.969911e-06,
+  "n_gates": 3
+ },
+ "AP42-Akbar2": {
+  "area": 6.916,
+  "delay": 0.063104,
+  "power": 9.074266e-06,
+  "n_gates": 6
+ },
+ "AP42-Sabetz": {
+  "area": 2.66,
+  "delay": 0.051904,
+  "power": 3.231962e-06,
+  "n_gates": 3
+ },
+ "AP42-Ahma": {
+  "area": 3.192,
+  "delay": 0.054881,
+  "power": 3.693677e-06,
+  "n_gates": 4
+ },
+ "AP42-Ranjbar1": {
+  "area": 4.256,
+  "delay": 0.093402,
+  "power": 5.543499e-06,
+  "n_gates": 4
+ },
+ "AP42-Ranjbar2": {
+  "area": 5.32,
+  "delay": 0.08945,
+  "power": 6.963924e-06,
+  "n_gates": 5
+ },
+ "AP42-Ranjbar3": {
+  "area": 5.32,
+  "delay": 0.094175,
+  "power": 7.004487e-06,
+  "n_gates": 5
+ }
+}

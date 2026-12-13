@@ -1,0 +1,17 @@
+--- a/Header/wireConnect.h
++++ b/Header/wireConnect.h
+@@ -23,12 +23,12 @@
+ 	vector<vector<int>> col_oH_pos;
+ 	vector<int> col_oRB_pos;
+ 	int nrb_ls, nac42_ls, nac32_ls, nfs_ls, nhs_ls, nfc_ls, nhc_ls;
+-	struct column_sol_t_()
++	column_sol_t_()
+ 	{
+ 
+ 	}
+ 
+-	struct column_sol_t_(Vars_Column col)
++	column_sol_t_(Vars_Column col)
+ 	{
+ 		int size = col.Probs.size();
+ 		// for this stage

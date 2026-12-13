@@ -1,0 +1,41 @@
+=== apps ===
+Traceback (most recent call last):
+  File "/mnt/c/Users/75416/Desktop/Approx-RL/approxrl/run_apps.py", line 120, in <module>
+    main()
+  File "/mnt/c/Users/75416/Desktop/Approx-RL/approxrl/run_apps.py", line 84, in main
+    NMED=m["NMED"], **quality_from_table(tab))
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/75416/Desktop/Approx-RL/approxrl/run_apps.py", line 34, in quality_from_table
+    Y = apps.second_image(X.shape)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/75416/Desktop/Approx-RL/approxrl/apps.py", line 92, in second_image
+    z = (z - z.min()) / (z.ptp() + 1e-12)
+                         ^^^^^
+AttributeError: 'numpy.ndarray' object has no attribute 'ptp'
+=== ablations ===
+===== ablation ref =====
+[it  30] ep=  900 feas= 1.00 slack=+0.733 cost=0.4953 R=-0.4953 lam=0.00 kap=131.2 syn=52 cal=52 t=   708s
+done in 708s, 52 synthesis runs
+  [ADP eps=1.00e-01] MRED=9.566e-02 area=   621.9 delay=0.7996 pow=2.1126mW adp=497.3 (116s)
+done in 116s
+===== ablation no-cond =====
+[it  30] ep=  900 feas= 1.00 slack=+0.758 cost=0.4455 R=-0.4455 lam=0.00 kap=145.4 syn=55 cal=55 t=   630s
+done in 630s, 55 synthesis runs
+  [ADP eps=1.00e-01] MRED=7.891e-02 area=   471.4 delay=0.7865 pow=2.1340mW adp=370.7 (118s)
+done in 118s
+===== ablation no-42 =====
+[it  30] ep=  900 feas= 1.00 slack=+0.809 cost=0.4486 R=-0.4486 lam=0.00 kap=104.6 syn=55 cal=55 t=   504s
+done in 504s, 55 synthesis runs
+  [ADP eps=1.00e-01] MRED=3.320e-02 area=   555.1 delay=0.6904 pow=1.8489mW adp=383.3 (118s)
+done in 118s
+===== ablation no-mask =====
+[it  30] ep=  900 feas= 0.00 slack=-976.158 cost=0.2915 R=-28.9433 lam=8.00 kap=  9.1 syn=53 cal=53 t=   493s
+done in 493s, 53 synthesis runs
+  [ADP eps=1.00e-01] MRED=5.639e-02 area=  1151.0 delay=0.8834 pow=3.8675mW adp=1016.8 (194s)
+done in 194s
+===== ablation no-drop =====
+[it  30] ep=  900 feas= 0.90 slack=+0.412 cost=0.4545 R=-0.4545 lam=0.00 kap= 61.2 syn=56 cal=56 t=   614s
+done in 614s, 56 synthesis runs
+  [ADP eps=1.00e-01] MRED=6.251e-02 area=   977.6 delay=0.8763 pow=3.0345mW adp=856.7 (149s)
+done in 149s
+ALL_ABLATIONS_DONE

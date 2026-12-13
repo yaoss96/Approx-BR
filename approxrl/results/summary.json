@@ -1,0 +1,75 @@
+{
+ "protocol_P1": {
+  "n_baselines": 20,
+  "rates": {
+   "ADP": {
+    "win": 32,
+    "total": 32,
+    "rate": 1.0
+   },
+   "PDP": {
+    "win": 32,
+    "total": 32,
+    "rate": 1.0
+   },
+   "AREA": {
+    "win": 6,
+    "total": 32,
+    "rate": 0.1875
+   }
+  },
+  "matched_gain": {
+   "adp": [
+    0.5732307171030802,
+    6
+   ],
+   "pdp": [
+    0.6932423415123597,
+    6
+   ]
+  }
+ },
+ "protocol_P2": {
+  "n_baselines": 47,
+  "rates": {
+   "ADP": {
+    "win": 25,
+    "total": 32,
+    "rate": 0.78125
+   },
+   "PDP": {
+    "win": 25,
+    "total": 32,
+    "rate": 0.78125
+   },
+   "AREA": {
+    "win": 1,
+    "total": 32,
+    "rate": 0.03125
+   }
+  },
+  "matched_gain": {
+   "adp": [
+    0.3406307013303499,
+    16
+   ],
+   "pdp": [
+    0.3746167162304486,
+    16
+   ]
+  }
+ },
+ "n_our_points": 52,
+ "env": {
+  "python": "3.12.3",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "numpy": "2.5.2",
+  "scipy": "1.18.0",
+  "torch": "2.13.0+cpu",
+  "cpu_count": 8,
+  "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+  "openroad": "7a370f6036c36729c91e1b589ced5922e45eb2e3",
+  "liberty": "/opt/aprl/pdk/nangate45/lib/NangateOpenCellLibrary_typical.lib",
+  "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+ }
+}

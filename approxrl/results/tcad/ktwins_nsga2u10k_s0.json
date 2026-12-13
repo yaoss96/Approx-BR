@@ -1,0 +1,33 @@
+{
+ "meta": {
+  "seconds": 7.328464984893799
+ },
+ "rows": [
+  {
+   "pref": "ADP",
+   "eps": 0.042546724362580744,
+   "cells": 46,
+   "hist": {
+    "EX3:2": 16,
+    "AP42-Momeni": 1,
+    "A3-4": 7,
+    "AP42-Akbar2": 3,
+    "AP42-Ranjbar3": 2,
+    "AP42-B": 3,
+    "A3-1": 4,
+    "EX2:2": 10,
+    "_dropped": 184
+   },
+   "family": "nsga2u10k",
+   "seed": 0,
+   "K": 0,
+   "twin_of": "nsga2_ADP_4.255e-02.v",
+   "netlist": "nsga2u10k0_nsga2_ADP_4.255e-02_K0.v",
+   "area": 365.218018,
+   "delay": 0.63253,
+   "power": 0.000972173,
+   "adp": 231.01135292554,
+   "pdp": 0.61492858769
+  }
+ ]
+}

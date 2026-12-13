@@ -1,0 +1,75 @@
+# Approx-LE
+
+**Learning to synthesize approximate multipliers under error constraints.**
+
+Code, trained policies, generated designs and measurements of the manuscript
+"Approx-LE: Learning to Synthesize Approximate Multipliers Under Error
+Constraints". Given a mean relative error distance (MRED) budget and an
+area-delay or power-delay preference, one budget-conditioned policy builds the
+compressor tree of a 16x16 approximate multiplier, and every answer is
+verified on all 2^32 operand pairs. An earlier version of this code is at
+https://github.com/yaoss96/Approx-RL.
+
+* a column-wise constrained MDP over exact cells, approximate 2:2, 3:2 and
+  4:2 cells and partial-product truncation;
+* a feasibility mask that simulates the partial design on importance-weighted
+  operand pairs, and Lagrangian PPO with a budget-conditioned multiplier;
+* a three-tier evaluator that synthesizes only a few percent of the training
+  episodes;
+* baselines built in the same environment and measured in the same
+  open-source flow, with exhaustive error and simulated power.
+
+## Layout
+
+```
+approxrl/                implementation: environment, policy, training,
+                         evaluation, baselines, error and power measurement
+approxrl/results/tcad/   measurements of the journal version (exhaustive
+                         error, synthesis, simulated power) of every design
+approxrl/runs/tcad/      trained policies, training logs, generated netlists
+approxrl/tools_tcad/     job scripts as run on our machine (see its README)
+approxrl/opact_orig/     how OPACT was run with its authors' code
+                         (driver and patches only, see its README)
+approxrl/results/*.json, approxrl/runs/{main,abl-*}   the conference version
+```
+
+## Numbers, tables and figure data
+
+```bash
+cd approxrl && python gen_tcad.py
+```
+
+reads `results/tcad/` and `runs/tcad/` and writes every number (as LaTeX
+macros), table and plot data file of the manuscript to `paper/tcad/data/`.
+
+## Running the experiments
+
+The toolchain is that of `approxrl/README.md` (Yosys and ABC, OpenROAD with
+OpenSTA, Verilator, the Nangate45 library), plus PyTorch with a CUDA GPU for
+the PPO updates and the exhaustive error evaluation, and a C compiler for
+`exhaustive.py`. Every run of the manuscript is defined in
+`approxrl/tools_tcad/make_*_jobs.py`: the main policies (simulated mask,
+slack 0.8, three seeds) in `make_s08_jobs.py` for their first 5120 episodes
+and in `make_cont_jobs.py` for the next 5120, queried with
+`run_eval.py --query-mult 1.25 --topk 8`; the baselines in `run_rules.py`,
+`run_search.py`, `run_evoapprox.py`, `run_p0.py` and `approxrl/opact_orig/`;
+exhaustive error, repair and simulated power in `run_exhaustive.py`,
+`run_repair.py` and `run_glpower.py`.
+
+## Third-party inputs, not redistributed here
+
+| what | source |
+|---|---|
+| Nangate45 Liberty | OpenROAD-flow-scripts (`APRL_PDK`, see `approxrl/README.md`) |
+| AM-Lib, MulApprox | see `approxrl/README.md` |
+| EvoApproxLib 16-bit multipliers | https://github.com/ehw-fit/evoapproxlib (`run_evoapprox.py <dir with mul16u_*.v>`) |
+| OPACT code and Gurobi | https://github.com/FCHXWH/ApproximateMult and https://github.com/FCHXWH/ApproxMULT_MyHDL; Gurobi needs its own licence (see `approxrl/opact_orig/README.md`) |
+| ASAP7 Liberty | the ASAP7 PDK (only for the ASAP7 experiments) |
+
+The evaluation operand-pair files (`tools_tcad/make_eval_pairs.py` rebuilds
+them) and the synthesis caches are not included because of their size.
+
+## Licence
+
+MIT, see `LICENSE`. The third-party code and libraries above keep their own
+terms.

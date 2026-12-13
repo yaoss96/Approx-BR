@@ -1,0 +1,122 @@
+[
+ {
+  "pref": "ADP",
+  "eps": 0.0008349305007342988,
+  "cells": 115,
+  "hist": {
+   "AP42-Ahma": 17,
+   "EX3:2": 98,
+   "_dropped": 88
+  },
+  "family": "nsga2r10k",
+  "seed": 2,
+  "K": 0,
+  "twin_of": "nsga2_ADP_8.349e-04.v",
+  "netlist": "nsga2r10k2_nsga2_ADP_8.349e-04_K0.v",
+  "area": 902.006042,
+  "delay": 0.967719,
+  "power": 0.006288823,
+  "adp": 872.888384958198,
+  "pdp": 6.085813504737
+ },
+ {
+  "pref": "ADP",
+  "eps": 0.0013942178821128555,
+  "cells": 120,
+  "hist": {
+   "A3-4": 42,
+   "EX3:2": 78,
+   "_dropped": 102
+  },
+  "family": "nsga2r10k",
+  "seed": 2,
+  "K": 0,
+  "twin_of": "nsga2_ADP_1.394e-03.v",
+  "netlist": "nsga2r10k2_nsga2_ADP_1.394e-03_K0.v",
+  "area": 806.246033,
+  "delay": 0.922486,
+  "power": 0.004635528,
+  "adp": 743.750677998038,
+  "pdp": 4.276209682608
+ },
+ {
+  "pref": "ADP",
+  "eps": 0.007701909109541395,
+  "cells": 65,
+  "hist": {
+   "AP42-Ahma": 14,
+   "EX3:2": 51,
+   "_dropped": 148
+  },
+  "family": "nsga2r10k",
+  "seed": 2,
+  "K": 0,
+  "twin_of": "nsga2_ADP_7.702e-03.v",
+  "netlist": "nsga2r10k2_nsga2_ADP_7.702e-03_K0.v",
+  "area": 535.192017,
+  "delay": 0.802031,
+  "power": 0.002965854,
+  "adp": 429.240588586527,
+  "pdp": 2.3787068494740002
+ },
+ {
+  "pref": "ADP",
+  "eps": 0.035862400447932805,
+  "cells": 42,
+  "hist": {
+   "AP42-Ahma": 18,
+   "EX3:2": 24,
+   "_dropped": 175
+  },
+  "family": "nsga2r10k",
+  "seed": 2,
+  "K": 0,
+  "twin_of": "nsga2_ADP_3.586e-02.v",
+  "netlist": "nsga2r10k2_nsga2_ADP_3.586e-02_K0.v",
+  "area": 324.786011,
+  "delay": 0.642225,
+  "power": 0.001074434,
+  "adp": 208.585695914475,
+  "pdp": 0.69002837565
+ },
+ {
+  "pref": "ADP",
+  "eps": 0.07104711575330751,
+  "cells": 30,
+  "hist": {
+   "AP42-Akbar2": 19,
+   "EX3:2": 11,
+   "_dropped": 187
+  },
+  "family": "nsga2r10k",
+  "seed": 2,
+  "K": 0,
+  "twin_of": "nsga2_ADP_7.105e-02.v",
+  "netlist": "nsga2r10k2_nsga2_ADP_7.105e-02_K0.v",
+  "area": 316.274017,
+  "delay": 0.619683,
+  "power": 0.0009724853,
+  "adp": 195.989631676611,
+  "pdp": 0.6026326081599
+ },
+ {
+  "pref": "PDP",
+  "eps": 0.05047692656863875,
+  "cells": 132,
+  "hist": {
+   "A3-4": 96,
+   "EX3:2": 36,
+   "_dropped": 88
+  },
+  "family": "nsga2r10k",
+  "seed": 2,
+  "K": 0,
+  "twin_of": "nsga2_PDP_5.048e-02.v",
+  "netlist": "nsga2r10k2_nsga2_PDP_5.048e-02_K0.v",
+  "area": 714.210022,
+  "delay": 0.943334,
+  "power": 0.001989585,
+  "adp": 673.738596893348,
+  "pdp": 1.8768431763899998
+ }
+]

@@ -1,0 +1,802 @@
+{
+ "results/tcad/opact_orig.json|opact|2.328377e-04": {
+  "vectorless": {
+   "internal": 0.0009454925,
+   "switching": 0.0008208639,
+   "leakage": 2.087361e-05,
+   "total": 0.00178723
+  },
+  "zero": {
+   "internal": 0.0002830959,
+   "switching": 0.0002442793,
+   "leakage": 2.08608e-05,
+   "total": 0.0005482361
+  },
+  "delay": {
+   "internal": 0.0003636052,
+   "switching": 0.0003152298,
+   "leakage": 2.086099e-05,
+   "total": 0.0006996961
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|2.328377e-04": {
+  "vectorless": {
+   "internal": 0.0008770162,
+   "switching": 0.0007132616,
+   "leakage": 1.874259e-05,
+   "total": 0.00160902
+  },
+  "zero": {
+   "internal": 0.0002634809,
+   "switching": 0.0002226711,
+   "leakage": 1.871802e-05,
+   "total": 0.00050487
+  },
+  "delay": {
+   "internal": 0.0003529532,
+   "switching": 0.0002961446,
+   "leakage": 1.871718e-05,
+   "total": 0.0006678149
+  }
+ },
+ "results/tcad/opact_orig.json|opact|2.328377e-03": {
+  "vectorless": {
+   "internal": 0.0006604536,
+   "switching": 0.0005759972,
+   "leakage": 1.843596e-05,
+   "total": 0.001254887
+  },
+  "zero": {
+   "internal": 0.0002437431,
+   "switching": 0.000206454,
+   "leakage": 1.8394e-05,
+   "total": 0.0004685911
+  },
+  "delay": {
+   "internal": 0.0002764729,
+   "switching": 0.0002357723,
+   "leakage": 1.839351e-05,
+   "total": 0.0005306386
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|2.328377e-03": {
+  "vectorless": {
+   "internal": 0.00055578,
+   "switching": 0.0004525034,
+   "leakage": 1.642828e-05,
+   "total": 0.001024712
+  },
+  "zero": {
+   "internal": 0.0002214331,
+   "switching": 0.0001796623,
+   "leakage": 1.637974e-05,
+   "total": 0.0004174752
+  },
+  "delay": {
+   "internal": 0.0002600926,
+   "switching": 0.0002116428,
+   "leakage": 1.637986e-05,
+   "total": 0.0004881153
+  }
+ },
+ "results/tcad/opact_orig.json|opact|7.362982e-04": {
+  "vectorless": {
+   "internal": 0.0007663277,
+   "switching": 0.0006756695,
+   "leakage": 1.9567e-05,
+   "total": 0.001461564
+  },
+  "zero": {
+   "internal": 0.000258742,
+   "switching": 0.0002252833,
+   "leakage": 1.953418e-05,
+   "total": 0.0005035594
+  },
+  "delay": {
+   "internal": 0.0003047178,
+   "switching": 0.0002670082,
+   "leakage": 1.953335e-05,
+   "total": 0.0005912593
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|7.362982e-04": {
+  "vectorless": {
+   "internal": 0.0006195815,
+   "switching": 0.0004969265,
+   "leakage": 1.717006e-05,
+   "total": 0.001133678
+  },
+  "zero": {
+   "internal": 0.0002350349,
+   "switching": 0.0001931364,
+   "leakage": 1.713491e-05,
+   "total": 0.0004453062
+  },
+  "delay": {
+   "internal": 0.0002854906,
+   "switching": 0.0002338493,
+   "leakage": 1.713439e-05,
+   "total": 0.0005364743
+  }
+ },
+ "results/tcad/opact_orig.json|opact|7.362982e-03": {
+  "vectorless": {
+   "internal": 0.0006262882,
+   "switching": 0.0005615325,
+   "leakage": 1.812723e-05,
+   "total": 0.001205948
+  },
+  "zero": {
+   "internal": 0.0002410198,
+   "switching": 0.0002127375,
+   "leakage": 1.807541e-05,
+   "total": 0.0004718327
+  },
+  "delay": {
+   "internal": 0.0002673418,
+   "switching": 0.0002388942,
+   "leakage": 1.807467e-05,
+   "total": 0.0005243107
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|7.362982e-03": {
+  "vectorless": {
+   "internal": 0.0005262834,
+   "switching": 0.0004406325,
+   "leakage": 1.63961e-05,
+   "total": 0.0009833119
+  },
+  "zero": {
+   "internal": 0.0002242403,
+   "switching": 0.0001893105,
+   "leakage": 1.635017e-05,
+   "total": 0.000429901
+  },
+  "delay": {
+   "internal": 0.0002514513,
+   "switching": 0.0002127435,
+   "leakage": 1.634983e-05,
+   "total": 0.0004805446
+  }
+ },
+ "results/tcad/opact_orig.json|opact|7.362982e-05": {
+  "vectorless": {
+   "internal": 0.001483314,
+   "switching": 0.001314818,
+   "leakage": 2.217325e-05,
+   "total": 0.002820306
+  },
+  "zero": {
+   "internal": 0.0003059219,
+   "switching": 0.000270964,
+   "leakage": 2.212609e-05,
+   "total": 0.000599012
+  },
+  "delay": {
+   "internal": 0.0004316365,
+   "switching": 0.0003825093,
+   "leakage": 2.212595e-05,
+   "total": 0.0008362717
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|7.362982e-05": {
+  "vectorless": {
+   "internal": 0.001185484,
+   "switching": 0.0009821076,
+   "leakage": 1.993777e-05,
+   "total": 0.00218753
+  },
+  "zero": {
+   "internal": 0.0002845305,
+   "switching": 0.0002395548,
+   "leakage": 1.991901e-05,
+   "total": 0.0005440043
+  },
+  "delay": {
+   "internal": 0.000419781,
+   "switching": 0.0003530834,
+   "leakage": 1.991773e-05,
+   "total": 0.0007927821
+  }
+ },
+ "results/tcad/opact_orig.json|opact|2.328377e-05": {
+  "vectorless": {
+   "internal": 0.001907034,
+   "switching": 0.001707415,
+   "leakage": 2.42292e-05,
+   "total": 0.003638678
+  },
+  "zero": {
+   "internal": 0.0003353299,
+   "switching": 0.0002954707,
+   "leakage": 2.422328e-05,
+   "total": 0.0006550239
+  },
+  "delay": {
+   "internal": 0.0005239554,
+   "switching": 0.0004631823,
+   "leakage": 2.42233e-05,
+   "total": 0.001011361
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|2.328377e-05": {
+  "vectorless": {
+   "internal": 0.001575203,
+   "switching": 0.001279818,
+   "leakage": 2.153972e-05,
+   "total": 0.002876562
+  },
+  "zero": {
+   "internal": 0.0003131867,
+   "switching": 0.0002634469,
+   "leakage": 2.151421e-05,
+   "total": 0.0005981477
+  },
+  "delay": {
+   "internal": 0.000510206,
+   "switching": 0.0004259776,
+   "leakage": 2.151325e-05,
+   "total": 0.0009576969
+  }
+ },
+ "results/tcad/opact_orig.json|opact|2.328377e-06": {
+  "vectorless": {
+   "internal": 0.003495668,
+   "switching": 0.003060833,
+   "leakage": 2.795193e-05,
+   "total": 0.006584453
+  },
+  "zero": {
+   "internal": 0.000411487,
+   "switching": 0.0003628679,
+   "leakage": 2.795721e-05,
+   "total": 0.0008023121
+  },
+  "delay": {
+   "internal": 0.0007048596,
+   "switching": 0.000613559,
+   "leakage": 2.795656e-05,
+   "total": 0.001346375
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|2.328377e-06": {
+  "vectorless": {
+   "internal": 0.002764416,
+   "switching": 0.002215168,
+   "leakage": 2.625383e-05,
+   "total": 0.005005837
+  },
+  "zero": {
+   "internal": 0.0004000669,
+   "switching": 0.0003410552,
+   "leakage": 2.624314e-05,
+   "total": 0.0007673652
+  },
+  "delay": {
+   "internal": 0.0007056495,
+   "switching": 0.0005851623,
+   "leakage": 2.624441e-05,
+   "total": 0.001317056
+  }
+ },
+ "results/tcad/opact_orig.json|opact|7.363028e-06": {
+  "vectorless": {
+   "internal": 0.002416976,
+   "switching": 0.002109576,
+   "leakage": 2.566389e-05,
+   "total": 0.004552217
+  },
+  "zero": {
+   "internal": 0.000364556,
+   "switching": 0.000325852,
+   "leakage": 2.563233e-05,
+   "total": 0.0007160403
+  },
+  "delay": {
+   "internal": 0.0005948285,
+   "switching": 0.0005249761,
+   "leakage": 2.563245e-05,
+   "total": 0.001145437
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|7.363028e-06": {
+  "vectorless": {
+   "internal": 0.002092425,
+   "switching": 0.0016776,
+   "leakage": 2.357747e-05,
+   "total": 0.003793603
+  },
+  "zero": {
+   "internal": 0.0003540288,
+   "switching": 0.0003038459,
+   "leakage": 2.355829e-05,
+   "total": 0.000681433
+  },
+  "delay": {
+   "internal": 0.0006108012,
+   "switching": 0.0005128435,
+   "leakage": 2.355769e-05,
+   "total": 0.001147202
+  }
+ },
+ "results/tcad/opact_orig.json|opact|2.328377e-07": {
+  "vectorless": {
+   "internal": 0.004622831,
+   "switching": 0.004048182,
+   "leakage": 2.999799e-05,
+   "total": 0.00870101
+  },
+  "zero": {
+   "internal": 0.0004554492,
+   "switching": 0.0004003934,
+   "leakage": 2.998276e-05,
+   "total": 0.0008858254
+  },
+  "delay": {
+   "internal": 0.0008822359,
+   "switching": 0.0007687935,
+   "leakage": 2.998236e-05,
+   "total": 0.001681012
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|2.328377e-07": {
+  "vectorless": {
+   "internal": 0.004063556,
+   "switching": 0.003392776,
+   "leakage": 2.958419e-05,
+   "total": 0.007485916
+  },
+  "zero": {
+   "internal": 0.000463111,
+   "switching": 0.0004048378,
+   "leakage": 2.958985e-05,
+   "total": 0.0008975387
+  },
+  "delay": {
+   "internal": 0.0008847716,
+   "switching": 0.0007603702,
+   "leakage": 2.958921e-05,
+   "total": 0.001674731
+  }
+ },
+ "results/tcad/opact_orig.json|opact|7.362330e-07": {
+  "vectorless": {
+   "internal": 0.003941038,
+   "switching": 0.003377552,
+   "leakage": 2.810309e-05,
+   "total": 0.007346694
+  },
+  "zero": {
+   "internal": 0.0004241327,
+   "switching": 0.0003771673,
+   "leakage": 2.809422e-05,
+   "total": 0.0008293942
+  },
+  "delay": {
+   "internal": 0.0007916284,
+   "switching": 0.0006905033,
+   "leakage": 2.809576e-05,
+   "total": 0.001510227
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|7.362330e-07": {
+  "vectorless": {
+   "internal": 0.003315526,
+   "switching": 0.002694925,
+   "leakage": 2.761325e-05,
+   "total": 0.006038064
+  },
+  "zero": {
+   "internal": 0.0004285816,
+   "switching": 0.0003742536,
+   "leakage": 2.761138e-05,
+   "total": 0.0008304465
+  },
+  "delay": {
+   "internal": 0.000791848,
+   "switching": 0.0006741863,
+   "leakage": 2.761095e-05,
+   "total": 0.001493645
+  }
+ },
+ "results/tcad/opact_orig.json|opact|4.140505e-04": {
+  "vectorless": {
+   "internal": 0.0008378178,
+   "switching": 0.0007321104,
+   "leakage": 2.00781e-05,
+   "total": 0.001590006
+  },
+  "zero": {
+   "internal": 0.0002718445,
+   "switching": 0.0002374423,
+   "leakage": 2.006156e-05,
+   "total": 0.0005293484
+  },
+  "delay": {
+   "internal": 0.0003396874,
+   "switching": 0.0002977564,
+   "leakage": 2.006127e-05,
+   "total": 0.0006575051
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|4.140505e-04": {
+  "vectorless": {
+   "internal": 0.0007333037,
+   "switching": 0.0006027849,
+   "leakage": 1.809878e-05,
+   "total": 0.001354187
+  },
+  "zero": {
+   "internal": 0.000250526,
+   "switching": 0.0002148148,
+   "leakage": 1.808416e-05,
+   "total": 0.000483425
+  },
+  "delay": {
+   "internal": 0.000322585,
+   "switching": 0.0002732269,
+   "leakage": 1.80835e-05,
+   "total": 0.0006138954
+  }
+ },
+ "results/tcad/opact_orig.json|opact|4.140506e-03": {
+  "vectorless": {
+   "internal": 0.0006268206,
+   "switching": 0.0005567347,
+   "leakage": 1.773336e-05,
+   "total": 0.001201289
+  },
+  "zero": {
+   "internal": 0.0002337816,
+   "switching": 0.0002054601,
+   "leakage": 1.770223e-05,
+   "total": 0.0004569439
+  },
+  "delay": {
+   "internal": 0.000258516,
+   "switching": 0.0002272817,
+   "leakage": 1.77011e-05,
+   "total": 0.0005034988
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|4.140506e-03": {
+  "vectorless": {
+   "internal": 0.0005320021,
+   "switching": 0.0004455978,
+   "leakage": 1.639813e-05,
+   "total": 0.0009939981
+  },
+  "zero": {
+   "internal": 0.0002199903,
+   "switching": 0.0001868171,
+   "leakage": 1.635203e-05,
+   "total": 0.0004231594
+  },
+  "delay": {
+   "internal": 0.0002487598,
+   "switching": 0.0002120348,
+   "leakage": 1.635129e-05,
+   "total": 0.0004771459
+  }
+ },
+ "results/tcad/opact_orig.json|opact|4.140507e-05": {
+  "vectorless": {
+   "internal": 0.00164299,
+   "switching": 0.001461399,
+   "leakage": 2.311712e-05,
+   "total": 0.003127505
+  },
+  "zero": {
+   "internal": 0.0003228085,
+   "switching": 0.0002809065,
+   "leakage": 2.308071e-05,
+   "total": 0.0006267957
+  },
+  "delay": {
+   "internal": 0.000471549,
+   "switching": 0.0004116228,
+   "leakage": 2.308125e-05,
+   "total": 0.0009062531
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|4.140507e-05": {
+  "vectorless": {
+   "internal": 0.001321054,
+   "switching": 0.00107351,
+   "leakage": 2.11198e-05,
+   "total": 0.002415685
+  },
+  "zero": {
+   "internal": 0.0002950136,
+   "switching": 0.0002525099,
+   "leakage": 2.109859e-05,
+   "total": 0.0005686221
+  },
+  "delay": {
+   "internal": 0.0004274915,
+   "switching": 0.0003615752,
+   "leakage": 2.109852e-05,
+   "total": 0.0008101652
+  }
+ },
+ "results/tcad/opact_orig.json|opact|1.309343e-03": {
+  "vectorless": {
+   "internal": 0.0006981684,
+   "switching": 0.0006146277,
+   "leakage": 1.824433e-05,
+   "total": 0.00133104
+  },
+  "zero": {
+   "internal": 0.0002423586,
+   "switching": 0.0002099593,
+   "leakage": 1.819995e-05,
+   "total": 0.0004705178
+  },
+  "delay": {
+   "internal": 0.0002910121,
+   "switching": 0.0002549103,
+   "leakage": 1.819913e-05,
+   "total": 0.0005641216
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|1.309343e-03": {
+  "vectorless": {
+   "internal": 0.0005996917,
+   "switching": 0.0004903105,
+   "leakage": 1.687335e-05,
+   "total": 0.001106876
+  },
+  "zero": {
+   "internal": 0.0002297296,
+   "switching": 0.0001887283,
+   "leakage": 1.683316e-05,
+   "total": 0.0004352911
+  },
+  "delay": {
+   "internal": 0.0002708397,
+   "switching": 0.0002222213,
+   "leakage": 1.683252e-05,
+   "total": 0.0005098935
+  }
+ },
+ "results/tcad/opact_orig.json|opact|1.309342e-04": {
+  "vectorless": {
+   "internal": 0.001098868,
+   "switching": 0.0009551799,
+   "leakage": 2.070463e-05,
+   "total": 0.002074753
+  },
+  "zero": {
+   "internal": 0.0002790176,
+   "switching": 0.000243422,
+   "leakage": 2.0678e-05,
+   "total": 0.0005431175
+  },
+  "delay": {
+   "internal": 0.0003831138,
+   "switching": 0.0003339247,
+   "leakage": 2.067764e-05,
+   "total": 0.0007377162
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|1.309342e-04": {
+  "vectorless": {
+   "internal": 0.000914006,
+   "switching": 0.0007418692,
+   "leakage": 1.913421e-05,
+   "total": 0.001675009
+  },
+  "zero": {
+   "internal": 0.0002704105,
+   "switching": 0.0002288159,
+   "leakage": 1.911705e-05,
+   "total": 0.0005183435
+  },
+  "delay": {
+   "internal": 0.0003633765,
+   "switching": 0.0003050483,
+   "leakage": 1.911631e-05,
+   "total": 0.0006875412
+  }
+ },
+ "results/tcad/opact_orig.json|opact|4.140554e-06": {
+  "vectorless": {
+   "internal": 0.003365358,
+   "switching": 0.002887534,
+   "leakage": 2.71543e-05,
+   "total": 0.006280045
+  },
+  "zero": {
+   "internal": 0.0004052237,
+   "switching": 0.0003495166,
+   "leakage": 2.713571e-05,
+   "total": 0.000781876
+  },
+  "delay": {
+   "internal": 0.0007090566,
+   "switching": 0.0006074858,
+   "leakage": 2.713349e-05,
+   "total": 0.001343676
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|4.140554e-06": {
+  "vectorless": {
+   "internal": 0.002631296,
+   "switching": 0.002133198,
+   "leakage": 2.475128e-05,
+   "total": 0.004789246
+  },
+  "zero": {
+   "internal": 0.0003793443,
+   "switching": 0.0003213065,
+   "leakage": 2.471913e-05,
+   "total": 0.0007253699
+  },
+  "delay": {
+   "internal": 0.0007055692,
+   "switching": 0.000586966,
+   "leakage": 2.471981e-05,
+   "total": 0.001317255
+  }
+ },
+ "results/tcad/opact_orig.json|opact|1.309340e-05": {
+  "vectorless": {
+   "internal": 0.002336014,
+   "switching": 0.002094903,
+   "leakage": 2.491894e-05,
+   "total": 0.004455835
+  },
+  "zero": {
+   "internal": 0.0003545028,
+   "switching": 0.0003164016,
+   "leakage": 2.489905e-05,
+   "total": 0.0006958034
+  },
+  "delay": {
+   "internal": 0.0005661078,
+   "switching": 0.0005085752,
+   "leakage": 2.489949e-05,
+   "total": 0.001099582
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|1.309340e-05": {
+  "vectorless": {
+   "internal": 0.001945935,
+   "switching": 0.00159383,
+   "leakage": 2.284923e-05,
+   "total": 0.003562614
+  },
+  "zero": {
+   "internal": 0.0003387225,
+   "switching": 0.0002940592,
+   "leakage": 2.284158e-05,
+   "total": 0.0006556232
+  },
+  "delay": {
+   "internal": 0.0005337123,
+   "switching": 0.0004537383,
+   "leakage": 2.28411e-05,
+   "total": 0.001010292
+  }
+ },
+ "results/tcad/opact_orig.json|opact|2.328377e-08": {
+  "vectorless": {
+   "internal": 0.005802744,
+   "switching": 0.005037995,
+   "leakage": 3.260003e-05,
+   "total": 0.01087334
+  },
+  "zero": {
+   "internal": 0.0005001707,
+   "switching": 0.0004514917,
+   "leakage": 3.259123e-05,
+   "total": 0.0009842536
+  },
+  "delay": {
+   "internal": 0.001006219,
+   "switching": 0.000887454,
+   "leakage": 3.25933e-05,
+   "total": 0.001926266
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|2.328377e-08": {
+  "vectorless": {
+   "internal": 0.004731737,
+   "switching": 0.003751521,
+   "leakage": 3.228994e-05,
+   "total": 0.008515547
+  },
+  "zero": {
+   "internal": 0.0005142543,
+   "switching": 0.0004458881,
+   "leakage": 3.22789e-05,
+   "total": 0.0009924213
+  },
+  "delay": {
+   "internal": 0.0009746802,
+   "switching": 0.0008194579,
+   "leakage": 3.228027e-05,
+   "total": 0.001826418
+  }
+ },
+ "results/tcad/opact_orig.json|opact|4.139855e-07": {
+  "vectorless": {
+   "internal": 0.004229839,
+   "switching": 0.00370004,
+   "leakage": 2.91605e-05,
+   "total": 0.00795904
+  },
+  "zero": {
+   "internal": 0.0004374562,
+   "switching": 0.0003862053,
+   "leakage": 2.910332e-05,
+   "total": 0.0008527648
+  },
+  "delay": {
+   "internal": 0.0008435767,
+   "switching": 0.000737751,
+   "leakage": 2.910356e-05,
+   "total": 0.001610431
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|4.139855e-07": {
+  "vectorless": {
+   "internal": 0.003733171,
+   "switching": 0.003227369,
+   "leakage": 2.857524e-05,
+   "total": 0.006989115
+  },
+  "zero": {
+   "internal": 0.0004448089,
+   "switching": 0.0003898908,
+   "leakage": 2.856705e-05,
+   "total": 0.0008632668
+  },
+  "delay": {
+   "internal": 0.0008239455,
+   "switching": 0.0007163638,
+   "leakage": 2.85659e-05,
+   "total": 0.001568875
+  }
+ },
+ "results/tcad/opact_orig.json|opact|7.357673e-08": {
+  "vectorless": {
+   "internal": 0.005667308,
+   "switching": 0.004911839,
+   "leakage": 3.116419e-05,
+   "total": 0.01061031
+  },
+  "zero": {
+   "internal": 0.000484411,
+   "switching": 0.0004318394,
+   "leakage": 3.117755e-05,
+   "total": 0.000947428
+  },
+  "delay": {
+   "internal": 0.0009925887,
+   "switching": 0.0008620751,
+   "leakage": 3.117685e-05,
+   "total": 0.001885841
+  }
+ },
+ "results/tcad/opact_orig.json|opact-add|7.357673e-08": {
+  "vectorless": {
+   "internal": 0.004462152,
+   "switching": 0.003827266,
+   "leakage": 3.066474e-05,
+   "total": 0.008320083
+  },
+  "zero": {
+   "internal": 0.0004846326,
+   "switching": 0.0004242684,
+   "leakage": 3.066135e-05,
+   "total": 0.0009395623
+  },
+  "delay": {
+   "internal": 0.0009275503,
+   "switching": 0.0008032005,
+   "leakage": 3.06602e-05,
+   "total": 0.001761411
+  }
+ }
+}

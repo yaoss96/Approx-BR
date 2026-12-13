@@ -1,0 +1,82 @@
+{
+ "meta": {
+  "seconds": 6.202234506607056
+ },
+ "rows": [
+  {
+   "pref": "ADP",
+   "eps": 0.0004999999999999999,
+   "cells": 250,
+   "hist": {
+    "EX3:2": 119,
+    "EX4:2": 26,
+    "EX2:2": 79,
+    "A3-2": 7,
+    "A3-5": 11,
+    "AP42-Momeni": 8,
+    "_dropped": 0
+   },
+   "family": "nsga2u10k",
+   "seed": 1,
+   "K": 0,
+   "twin_of": "nsga2_ADP_5.000e-04.v",
+   "netlist": "nsga2u10k1_nsga2_ADP_5.000e-04_K0.v",
+   "area": 1884.876099,
+   "delay": 1.287578,
+   "power": 0.01523095,
+   "adp": 2426.9249977982217,
+   "pdp": 19.611036139099998
+  },
+  {
+   "pref": "ADP",
+   "eps": 0.00196238491503851,
+   "cells": 184,
+   "hist": {
+    "EX3:2": 72,
+    "EX4:2": 23,
+    "EX2:2": 53,
+    "A3-2": 7,
+    "AP42-Venka": 11,
+    "A3-4": 10,
+    "AP42-C": 8,
+    "_dropped": 37
+   },
+   "family": "nsga2u10k",
+   "seed": 1,
+   "K": 0,
+   "twin_of": "nsga2_ADP_1.962e-03.v",
+   "netlist": "nsga2u10k1_nsga2_ADP_1.962e-03_K0.v",
+   "area": 1513.273926,
+   "delay": 1.028025,
+   "power": 0.009119083,
+   "adp": 1555.68342777615,
+   "pdp": 9.374645301074999
+  },
+  {
+   "pref": "PDP",
+   "eps": 0.08428945115096398,
+   "cells": 28,
+   "hist": {
+    "AP42-Yang3": 3,
+    "AP42-Akbar2": 2,
+    "EX3:2": 8,
+    "AP42-Ranjbar1": 3,
+    "AP42-Ranjbar2": 4,
+    "AP42-Strollo2": 2,
+    "EX2:2": 4,
+    "AP42-B": 2,
+    "_dropped": 195
+   },
+   "family": "nsga2u10k",
+   "seed": 1,
+   "K": 0,
+   "twin_of": "nsga2_PDP_8.429e-02.v",
+   "netlist": "nsga2u10k1_nsga2_PDP_8.429e-02_K0.v",
+   "area": 276.108002,
+   "delay": 0.550017,
+   "power": 0.0006512875,
+   "adp": 151.864094936034,
+   "pdp": 0.35821919688750004
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+
+# --- third-party baseline libraries ---------------------------------------
+# AM-Lib and MulApprox carry their own licences and are fetched separately,
+# see the README.  baselines.py expects them at the repository root.
+AM-Lib-main/
+MulApprox-main/
+
+# --- third-party standard-cell library ------------------------------------
+# Nangate45 is not redistributed here; synth.py reads it from $APRL_PDK.
+*.lib
+
+# --- local scratch --------------------------------------------------------
+work/
+cache/
+
+# --- paper build artefacts ------------------------------------------------
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/approx-rl.pdf
+paper/*.pdf.bak
+paper/*.tex.bak
+paper/build*.log
+
+# --- working notes, not part of the release -------------------------------
+*.txt
+*.vsdx
+APPROX_RL.drawio
+# Copyrighted reference PDFs kept locally for convenience.
+Design_and_Analysis_of_*.pdf
+paper/approx-rl - *.pdf
+
+# --- misc -----------------------------------------------------------------
+.DS_Store
+*.swp
+# draw.io desktop writes these beside the file it is editing.
+.$*.bkp
+*.drawio.bkp
+*.drawio.dtmp
+
+# --- solver logs (may carry licence details) and private documents --------
+gurobi.log
+*.docx

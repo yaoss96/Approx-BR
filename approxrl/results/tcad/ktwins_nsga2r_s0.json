@@ -1,0 +1,167 @@
+{
+ "meta": {
+  "seconds": 4.870883226394653
+ },
+ "rows": [
+  {
+   "pref": "ADP",
+   "eps": 0.0007037583365609364,
+   "cells": 115,
+   "hist": {
+    "AP42-Ahma": 17,
+    "EX3:2": 98,
+    "_dropped": 88
+   },
+   "family": "nsga2r",
+   "seed": 0,
+   "K": 0,
+   "twin_of": "nsga2_ADP_7.038e-04.v",
+   "netlist": "nsga2r0_nsga2_ADP_7.038e-04_K0.v",
+   "area": 902.006042,
+   "delay": 0.967719,
+   "power": 0.006288823,
+   "adp": 872.888384958198,
+   "pdp": 6.085813504737
+  },
+  {
+   "pref": "ADP",
+   "eps": 0.0009905515925580327,
+   "cells": 110,
+   "hist": {
+    "AP42-Ahma": 10,
+    "EX3:2": 100,
+    "_dropped": 102
+   },
+   "family": "nsga2r",
+   "seed": 0,
+   "K": 0,
+   "twin_of": "nsga2_ADP_9.906e-04.v",
+   "netlist": "nsga2r0_nsga2_ADP_9.906e-04_K0.v",
+   "area": 865.031982,
+   "delay": 0.970204,
+   "power": 0.006363022,
+   "adp": 839.257489064328,
+   "pdp": 6.173429396487999
+  },
+  {
+   "pref": "ADP",
+   "eps": 0.0013942178821128555,
+   "cells": 120,
+   "hist": {
+    "A3-4": 42,
+    "EX3:2": 78,
+    "_dropped": 102
+   },
+   "family": "nsga2r",
+   "seed": 0,
+   "K": 0,
+   "twin_of": "nsga2_ADP_1.394e-03.v",
+   "netlist": "nsga2r0_nsga2_ADP_1.394e-03_K0.v",
+   "area": 806.246033,
+   "delay": 0.922486,
+   "power": 0.004635528,
+   "adp": 743.750677998038,
+   "pdp": 4.276209682608
+  },
+  {
+   "pref": "ADP",
+   "eps": 0.0027620894869995506,
+   "cells": 91,
+   "hist": {
+    "AP42-Ahma": 17,
+    "EX3:2": 74,
+    "_dropped": 117
+   },
+   "family": "nsga2r",
+   "seed": 0,
+   "K": 0,
+   "twin_of": "nsga2_ADP_2.762e-03.v",
+   "netlist": "nsga2r0_nsga2_ADP_2.762e-03_K0.v",
+   "area": 713.67804,
+   "delay": 0.88155,
+   "power": 0.004823818,
+   "adp": 629.142876162,
+   "pdp": 4.2524367579
+  },
+  {
+   "pref": "ADP",
+   "eps": 0.006491896916578539,
+   "cells": 65,
+   "hist": {
+    "AP42-Ahma": 14,
+    "EX3:2": 51,
+    "_dropped": 148
+   },
+   "family": "nsga2r",
+   "seed": 0,
+   "K": 0,
+   "twin_of": "nsga2_ADP_6.492e-03.v",
+   "netlist": "nsga2r0_nsga2_ADP_6.492e-03_K0.v",
+   "area": 535.192017,
+   "delay": 0.802031,
+   "power": 0.002965854,
+   "adp": 429.240588586527,
+   "pdp": 2.3787068494740002
+  },
+  {
+   "pref": "ADP",
+   "eps": 0.030228220507123423,
+   "cells": 42,
+   "hist": {
+    "AP42-Ahma": 18,
+    "EX3:2": 24,
+    "_dropped": 175
+   },
+   "family": "nsga2r",
+   "seed": 0,
+   "K": 0,
+   "twin_of": "nsga2_ADP_3.023e-02.v",
+   "netlist": "nsga2r0_nsga2_ADP_3.023e-02_K0.v",
+   "area": 324.786011,
+   "delay": 0.642225,
+   "power": 0.001074434,
+   "adp": 208.585695914475,
+   "pdp": 0.69002837565
+  },
+  {
+   "pref": "ADP",
+   "eps": 0.059885223927052963,
+   "cells": 30,
+   "hist": {
+    "AP42-Akbar2": 19,
+    "EX3:2": 11,
+    "_dropped": 187
+   },
+   "family": "nsga2r",
+   "seed": 0,
+   "K": 0,
+   "twin_of": "nsga2_ADP_5.989e-02.v",
+   "netlist": "nsga2r0_nsga2_ADP_5.989e-02_K0.v",
+   "area": 316.274017,
+   "delay": 0.619683,
+   "power": 0.0009724853,
+   "adp": 195.989631676611,
+   "pdp": 0.6026326081599
+  },
+  {
+   "pref": "PDP",
+   "eps": 0.0004999999999999999,
+   "cells": 115,
+   "hist": {
+    "AP42-B": 17,
+    "EX3:2": 98,
+    "_dropped": 88
+   },
+   "family": "nsga2r",
+   "seed": 0,
+   "K": 0,
+   "twin_of": "nsga2_PDP_5.000e-04.v",
+   "netlist": "nsga2r0_nsga2_PDP_5.000e-04_K0.v",
+   "area": 996.968018,
+   "delay": 0.99484,
+   "power": 0.007145784,
+   "adp": 991.82366302712,
+   "pdp": 7.108911754559999
+  }
+ ]
+}

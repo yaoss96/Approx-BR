@@ -1,0 +1,42 @@
+dadda n=12 k= 0 MRED=  0.00000% ADP=  894.0
+dadda n=12 k= 1 MRED=  0.00014% ADP=  891.2
+dadda n=12 k= 2 MRED=  0.00062% ADP=  882.8
+dadda n=12 k= 3 MRED=  0.00132% ADP=  831.8
+dadda n=12 k= 4 MRED=  0.00331% ADP=  846.5
+dadda n=12 k= 5 MRED=  0.00843% ADP=  897.2
+dadda n=12 k= 6 MRED=  0.02093% ADP=  853.5
+dadda n=12 k= 7 MRED=  0.05143% ADP=  827.3
+dadda n=12 k= 8 MRED=  0.12491% ADP=  745.8
+dadda n=12 k= 9 MRED=  0.30017% ADP=  673.8
+dadda n=12 k=10 MRED=  0.71330% ADP=  622.4
+dadda n=12 k=11 MRED=  1.67677% ADP=  504.6
+dadda n=12 k=12 MRED=  3.90020% ADP=  401.3
+dadda n=12 k=13 MRED=  8.16532% ADP=  310.5
+dadda n=12 k=14 MRED= 16.20645% ADP=  220.0
+dadda n=12 k=15 MRED= 31.13948% ADP=  164.0
+dadda n=12 k=16 MRED= 58.42462% ADP=  116.0
+dadda n=12 k=17 MRED=107.33949% ADP=   81.1
+dadda n=12 k=18 MRED=192.98165% ADP=   50.4
+dadda n=12 k=19 MRED=338.38395% ADP=   23.3
+dadda n=12 k=20 MRED=574.84501% ADP=    8.8
+wallace n=12 k= 0 MRED=  0.00000% ADP=  921.9
+wallace n=12 k= 1 MRED=  0.00014% ADP=  905.8
+wallace n=12 k= 2 MRED=  0.00062% ADP=  829.7
+wallace n=12 k= 3 MRED=  0.00132% ADP=  860.1
+wallace n=12 k= 4 MRED=  0.00331% ADP=  824.8
+wallace n=12 k= 5 MRED=  0.00843% ADP=  913.4
+wallace n=12 k= 6 MRED=  0.02093% ADP=  832.9
+wallace n=12 k= 7 MRED=  0.05143% ADP=  745.7
+wallace n=12 k= 8 MRED=  0.12491% ADP=  713.7
+wallace n=12 k= 9 MRED=  0.30017% ADP=  648.7
+wallace n=12 k=10 MRED=  0.71330% ADP=  572.6
+wallace n=12 k=11 MRED=  1.67677% ADP=  466.8
+wallace n=12 k=12 MRED=  3.90020% ADP=  438.0
+wallace n=12 k=13 MRED=  8.16532% ADP=  298.3
+wallace n=12 k=14 MRED= 16.20645% ADP=  240.6
+wallace n=12 k=15 MRED= 31.13948% ADP=  165.4
+wallace n=12 k=16 MRED= 58.42462% ADP=   87.6
+wallace n=12 k=17 MRED=107.33949% ADP=   68.2
+wallace n=12 k=18 MRED=192.98165% ADP=   40.1
+wallace n=12 k=19 MRED=338.38395% ADP=   19.0
+wallace n=12 k=20 MRED=574.84501% ADP=    6.7

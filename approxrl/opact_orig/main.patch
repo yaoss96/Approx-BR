@@ -1,0 +1,82 @@
+--- a/Src/main.cpp
++++ b/Src/main.cpp
+@@ -9,6 +9,7 @@
+ #include <fstream>
+ #include <string>
+ #include "WriteJson.h"
++#include <cstdlib>
+ using namespace std;
+ 
+ vector<vector<double>> allcoefs;
+@@ -28,36 +29,47 @@
+ //vector<int> para_Ls = { 10,9,8,7 };
+ //vector<int> para_Ss = { 5,6,7,8,10 };
+ 
+-int main()
++// Configuration from the command line instead of the constants below (the
++// README says to edit them in the code); nothing else is changed:
++//   opact.exe <MULT_SIZE> <stages_num> <Opt_Mode> <bound> <Time_Bound_s> <path>
++// EP_Approx = 0 selects the exact output-probability and MED expressions of
++// the paper (Eqs. (1)-(6)); the fitted coefficients that EP_Approx = 2 reads
++// (model_*.sol) are not part of the released repository.
++int main(int argc, char** argv)
+ {
++	if (argc < 7)
++	{
++		cout << "usage: opact.exe MULT_SIZE stages_num Opt_Mode bound Time_Bound_s path" << endl;
++		return 1;
++	}
+ 	//test
+ 	max_error_AC32_propagation({ 0.21,0.45,0.55 });
+ 	
+ 	//initialize error propagation parameters
+-	EP_Approx = 2;
++	EP_Approx = 0;
+ 	allcoefs.resize(4);
+ 	Init_EP_Coefs(allcoefs[0], "model_0_0.sol");
+ 	Init_EP_Coefs(allcoefs[1], "model_0_1.sol");
+ 	Init_EP_Coefs(allcoefs[2], "model_0_2.sol");
+ 	Init_EP_Coefs(allcoefs[3], "model_1_0.sol");
+ 	//initial parameter m, stages_num
+-	MULT_SIZE = 8;
+-	stages_num = 2;
++	MULT_SIZE = atoi(argv[1]);
++	stages_num = atoi(argv[2]);
+ 
+ 	//initial parameter optimization mode : 
+-	Opt_Mode = 0;
++	Opt_Mode = atoi(argv[3]);
+ 	MED_bound = 115;
+ 	AREA_bound = 150;
+ 	Weight = 0.01;
+ 	vector<float> bounds;
+ 	//define runtime upper bound
+-	int Time_Bound_s = 1200;
++	int Time_Bound_s = atoi(argv[5]);
+ 	//update the file path
+ 	filename = "gurobi";
+ 	//initialize simulation approach : 0->MyHDL, 1->Simulator.out
+ 	simulator_approach = 1;
+ 
+-	bounds = { 115 };
++	bounds = { float(atof(argv[4])) };
+ 	for (auto bound : bounds)
+ 	{
+ 		if (!Opt_Mode)
+@@ -293,7 +305,7 @@
+ 			// post verification
+ 			vector<vector<column_sol_t>> allSols;
+ 			allSols = Init_Sols(allVars);
+-			string path = "D:\\Microsoft VS Studio 2019\\Project\\ApproxMULT_MyHDL\\ApproxMULT_MyHDL\\";
++			string path = argv[6];
+ 			string file = (!Opt_Mode) ? "CompressorTree_CEOA" + to_string(int(MED_bound)) + ".json"
+ 				: ((Opt_Mode == 1) ? ("CompressorTree_CAOE" + to_string(int(AREA_bound)) + ".json") :
+ 					("CompressorTree_CoOpt" + to_string(Weight) + ".json"));
+@@ -438,6 +450,5 @@
+ 		}
+ 	}
+ 	// generate verilog files using .py script
+-	system("pause");
+ 	return 0;
+ }
+\ No newline at end of file
