@@ -386,13 +386,7 @@ def budget_table(res_adp, res_eop):
     if res_adp is None:
         return
     cols = BUDGET_COLS
-    # references of the baselines, on a second header row
-    refs = {"library": "ref:amlib,ref:mulapprox", "evoapprox": "ref:evoapproxlib",
-            "floor": "ref:dadda,ref:wallace", "rules": "ref:momeni,ref:strollo",
-            "ga": "ref:goldberg", "nsga2": "ref:nsga2", "nsga2r": "ref:nsga2",
-            "opact": "ref:opact"}
-    head = " & ".join(n for _, n in cols) + " \\\\\n & " + " & ".join(
-        f"\\cite{{{refs[c]}}}" if c in refs else "" for c, _ in cols)
+    head = budget_head(cols)
     blocks = [budget_rows(res_adp, "ADP")]
     if res_eop is not None:
         blocks.append(budget_rows(res_eop, "EOP"))
@@ -404,6 +398,17 @@ def budget_table(res_adp, res_eop):
                  f"\\\\\n" + "\n".join(blocks[1]))
     write_tex("tab_budget.tex", TAB_BUDGET.replace("@@HEAD@@", head).replace(
         "@@ROWS@@", rows).replace("@@COLS@@", "r" * (len(cols) + 1)))
+
+
+def budget_head(cols):
+    """Header of the tables by budget and family: the names, and the
+    references of the baselines on a second row."""
+    refs = {"library": "ref:amlib,ref:mulapprox", "evoapprox": "ref:evoapproxlib",
+            "floor": "ref:dadda,ref:wallace", "rules": "ref:momeni,ref:strollo",
+            "ga": "ref:goldberg", "nsga2": "ref:nsga2", "nsga2r": "ref:nsga2",
+            "opact": "ref:opact"}
+    return " & ".join(n for _, n in cols) + " \\\\\n & " + " & ".join(
+        f"\\cite{{{refs[c]}}}" if c in refs else "" for c, _ in cols)
 
 
 def budget_rows(res, cname):
@@ -1900,7 +1905,7 @@ def fpga():
                 cells.append(f"\\textbf{{{s}}}" if v[c] == top else s)
             L.append(" & ".join(cells) + " \\\\")
         blocks.append("\n".join(L))
-    head = " & ".join(n for _, n in cols)
+    head = budget_head(cols)
     write_tex("tab_fpga.tex", TAB_FPGA.replace("@@HEAD@@", head).replace(
         "@@ROWS@@", "\n\\midrule\n".join(blocks)).replace(
         "@@COLS@@", "r" * (len(cols) + 1)))
