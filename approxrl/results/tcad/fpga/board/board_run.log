@@ -1,0 +1,81 @@
+copied approx_le.bit
+copied approx_le.hwh
+copied board_design.json
+copied check.npy
+copied blend.npy
+copied blur.npy
+copied ref_blend.npy
+copied ref_blur.npy
+copied expected.json
+
+
+d00 0 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 3.96, 'blend_match': True, 'blend_psnr': 60.16, 'blend_q_ok': True, 'blur_ms': 43.71, 'blur_match': True, 'blur_psnr': 64.9, 'blur_q_ok': True}
+d01 1 {'check_ms': 6.87, 'check_match': True, 'blend_ms': 3.97, 'blend_match': True, 'blend_psnr': 61.13, 'blend_q_ok': True, 'blur_ms': 43.72, 'blur_match': True, 'blur_psnr': 65.98, 'blur_q_ok': True}
+d02 2 {'check_ms': 6.92, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 59.31, 'blend_q_ok': True, 'blur_ms': 43.72, 'blur_match': True, 'blur_psnr': 61.97, 'blur_q_ok': True}
+d03 3 {'check_ms': 6.93, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 61.26, 'blend_q_ok': True, 'blur_ms': 43.65, 'blur_match': True, 'blur_psnr': 62.36, 'blur_q_ok': True}
+d04 4 {'check_ms': 6.89, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 61.36, 'blend_q_ok': True, 'blur_ms': 43.78, 'blur_match': True, 'blur_psnr': 60.3, 'blur_q_ok': True}
+d05 5 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 59.38, 'blend_q_ok': True, 'blur_ms': 43.7, 'blur_match': True, 'blur_psnr': 59.5, 'blur_q_ok': True}
+d06 6 {'check_ms': 6.87, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 59.38, 'blend_q_ok': True, 'blur_ms': 43.67, 'blur_match': True, 'blur_psnr': 59.5, 'blur_q_ok': True}
+d07 7 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 64.27, 'blend_q_ok': True, 'blur_ms': 43.71, 'blur_match': True, 'blur_psnr': 60.3, 'blur_q_ok': True}
+d08 8 {'check_ms': 6.89, 'check_match': True, 'blend_ms': 3.96, 'blend_match': True, 'blend_psnr': 60.78, 'blend_q_ok': True, 'blur_ms': 43.73, 'blur_match': True, 'blur_psnr': 61.37, 'blur_q_ok': True}
+d09 9 {'check_ms': 6.97, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 59.23, 'blend_q_ok': True, 'blur_ms': 43.7, 'blur_match': True, 'blur_psnr': 59.02, 'blur_q_ok': True}
+d10 10 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 60.9, 'blend_q_ok': True, 'blur_ms': 43.71, 'blur_match': True, 'blur_psnr': 60.62, 'blur_q_ok': True}
+d11 11 {'check_ms': 6.89, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 59.23, 'blend_q_ok': True, 'blur_ms': 43.64, 'blur_match': True, 'blur_psnr': 59.02, 'blur_q_ok': True}
+d12 12 {'check_ms': 6.89, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 59.34, 'blend_q_ok': True, 'blur_ms': 43.85, 'blur_match': True, 'blur_psnr': 56.91, 'blur_q_ok': True}
+d13 13 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 59.24, 'blend_q_ok': True, 'blur_ms': 43.66, 'blur_match': True, 'blur_psnr': 53.86, 'blur_q_ok': True}
+d14 14 {'check_ms': 6.87, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 59.24, 'blend_q_ok': True, 'blur_ms': 43.85, 'blur_match': True, 'blur_psnr': 53.86, 'blur_q_ok': True}
+d15 15 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 59.62, 'blend_q_ok': True, 'blur_ms': 43.65, 'blur_match': True, 'blur_psnr': 56.33, 'blur_q_ok': True}
+d16 16 {'check_ms': 6.89, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 59.78, 'blend_q_ok': True, 'blur_ms': 43.66, 'blur_match': True, 'blur_psnr': 59.86, 'blur_q_ok': True}
+d17 17 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 59.79, 'blend_q_ok': True, 'blur_ms': 43.66, 'blur_match': True, 'blur_psnr': 60.19, 'blur_q_ok': True}
+d18 18 {'check_ms': 6.89, 'check_match': True, 'blend_ms': 4.03, 'blend_match': True, 'blend_psnr': 59.86, 'blend_q_ok': True, 'blur_ms': 43.74, 'blur_match': True, 'blur_psnr': 59.62, 'blur_q_ok': True}
+d19 19 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 59.23, 'blend_q_ok': True, 'blur_ms': 43.69, 'blur_match': True, 'blur_psnr': 56.0, 'blur_q_ok': True}
+d20 20 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 59.28, 'blend_q_ok': True, 'blur_ms': 43.66, 'blur_match': True, 'blur_psnr': 54.63, 'blur_q_ok': True}
+d21 21 {'check_ms': 6.9, 'check_match': True, 'blend_ms': 4.65, 'blend_match': True, 'blend_psnr': 60.56, 'blend_q_ok': True, 'blur_ms': 43.98, 'blur_match': True, 'blur_psnr': 53.5, 'blur_q_ok': True}
+d22 22 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 59.1, 'blend_q_ok': True, 'blur_ms': 43.65, 'blur_match': True, 'blur_psnr': 50.08, 'blur_q_ok': True}
+d23 23 {'check_ms': 6.9, 'check_match': True, 'blend_ms': 4.01, 'blend_match': True, 'blend_psnr': 59.1, 'blend_q_ok': True, 'blur_ms': 43.69, 'blur_match': True, 'blur_psnr': 50.08, 'blur_q_ok': True}
+d24 24 {'check_ms': 7.0, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 57.16, 'blend_q_ok': True, 'blur_ms': 43.66, 'blur_match': True, 'blur_psnr': 55.25, 'blur_q_ok': True}
+d25 25 {'check_ms': 6.89, 'check_match': True, 'blend_ms': 3.96, 'blend_match': True, 'blend_psnr': 59.48, 'blend_q_ok': True, 'blur_ms': 43.71, 'blur_match': True, 'blur_psnr': 56.64, 'blur_q_ok': True}
+d26 26 {'check_ms': 6.92, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 59.23, 'blend_q_ok': True, 'blur_ms': 43.72, 'blur_match': True, 'blur_psnr': 52.99, 'blur_q_ok': True}
+d27 27 {'check_ms': 6.89, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 59.21, 'blend_q_ok': True, 'blur_ms': 43.73, 'blur_match': True, 'blur_psnr': 49.97, 'blur_q_ok': True}
+d28 28 {'check_ms': 6.9, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 57.34, 'blend_q_ok': True, 'blur_ms': 43.92, 'blur_match': True, 'blur_psnr': 50.3, 'blur_q_ok': True}
+d29 29 {'check_ms': 6.92, 'check_match': True, 'blend_ms': 3.96, 'blend_match': True, 'blend_psnr': 58.9, 'blend_q_ok': True, 'blur_ms': 43.7, 'blur_match': True, 'blur_psnr': 47.19, 'blur_q_ok': True}
+d30 30 {'check_ms': 6.9, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 55.42, 'blend_q_ok': True, 'blur_ms': 43.74, 'blur_match': True, 'blur_psnr': 41.51, 'blur_q_ok': True}
+d31 31 {'check_ms': 6.9, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 55.42, 'blend_q_ok': True, 'blur_ms': 43.69, 'blur_match': True, 'blur_psnr': 41.51, 'blur_q_ok': True}
+d32 32 {'check_ms': 6.91, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 58.92, 'blend_q_ok': True, 'blur_ms': 43.65, 'blur_match': True, 'blur_psnr': 48.26, 'blur_q_ok': True}
+d33 33 {'check_ms': 6.91, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 58.16, 'blend_q_ok': True, 'blur_ms': 43.7, 'blur_match': True, 'blur_psnr': 49.45, 'blur_q_ok': True}
+d34 34 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 56.98, 'blend_q_ok': True, 'blur_ms': 43.73, 'blur_match': True, 'blur_psnr': 45.51, 'blur_q_ok': True}
+d35 35 {'check_ms': 6.92, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 60.22, 'blend_q_ok': True, 'blur_ms': 43.66, 'blur_match': True, 'blur_psnr': 50.86, 'blur_q_ok': True}
+d36 36 {'check_ms': 6.92, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 54.65, 'blend_q_ok': True, 'blur_ms': 43.93, 'blur_match': True, 'blur_psnr': 40.21, 'blur_q_ok': True}
+d37 37 {'check_ms': 6.9, 'check_match': True, 'blend_ms': 3.97, 'blend_match': True, 'blend_psnr': 55.74, 'blend_q_ok': True, 'blur_ms': 43.73, 'blur_match': True, 'blur_psnr': 39.9, 'blur_q_ok': True}
+d38 38 {'check_ms': 6.9, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 51.76, 'blend_q_ok': True, 'blur_ms': 43.73, 'blur_match': True, 'blur_psnr': 34.84, 'blur_q_ok': True}
+d39 39 {'check_ms': 7.04, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 51.76, 'blend_q_ok': True, 'blur_ms': 43.69, 'blur_match': True, 'blur_psnr': 34.84, 'blur_q_ok': True}
+d40 40 {'check_ms': 6.89, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 45.13, 'blend_q_ok': True, 'blur_ms': 43.66, 'blur_match': True, 'blur_psnr': 51.35, 'blur_q_ok': True}
+d41 41 {'check_ms': 6.9, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 53.58, 'blend_q_ok': True, 'blur_ms': 43.78, 'blur_match': True, 'blur_psnr': 42.02, 'blur_q_ok': True}
+d42 42 {'check_ms': 6.91, 'check_match': True, 'blend_ms': 3.96, 'blend_match': True, 'blend_psnr': 52.34, 'blend_q_ok': True, 'blur_ms': 43.66, 'blur_match': True, 'blur_psnr': 35.12, 'blur_q_ok': True}
+d43 43 {'check_ms': 6.92, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 51.55, 'blend_q_ok': True, 'blur_ms': 43.7, 'blur_match': True, 'blur_psnr': 35.12, 'blur_q_ok': True}
+d44 44 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 52.34, 'blend_q_ok': True, 'blur_ms': 43.65, 'blur_match': True, 'blur_psnr': 35.12, 'blur_q_ok': True}
+d45 45 {'check_ms': 6.91, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 54.61, 'blend_q_ok': True, 'blur_ms': 43.7, 'blur_match': True, 'blur_psnr': 37.69, 'blur_q_ok': True}
+d46 46 {'check_ms': 6.93, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 55.41, 'blend_q_ok': True, 'blur_ms': 43.72, 'blur_match': True, 'blur_psnr': 39.97, 'blur_q_ok': True}
+d47 47 {'check_ms': 6.9, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 43.73, 'blend_q_ok': True, 'blur_ms': 43.7, 'blur_match': True, 'blur_psnr': 29.45, 'blur_q_ok': True}
+d48 48 {'check_ms': 6.94, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 43.73, 'blend_q_ok': True, 'blur_ms': 43.93, 'blur_match': True, 'blur_psnr': 29.45, 'blur_q_ok': True}
+d49 49 {'check_ms': 6.9, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 49.35, 'blend_q_ok': True, 'blur_ms': 43.72, 'blur_match': True, 'blur_psnr': 36.39, 'blur_q_ok': True}
+d50 50 {'check_ms': 6.93, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 55.82, 'blend_q_ok': True, 'blur_ms': 43.89, 'blur_match': True, 'blur_psnr': 39.79, 'blur_q_ok': True}
+d51 51 {'check_ms': 6.89, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 50.16, 'blend_q_ok': True, 'blur_ms': 43.72, 'blur_match': True, 'blur_psnr': 32.9, 'blur_q_ok': True}
+d52 52 {'check_ms': 6.89, 'check_match': True, 'blend_ms': 3.99, 'blend_match': True, 'blend_psnr': 49.54, 'blend_q_ok': True, 'blur_ms': 43.72, 'blur_match': True, 'blur_psnr': 30.26, 'blur_q_ok': True}
+d53 53 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 45.64, 'blend_q_ok': True, 'blur_ms': 43.64, 'blur_match': True, 'blur_psnr': 25.73, 'blur_q_ok': True}
+d54 54 {'check_ms': 6.92, 'check_match': True, 'blend_ms': 3.96, 'blend_match': True, 'blend_psnr': 47.02, 'blend_q_ok': True, 'blur_ms': 43.65, 'blur_match': True, 'blur_psnr': 35.75, 'blur_q_ok': True}
+d55 55 {'check_ms': 6.89, 'check_match': True, 'blend_ms': 3.96, 'blend_match': True, 'blend_psnr': 47.52, 'blend_q_ok': True, 'blur_ms': 43.72, 'blur_match': True, 'blur_psnr': 40.17, 'blur_q_ok': True}
+d56 56 {'check_ms': 6.93, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 36.96, 'blend_q_ok': True, 'blur_ms': 43.78, 'blur_match': True, 'blur_psnr': 29.45, 'blur_q_ok': True}
+d57 57 {'check_ms': 6.89, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 36.96, 'blend_q_ok': True, 'blur_ms': 43.65, 'blur_match': True, 'blur_psnr': 29.45, 'blur_q_ok': True}
+d58 58 {'check_ms': 6.9, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 45.94, 'blend_q_ok': True, 'blur_ms': 43.66, 'blur_match': True, 'blur_psnr': 32.18, 'blur_q_ok': True}
+d59 59 {'check_ms': 6.91, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 43.51, 'blend_q_ok': True, 'blur_ms': 43.71, 'blur_match': True, 'blur_psnr': 37.24, 'blur_q_ok': True}
+d60 60 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 38.47, 'blend_q_ok': True, 'blur_ms': 43.65, 'blur_match': True, 'blur_psnr': 34.5, 'blur_q_ok': True}
+d61 61 {'check_ms': 6.89, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 37.17, 'blend_q_ok': True, 'blur_ms': 43.72, 'blur_match': True, 'blur_psnr': 17.9, 'blur_q_ok': True}
+d62 62 {'check_ms': 6.89, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 40.67, 'blend_q_ok': True, 'blur_ms': 43.67, 'blur_match': True, 'blur_psnr': 21.59, 'blur_q_ok': True}
+d63 63 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 4.06, 'blend_match': True, 'blend_psnr': 45.57, 'blend_q_ok': True, 'blur_ms': 43.71, 'blur_match': True, 'blur_psnr': 22.93, 'blur_q_ok': True}
+d64 64 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 3.94, 'blend_match': True, 'blend_psnr': 35.94, 'blend_q_ok': True, 'blur_ms': 43.65, 'blur_match': True, 'blur_psnr': 20.36, 'blur_q_ok': True}
+d65 65 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 41.49, 'blend_q_ok': True, 'blur_ms': 43.65, 'blur_match': True, 'blur_psnr': 25.76, 'blur_q_ok': True}
+d66 66 {'check_ms': 6.91, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': 30.99, 'blend_q_ok': True, 'blur_ms': 43.67, 'blur_match': True, 'blur_psnr': 31.2, 'blur_q_ok': True}
+d67 67 {'check_ms': 6.88, 'check_match': True, 'blend_ms': 3.96, 'blend_match': True, 'blend_psnr': inf, 'blend_q_ok': True, 'blur_ms': 43.72, 'blur_match': True, 'blur_psnr': inf, 'blur_q_ok': True}
+d68 68 {'check_ms': 6.89, 'check_match': True, 'blend_ms': 3.95, 'blend_match': True, 'blend_psnr': inf, 'blend_q_ok': True, 'blur_ms': 43.83, 'blur_match': True, 'blur_psnr': inf, 'blur_q_ok': True}
+PL clock 187.498125 MHz; designs differing from the simulation: none

@@ -56,6 +56,27 @@ and in `make_cont_jobs.py` for the next 5120, queried with
 exhaustive error, repair and simulated power in `run_exhaustive.py`,
 `run_repair.py` and `run_glpower.py`.
 
+## FPGA (ZCU104)
+
+`approxrl/fpga/` implements the designs of the budget table on the XCZU7EV
+of a ZCU104 board with Vivado 2024.2 and runs both image kernels on the board
+under PYNQ; the results are in `approxrl/results/tcad/fpga/`.
+
+```bash
+cd approxrl
+python fpga/select_designs.py               # the designs of the budget table
+python fpga/run_ooc.py <work dir>           # LUTs and Fmax, constraint tightened
+python fpga/sim_pe.py <work dir>            # simulation of the processing element
+python fpga/build_sys.py <work dir> 3 200   # board design (DMA, PE, all designs)
+python fpga/board_inputs.py <dir>           # operand streams, expected digests
+PYNQ_URL=http://<board>:9090 PYNQ_PASSWORD=<password> \
+    python fpga/run_board.py <dir>          # run on the board
+```
+
+Vivado needs ASCII paths, and the board design a short one. The netlists of
+the AM-Lib designs are not included (see below); `select_designs.py` writes
+them when the library is present.
+
 ## Third-party inputs, not redistributed here
 
 | what | source |
