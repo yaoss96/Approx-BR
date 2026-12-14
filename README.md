@@ -65,13 +65,20 @@ under PYNQ; the results are in `approxrl/results/tcad/fpga/`.
 ```bash
 cd approxrl
 python fpga/select_designs.py               # the designs of the budget table
-python fpga/run_ooc.py <work dir>           # LUTs and Fmax, constraint tightened
-python fpga/sim_pe.py <work dir>            # simulation of the processing element
-python fpga/build_sys.py <work dir> 3 200   # board design (DMA, PE, all designs)
-python fpga/board_inputs.py <dir>           # operand streams, expected digests
+python fpga/run_ooc.py <work dir>           # each multiplier alone: LUTs, Fmax
+python fpga/board_inputs.py <dir>           # test image, expected digests
+# the 5x5 blur of the paper as an FPGA engine per design (blur_engine.v)
+python fpga/sim_blur.py <work dir> <id>     # simulation against the AIG
+python fpga/run_blur_ooc.py <work dir> 4 0 1 2 3 4 5 6 7   # LUTs, Fmax
+python fpga/run_blur_ooc.py merge
+python fpga/build_sys.py <work dir> 4 200 --blur <k>       # board designs 0..3
 PYNQ_URL=http://<board>:9090 PYNQ_PASSWORD=<password> \
-    python fpga/run_board.py <dir>          # run on the board
+    python fpga/run_blur_board.py <dir> 0 1 2 3            # run on the board
 ```
+
+The first board study (one multiplier per design in a multiply-accumulate
+element: `pe_top.v`, `build_sys.py` without `--blur`, `run_board.py`) is
+kept for reference.
 
 Vivado needs ASCII paths, and the board design a short one. The netlists of
 the AM-Lib designs are not included (see below); `select_designs.py` writes

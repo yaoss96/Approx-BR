@@ -1,19 +1,23 @@
 # Board design for the ZCU104 (PYNQ): Zynq UltraScale+ PS, an AXI DMA that
 # streams operand pairs to pe_top and its outputs back to DDR, and an AXI GPIO
 # with the configuration of pe_top (design, group size, divisor).
-#   vivado -mode batch -source build_sys.tcl -tclargs <dir> <threads> <MHz>
-# <dir> holds designs.v, mult_array.v (rtl.py) and pe_top.v; the bitstream
-# and the hardware handoff are copied to <dir>/approx_le.{bit,hwh}.
-lassign $argv dir threads freq
-# absolute: the project runs change Vivado's working directory
-set dir [file normalize $dir]
+#   vivado -mode batch -source build_sys.tcl -tclargs <dir> <threads> <MHz> [top]
+# <dir> holds the Verilog sources (rtl.py; pe_top.v): top is the module
+# between the DMA and the GPIO, pe_top (one multiplier per design) or
+# blur_top (the blur engines); the bitstream and the hardware handoff are
+# copied to <dir>/approx_le.{bit,hwh}.
+lassign $argv bdir threads freq top
+if {$top eq ""} { set top pe_top }
+# absolute: the project runs change Vivado's working directory; and not
+# named dir, which Vivado's own scripts (xguifrmwork) set globally
+set bdir [file normalize $bdir]
 set_param general.maxThreads $threads
 proc latest {name} { return [lindex [lsort [get_ipdefs -all xilinx.com:ip:$name:*]] end] }
 
-create_project -force sys $dir/sys -part xczu7ev-ffvc1156-2-e
+create_project -force sys $bdir/sys -part xczu7ev-ffvc1156-2-e
 set_property board_part [lindex [lsort [get_board_parts *zcu104*]] end] [current_project]
-add_files [list $dir/designs.v $dir/mult_array.v $dir/pe_top.v]
-set xdc $dir/bitstream.xdc
+add_files [glob $bdir/*.v]
+set xdc $bdir/bitstream.xdc
 set fh [open $xdc w]
 puts $fh "set_property BITSTREAM.GENERAL.COMPRESS TRUE \[current_design\]"
 close $fh
@@ -48,7 +52,7 @@ set_property -dict [list \
     CONFIG.C_ALL_OUTPUTS {1} CONFIG.C_GPIO_WIDTH {32} \
     CONFIG.C_IS_DUAL {1} CONFIG.C_ALL_OUTPUTS_2 {1} CONFIG.C_GPIO2_WIDTH {32}] $gpio
 
-set pe [create_bd_cell -type module -reference pe_top pe]
+set pe [create_bd_cell -type module -reference $top pe]
 
 set auto {Clk_master {Auto} Clk_slave {Auto} Clk_xbar {Auto} intc_ip {Auto} master_apm {0}}
 apply_bd_automation -rule xilinx.com:bd_rule:axi4 \
@@ -85,8 +89,8 @@ if {[get_property PROGRESS [get_runs impl_1]] != "100%"} {
     error "implementation failed"
 }
 open_run impl_1
-report_timing_summary -max_paths 3 -file $dir/sys_timing.rpt
-report_utilization -file $dir/sys_util.rpt
-report_utilization -hierarchical -hierarchical_depth 4 -file $dir/sys_util_hier.rpt
-file copy -force [glob $dir/sys/sys.runs/impl_1/*.bit] $dir/approx_le.bit
-file copy -force [glob $dir/sys/sys.gen/sources_1/bd/le/hw_handoff/le.hwh] $dir/approx_le.hwh
+report_timing_summary -max_paths 3 -file $bdir/sys_timing.rpt
+report_utilization -file $bdir/sys_util.rpt
+report_utilization -hierarchical -hierarchical_depth 4 -file $bdir/sys_util_hier.rpt
+file copy -force [glob $bdir/sys/sys.runs/impl_1/*.bit] $bdir/approx_le.bit
+file copy -force [glob $bdir/sys/sys.gen/sources_1/bd/le/hw_handoff/le.hwh] $bdir/approx_le.hwh

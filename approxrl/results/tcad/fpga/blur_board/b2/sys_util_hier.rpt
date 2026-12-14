@@ -1,0 +1,90 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.2 (win64) Build 5239630 Fri Nov 08 22:35:27 MST 2024
+| Date         : Mon Dec 14 13:24:52 2026
+| Host         : y running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 4 -file Q:/b2/sys_util_hier.rpt
+| Design       : le_wrapper
+| Device       : xczu7ev-ffvc1156-2-e
+| Speed File   : -2
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------------------------------------+---------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+|                        Instance                        |                             Module                            | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | URAM | DSP Blocks |
++--------------------------------------------------------+---------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+| le_wrapper                                             |                                                         (top) |      82301 |      79912 |    1390 |  999 | 42424 |     20 |      2 |    0 |          0 |
+|   le_i                                                 |                                                            le |      82301 |      79912 |    1390 |  999 | 42424 |     20 |      2 |    0 |          0 |
+|     (le_i)                                             |                                                            le |          0 |          0 |       0 |    0 |     0 |      0 |      0 |    0 |          0 |
+|     axi_smc                                            |                                                  le_axi_smc_0 |       2182 |       1566 |     582 |   34 |  3960 |      0 |      0 |    0 |          0 |
+|       (axi_smc)                                        |                                                  le_axi_smc_0 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |    0 |          0 |
+|       inst                                             |                                          le_axi_smc_0_bd_08ca |       2182 |       1566 |     582 |   34 |  3960 |      0 |      0 |    0 |          0 |
+|         clk_map                                        |                              le_axi_smc_0_clk_map_imp_111P2ZD |         12 |         11 |       0 |    1 |    22 |      0 |      0 |    0 |          0 |
+|         m00_exit_pipeline                              |                     le_axi_smc_0_m00_exit_pipeline_imp_YQ8E4I |        307 |        289 |       0 |   18 |   832 |      0 |      0 |    0 |          0 |
+|         m00_nodes                                      |                             le_axi_smc_0_m00_nodes_imp_CIPYUM |        679 |        380 |     298 |    1 |   724 |      0 |      0 |    0 |          0 |
+|         m00_sc2axi                                     |                                 le_axi_smc_0_bd_08ca_m00s2a_0 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |    0 |          0 |
+|         s00_axi2sc                                     |                                 le_axi_smc_0_bd_08ca_s00a2s_0 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |    0 |          0 |
+|         s00_entry_pipeline                             |                   le_axi_smc_0_s00_entry_pipeline_imp_1YHAGLD |        280 |        280 |       0 |    0 |   574 |      0 |      0 |    0 |          0 |
+|         s00_nodes                                      |                            le_axi_smc_0_s00_nodes_imp_1TEMUMZ |        262 |        134 |     128 |    0 |   317 |      0 |      0 |    0 |          0 |
+|         s01_axi2sc                                     |                                 le_axi_smc_0_bd_08ca_s01a2s_0 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |    0 |          0 |
+|         s01_entry_pipeline                             |                    le_axi_smc_0_s01_entry_pipeline_imp_S58EOL |        283 |        269 |       0 |   14 |   643 |      0 |      0 |    0 |          0 |
+|         s01_nodes                                      |                             le_axi_smc_0_s01_nodes_imp_WXQTBH |        361 |        205 |     156 |    0 |   391 |      0 |      0 |    0 |          0 |
+|         switchboards                                   |                          le_axi_smc_0_switchboards_imp_ZLKIHB |          0 |          0 |       0 |    0 |   457 |      0 |      0 |    0 |          0 |
+|     cfg                                                |                                                      le_cfg_0 |         61 |         61 |       0 |    0 |   222 |      0 |      0 |    0 |          0 |
+|       U0                                               |                                             le_cfg_0_axi_gpio |         61 |         61 |       0 |    0 |   222 |      0 |      0 |    0 |          0 |
+|         (U0)                                           |                                             le_cfg_0_axi_gpio |          0 |          0 |       0 |    0 |    34 |      0 |      0 |    0 |          0 |
+|         AXI_LITE_IPIF_I                                |                                        le_cfg_0_axi_lite_ipif |         59 |         59 |       0 |    0 |    58 |      0 |      0 |    0 |          0 |
+|         gpio_core_1                                    |                                            le_cfg_0_GPIO_Core |          2 |          2 |       0 |    0 |   130 |      0 |      0 |    0 |          0 |
+|     dma                                                |                                                      le_dma_0 |       1901 |       1758 |       8 |  135 |  2747 |      4 |      2 |    0 |          0 |
+|       (dma)                                            |                                                      le_dma_0 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |    0 |          0 |
+|       U0                                               |                                              le_dma_0_axi_dma |       1901 |       1758 |       8 |  135 |  2747 |      4 |      2 |    0 |          0 |
+|         INCLUDE_MM2S_SOF_EOF_GENERATOR.I_MM2S_DMA_MNGR |                                    le_dma_0_axi_dma_mm2s_mngr |         14 |         14 |       0 |    0 |    76 |      0 |      0 |    0 |          0 |
+|         INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR |                                    le_dma_0_axi_dma_s2mm_mngr |         29 |         29 |       0 |    0 |   104 |      0 |      0 |    0 |          0 |
+|         I_AXI_DMA_REG_MODULE                           |                                   le_dma_0_axi_dma_reg_module |        141 |        141 |       0 |    0 |   265 |      0 |      0 |    0 |          0 |
+|         I_PRMRY_DATAMOVER                              |                                        le_dma_0_axi_datamover |       1701 |       1558 |       8 |  135 |  2264 |      4 |      2 |    0 |          0 |
+|         I_RST_MODULE                                   |                                   le_dma_0_axi_dma_rst_module |         16 |         16 |       0 |    0 |    38 |      0 |      0 |    0 |          0 |
+|     pe                                                 |                                                       le_pe_0 |      76830 |      75286 |     760 |  784 | 34009 |     16 |      0 |    0 |          0 |
+|       inst                                             |                                              le_pe_0_blur_top |      76830 |      75286 |     760 |  784 | 34009 |     16 |      0 |    0 |          0 |
+|         (inst)                                         |                                              le_pe_0_blur_top |        228 |        228 |       0 |    0 |     1 |      0 |      0 |    0 |          0 |
+|         e0                                             |                                                le_pe_0_be_d08 |       5258 |       5155 |      56 |   47 |  2282 |      1 |      0 |    0 |          0 |
+|         e1                                             |                                                le_pe_0_be_d09 |       7363 |       7286 |      40 |   37 |  1996 |      1 |      0 |    0 |          0 |
+|         e10                                            |                                                le_pe_0_be_d40 |       4372 |       4257 |      56 |   59 |  2177 |      1 |      0 |    0 |          0 |
+|         e11                                            |                                                le_pe_0_be_d43 |       2823 |       2754 |      32 |   37 |  1531 |      1 |      0 |    0 |          0 |
+|         e12                                            |                                                le_pe_0_be_d54 |       2253 |       2165 |      40 |   48 |  1796 |      1 |      0 |    0 |          0 |
+|         e13                                            |                                                le_pe_0_be_d58 |       2553 |       2440 |      48 |   65 |  2182 |      1 |      0 |    0 |          0 |
+|         e14                                            |                                                le_pe_0_be_d61 |       1623 |       1554 |      32 |   37 |  1305 |      1 |      0 |    0 |          0 |
+|         e15                                            |                                                le_pe_0_be_d62 |       1694 |       1624 |      40 |   30 |  1314 |      1 |      0 |    0 |          0 |
+|         e2                                             |                                                le_pe_0_be_d10 |       7280 |       7183 |      48 |   49 |  2391 |      1 |      0 |    0 |          0 |
+|         e3                                             |                                                le_pe_0_be_d12 |       4470 |       4375 |      48 |   47 |  2141 |      1 |      0 |    0 |          0 |
+|         e4                                             |                                                le_pe_0_be_d24 |       6764 |       6648 |      56 |   60 |  2632 |      1 |      0 |    0 |          0 |
+|         e5                                             |                                                le_pe_0_be_d26 |       6045 |       5964 |      40 |   41 |  1845 |      1 |      0 |    0 |          0 |
+|         e6                                             |                                                le_pe_0_be_d28 |       3448 |       3345 |      56 |   47 |  2034 |      1 |      0 |    0 |          0 |
+|         e7                                             |                                                le_pe_0_be_d29 |       7293 |       7171 |      56 |   66 |  2736 |      1 |      0 |    0 |          0 |
+|         e8                                             |                                                le_pe_0_be_d31 |       7138 |       7025 |      56 |   57 |  2823 |      1 |      0 |    0 |          0 |
+|         e9                                             |                                                le_pe_0_be_d39 |       6228 |       6115 |      56 |   57 |  2823 |      1 |      0 |    0 |          0 |
+|     ps                                                 |                                                       le_ps_0 |          0 |          0 |       0 |    0 |     0 |      0 |      0 |    0 |          0 |
+|       inst                                             |                le_ps_0_zynq_ultra_ps_e_v3_5_5_zynq_ultra_ps_e |          0 |          0 |       0 |    0 |     0 |      0 |      0 |    0 |          0 |
+|     ps_axi_periph                                      |                                            le_ps_axi_periph_0 |       1314 |       1229 |      40 |   45 |  1446 |      0 |      0 |    0 |          0 |
+|       s00_couplers                                     |                                       s00_couplers_imp_WRUBHG |       1199 |       1114 |      40 |   45 |  1317 |      0 |      0 |    0 |          0 |
+|         auto_ds                                        |                                le_ps_axi_periph_imp_auto_ds_0 |        817 |        777 |      40 |    0 |   884 |      0 |      0 |    0 |          0 |
+|         auto_pc                                        |                                le_ps_axi_periph_imp_auto_pc_0 |        382 |        337 |       0 |   45 |   433 |      0 |      0 |    0 |          0 |
+|       xbar                                             |                                   le_ps_axi_periph_imp_xbar_0 |        116 |        116 |       0 |    0 |   129 |      0 |      0 |    0 |          0 |
+|         inst                                           | le_ps_axi_periph_imp_xbar_0_axi_crossbar_v2_1_34_axi_crossbar |        116 |        116 |       0 |    0 |   129 |      0 |      0 |    0 |          0 |
+|     rst_ps_187M                                        |                                              le_rst_ps_187M_0 |         16 |         15 |       0 |    1 |    40 |      0 |      0 |    0 |          0 |
+|       U0                                               |                               le_rst_ps_187M_0_proc_sys_reset |         16 |         15 |       0 |    1 |    40 |      0 |      0 |    0 |          0 |
+|         (U0)                                           |                               le_rst_ps_187M_0_proc_sys_reset |          0 |          0 |       0 |    0 |     8 |      0 |      0 |    0 |          0 |
+|         EXT_LPF                                        |                                          le_rst_ps_187M_0_lpf |          5 |          4 |       0 |    1 |    17 |      0 |      0 |    0 |          0 |
+|         SEQ                                            |                                 le_rst_ps_187M_0_sequence_psr |         11 |         11 |       0 |    0 |    15 |      0 |      0 |    0 |          0 |
++--------------------------------------------------------+---------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

@@ -1849,46 +1849,45 @@ def applications(D):
 
 
 def fpga():
-    """The designs of Table V on the ZCU104 (fpga/): LUTs and Fmax of each
-    multiplier between registers (run_ooc.py), and the board run
-    (board_app.py)."""
+    """The blur of Section VI-F as an FPGA engine with the multiplier of each
+    design of Table V (fpga/): LUTs and Fmax of the whole engine
+    (run_blur_ooc.py), the PSNR measured on the ZCU104 (board_blur.py), and
+    the figure of blur outputs."""
     R = os.path.join(TD.TC, "fpga")
     sel = TD._load(os.path.join(R, "designs.json"))
-    ooc = TD._load(os.path.join(R, "ooc.json"))
-    if not sel or not ooc:
+    bo = TD._load(os.path.join(R, "blur_ooc.json"))
+    if not sel or not bo:
         return
-    O = ooc["designs"]
-    # the text says that no design uses DSP slices or block RAM
-    assert all(o["dsps"] == 0 and o["brams"] == 0
-               for o in O.values()), "a design uses DSPs or block RAM"
-    # and that every Fmax is within 2% (or at the clock-buffer limit)
-    assert all(o["converged"] for o in O.values()), "Fmax search unfinished"
-    mac("FpgaBufgMHz", f(1e3 / ooc["bufg_min_ns"], 0))
-    mac("FpgaNcapped", sum(o["capped"] for o in O.values()))
+    E = bo["designs"]
+    # the text says that the engines use no DSP slice
+    assert all(e["dsps"] == 0 for e in E.values()), "an engine uses DSPs"
+    mac("FpgaBufgMHz", f(1e3 / bo["bufg_min_ns"], 0))
+    board, clocks, nbits = {}, set(), 0
+    for path in sorted(glob.glob(os.path.join(R, "blur_board", "b*",
+                                              "board_blur_results.json"))):
+        r = TD._load(path)
+        nbits += 1
+        clocks.add(round(r["pl_clock_mhz"], 1))
+        board.update(r["designs"])
 
     def lutns(i):
-        return O[i]["luts"] * 1e3 / O[i]["fmax"]
+        return E[i]["luts"] * 1e3 / E[i]["fmax"]
 
-    def pick(r):
-        """OPACT: the cheaper of its two adders (as in the ASIC tables)."""
-        ids = [r["id"]] + ([r["alt"]] if r.get("alt") else [])
-        return min(ids, key=lutns)
+    def engine(r):
+        """The engine of a table entry (OPACT: of the adder it was built
+        with, run_blur_ooc.engines)."""
+        return next(i for i in [r["id"], r.get("alt")] if i in E)
 
     cols = BUDGET_COLS
-    grid = {}
-    for r in sel["rows"]:
-        if r["id"]:
-            grid[(r["eps"], r["col"])] = pick(r)
+    grid = {(r["eps"], r["col"]): engine(r) for r in sel["rows"] if r["id"]}
     budgets = sorted({r["eps"] for r in sel["rows"]})
-    B = os.path.join(R, "board")
-    br = TD._load(os.path.join(B, "board_results.json"))
-    spec = [("LUTs", lambda i: O[i]["luts"], min, 0),
-            ("$F_\\mathrm{max}$ (MHz)", lambda i: O[i]["fmax"], max, 0)]
-    if br:
+    spec = [("LUTs", lambda i: E[i]["luts"], min, 0),
+            ("$F_\\mathrm{max}$ (MHz)", lambda i: E[i]["fmax"], max, 0)]
+    if board:
         # not ranked: a design more accurate than its budget needs has a
         # higher PSNR and a higher cost
-        spec.append(("Blur PSNR on the board (dB)",
-                     lambda i: br["designs"][i]["blur_psnr"], None, 1))
+        spec.append(("PSNR on the board (dB)", lambda i: board[i]["psnr"],
+                     None, 1))
     blocks = []
     for name, val, better, nd in spec:
         L = [f"\\multicolumn{{{len(cols) + 1}}}{{l}}{{\\emph{{{name}}}}}\\\\"]
@@ -1905,109 +1904,138 @@ def fpga():
                 cells.append(f"\\textbf{{{s}}}" if v[c] == top else s)
             L.append(" & ".join(cells) + " \\\\")
         blocks.append("\n".join(L))
-    head = budget_head(cols)
-    write_tex("tab_fpga.tex", TAB_FPGA.replace("@@HEAD@@", head).replace(
-        "@@ROWS@@", "\n\\midrule\n".join(blocks)).replace(
-        "@@COLS@@", "r" * (len(cols) + 1)))
+    write_tex("tab_fpga.tex", TAB_FPGA.replace("@@HEAD@@", budget_head(cols))
+              .replace("@@ROWS@@", "\n\\midrule\n".join(blocks))
+              .replace("@@COLS@@", "r" * (len(cols) + 1)))
     # the policy against the other families, budget by budget
     others = [c for c, _ in cols if c != "rl"]
-    for tag, val, lower in (("Lut", lambda i: O[i]["luts"], True),
-                            ("Fmax", lambda i: O[i]["fmax"], False),
+    for tag, val, lower in (("Lut", lambda i: E[i]["luts"], True),
+                            ("Fmax", lambda i: E[i]["fmax"], False),
                             ("LutNs", lutns, True)):
-        win, n = 0, 0
+        win = 0
         for e in budgets:
-            if (e, "rl") not in grid:
-                continue
-            o = [val(grid[(e, c)]) for c in others if (e, c) in grid]
-            me = val(grid[(e, "rl")])
-            n += 1
-            win += int(me < min(o)) if lower else int(me > max(o))
+            if (e, "rl") in grid:
+                o = [val(grid[(e, c)]) for c in others if (e, c) in grid]
+                me = val(grid[(e, "rl")])
+                win += int(me < min(o)) if lower else int(me > max(o))
         mac(f"FpgaWin{tag}", win)
         for c in others:
             pairs = [(val(grid[(e, "rl")]), val(grid[(e, c)])) for e in budgets
                      if (e, "rl") in grid and (e, c) in grid]
-            w = sum((a < b) if lower else (a > b) for a, b in pairs)
-            mac(f"FpgaVs{TAB_FPGA_TAGS[c]}{tag}", w)
-            mac(f"FpgaVs{TAB_FPGA_TAGS[c]}{tag}Gain",
-                f(100 * float(np.mean([1 - a / b if lower else a / b - 1
-                                       for a, b in pairs])), 1))
-    # the families far behind: the fewest budgets the policy wins against
-    # any of them, in LUTs times period
+            mac(f"FpgaVs{TAB_FPGA_TAGS[c]}{tag}",
+                sum((a < b) if lower else (a > b) for a, b in pairs))
+            gain = 100 * float(np.mean([1 - a / b if lower else a / b - 1
+                                        for a, b in pairs]))
+            mac(f"FpgaVs{TAB_FPGA_TAGS[c]}{tag}Gain", f(gain, 1))
+            mac(f"FpgaVs{TAB_FPGA_TAGS[c]}{tag}Excess", f(-gain, 1))
     far = ("library", "evoapprox", "floor", "ga", "opact", "nsga2")
     mac("FpgaVsFarMinLutNs", min(
         sum(lutns(grid[(e, "rl")]) < lutns(grid[(e, c)]) for e in budgets
             if (e, "rl") in grid and (e, c) in grid) for c in far))
-    # the published designs with adders built from gates: carry chains used
-    # and the budgets at which the library is the slowest of the row
-    gate = [grid[(e, c)] for e in budgets for c in ("library", "evoapprox")
-            if (e, c) in grid]
-    # the text says that these designs use no carry chain
-    assert max(O[i]["carry8"] for i in gate) == 0, "gate adders use CARRY8"
-    mac("FpgaLibSlowest", sum(
-        O[grid[(e, "library")]]["fmax"] <= min(O[grid[(e, c)]]["fmax"]
-                                              for c, _ in cols if (e, c) in grid)
-        for e in budgets if (e, "library") in grid))
     mac("FpgaNbudget", len(budgets))
-    mac("FpgaNdesigns", len({i for v in grid.values() for i in [v]}))
-    mac("FpgaNimpl", len(O))
+    mac("FpgaNdesigns", len(set(grid.values())))
+    mac("FpgaNimpl", len(E))
+    luts = [E[i]["luts"] for i in set(grid.values())]
+    mac("FpgaEngLutLo", min(luts))
+    mac("FpgaEngLutHi", max(luts))
+    brams = {E[i]["brams"] for i in E}
+    assert len(brams) == 1, "engines differ in block RAM"
+    mac("FpgaEngBram", brams.pop())
+    mac("FpgaEngMet", sum(E[i]["met"] for i in E))
+    # the block RAM bounds the fastest engines: its minimum period is the
+    # smallest T - WPWS, and the engines limited by it reach exactly that
+    bram_ns = min(E[i]["T"] - E[i]["wpws"] for i in E)
+    mac("FpgaBramMHz", f(1e3 / bram_ns, 0))
+    mac("FpgaNbramLimited", sum(E[i]["wpws"] < E[i]["wns"] for i in E))
     # exact references
     for r in sel["refs"]:
         tag = "Dadda" if "Dadda" in r["name"] else "Vivado"
-        mac(f"Fpga{tag}Lut", O[r["id"]]["luts"])
-        mac(f"Fpga{tag}Fmax", f(O[r["id"]]["fmax"], 0))
-        mac(f"Fpga{tag}LutNs", f(lutns(r["id"]), 0))
-    # the policy's designs against Vivado's exact multiplier
-    viv_id = next(r["id"] for r in sel["refs"] if "Vivado" in r["name"])
+        mac(f"Fpga{tag}Lut", E[r["id"]]["luts"])
+        mac(f"Fpga{tag}Fmax", f(E[r["id"]]["fmax"], 0))
+    viv = next(r["id"] for r in sel["refs"] if "Vivado" in r["name"])
     mine = [grid[(e, "rl")] for e in budgets if (e, "rl") in grid]
-    less = [100 * (1 - O[i]["luts"] / O[viv_id]["luts"]) for i in mine]
-    fast = [100 * (O[i]["fmax"] / O[viv_id]["fmax"] - 1) for i in mine]
+    less = [100 * (1 - E[i]["luts"] / E[viv]["luts"]) for i in mine]
+    fast = [100 * (E[i]["fmax"] / E[viv]["fmax"] - 1) for i in mine]
     mac("FpgaRlLutLessVivadoLo", f(min(less), 0))
     mac("FpgaRlLutLessVivadoHi", f(max(less), 0))
     mac("FpgaRlFmaxOverVivadoLo", f(min(fast), 0))
     mac("FpgaRlFmaxOverVivadoHi", f(max(fast), 0))
-    # how the ASIC cost ranks the designs on the FPGA
+    # how the ASIC cost ranks the engines
     from scipy.stats import spearmanr
-    asic = {}
-    for r in sel["rows"]:
-        if r["id"]:
-            asic[grid[(r["eps"], r["col"])]] = r["adp"]
+    asic = {grid[(r["eps"], r["col"])]: r["adp"] for r in sel["rows"]
+            if r["id"]}
     ks = sorted(asic)
     mac("FpgaSpearman", f(spearmanr([asic[k] for k in ks],
                                     [lutns(k) for k in ks]).statistic, 2))
-    # budgets at which some design of the table has fewer LUTs than Vivado's
-    # exact multiplier
-    viv = next(O[r["id"]] for r in sel["refs"] if "Vivado" in r["name"])
-    below = [e for e in budgets if any(O[grid[(e, c)]]["luts"] < viv["luts"]
-                                       for c, _ in cols if (e, c) in grid)]
-    mac("FpgaBelowVivadoFrom", f"{100 * min(below):.2g}" if below else "none")
-    # the board run
-    bd = TD._load(os.path.join(B, "board_design.json"))
-    if bd and br:
-        mac("FpgaBoardMHz", f(br["pl_clock_mhz"], 1))
-        res = br["designs"]
-        ok = [i for i, r in res.items()
-              if all(v for k, v in r.items() if k.endswith(("_match", "_q_ok")))]
-        # the text says that every design reproduces the simulation
-        assert len(ok) == len(res), "board results differ from the simulation"
-        mac("FpgaBoardN", len(res))
-        mac("FpgaClockNs", f(1e3 / br["pl_clock_mhz"], 2))
-        blur_ms = float(np.median([r["blur_ms"] for r in res.values()]))
-        mac("FpgaBlurMs", f(blur_ms, 0))
-        # wall-clock time per product of the blur, DMA set-up included
-        mac("FpgaNsPerMac", f(1e6 * blur_ms / br["words"]["blur"], 2))
-        mac("FpgaBlendMs", f(float(np.median([r["blend_ms"]
-                                              for r in res.values()])), 1))
-        # | Site Type | Used | Fixed | Prohibited | Available | Util% |
-        rows = {}
-        for ln in open(os.path.join(B, "sys_util.rpt")):
-            c = [x.strip() for x in ln.split("|")]
-            if len(c) == 8 and c[1].rstrip("*") and c[2].isdigit():
-                rows.setdefault(c[1].rstrip("*").strip(), (c[2], c[6]))
-        for key, tag in (("CLB LUTs", "Lut"), ("CLB Registers", "Ff"),
-                         ("Block RAM Tile", "Bram")):
-            if key in rows:
-                mac(f"FpgaSys{tag}", rows[key][0])
-                mac(f"FpgaSys{tag}Pct", rows[key][1])
+    if not board:
+        return
+    # the board: every engine reproduces the simulation (the text says so)
+    assert set(board) >= set(E), "engines missing on the board"
+    assert all(r["match"] and r["q_ok"] for r in board.values()), \
+        "board results differ from the simulation"
+    assert len(clocks) == 1, "bitstreams at different clocks"
+    clk = clocks.pop()
+    mac("FpgaBoardMHz", f(clk, 1))
+    mac("FpgaBoardBits", nbits)
+    mac("FpgaBoardN", len(board))
+    ms = float(np.median([r["ms"] for r in board.values()]))
+    mac("FpgaBlurMs", f(ms, 2))
+    first = TD._load(glob.glob(os.path.join(R, "blur_board", "b*",
+                                            "board_blur_results.json"))[0])
+    mac("FpgaNsPerPixel", f(1e6 * ms / first["words"], 2))
+    mac("FpgaClockNs", f(1e3 / clk, 2))
+    blur_figure(R, grid, board)
+
+
+# the outputs shown in Fig. (fig:blur): the loosest budget of the table,
+# where the differences are visible, for these families
+BLUR_FIG = (("rl", "Approx-LE"), ("rules", "Rules"), ("floor", "Floor"),
+            ("library", "Library"), ("evoapprox", "EvoApproxLib"),
+            ("opact", "OPACT"), ("nsga2", "NSGA-II"))
+BLUR_CROP = (slice(100, 340), slice(136, 376))      # the face, 240 x 240
+
+
+def blur_figure(R, grid, board):
+    import apps
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    imgs = {}
+    for path in glob.glob(os.path.join(R, "blur_board", "b*",
+                                       "blur_images.npz")):
+        with np.load(path) as z:
+            imgs.update({k: z[k] for k in z.files})
+    X = apps.load_image()
+    ref = np.clip(apps.smooth16(apps.exact_mul, X), 0, 255).astype(np.uint8)
+    e = max(e for e, _ in grid)
+    panels = [("exact", "Exact", ref, None)]
+    for c, name in BLUR_FIG:
+        i = grid[(e, c)]
+        panels.append((c, name, imgs[i], board[i]["psnr"]))
+    cells = []
+    for k, (c, name, img, p) in enumerate(panels):
+        fn = f"blur_{k}.png"
+        plt.imsave(os.path.join(OUT, fn), img[BLUR_CROP], cmap="gray",
+                   vmin=0, vmax=255)
+        sub = f"({chr(97 + k)}) {name}" + (
+            "\\\\[-0.3mm]\\phantom{(a)} " + f"{p:.1f}\\,dB" if p else
+            "\\\\[-0.3mm]\\phantom{(a)} reference")
+        cells.append("\\begin{minipage}[t]{0.243\\columnwidth}\\centering"
+                     f"\\includegraphics[width=\\linewidth]{{tcad/data/{fn}}}"
+                     f"\\\\[-0.4mm]{{\\scriptsize {sub}}}\\end{{minipage}}")
+    body = ("%\n".join(cells[:4]) + "\\\\[1mm]\n" + "%\n".join(cells[4:]))
+    write_tex("fig_blur.tex", FIG_BLUR.replace("@@BODY@@", body).replace(
+        "@@EPS@@", f"{100 * e:g}"))
+
+
+FIG_BLUR = r"""\begin{figure}[t]
+\centering
+@@BODY@@
+\caption{Blur of the face region of the test image on the board, with the
+multiplier each family returns at $\epsilon{=}@@EPS@@\%$, and its PSNR.}
+\label{fig:blur}
+\end{figure}
+"""
 
 
 TAB_FPGA_TAGS = {"library": "Lib", "evoapprox": "Evo", "floor": "Floor",
@@ -2015,10 +2043,10 @@ TAB_FPGA_TAGS = {"library": "Lib", "evoapprox": "Evo", "floor": "Floor",
                  "nsga2": "Nsga", "nsga2r": "NsgaRules"}
 
 TAB_FPGA = r"""\begin{table*}[t]
-\caption{The designs of Table~\ref{tab:budget} on the XCZU7EV of a ZCU104
-board (Vivado 2024.2): LUTs and $F_\mathrm{max}$ of each multiplier between
-registers, with its clock constraint tightened until timing fails (bold: best
-of the row), and the blur PSNR measured on the board.}
+\caption{The blur as an FPGA engine with the multiplier of each design of
+Table~\ref{tab:budget} (ZCU104, Vivado 2024.2): LUTs and $F_\mathrm{max}$ of
+the engine, its clock constraint tightened (bold: best of the row), and its
+PSNR on the board.}
 \label{tab:fpga}
 \centering\footnotesize
 \setlength{\tabcolsep}{5pt}
