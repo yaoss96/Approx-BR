@@ -1952,7 +1952,7 @@ def apphw():
 # the outputs shown in Fig. (fig:blur): the loosest budget of the table,
 # where the differences are visible, for these families
 BLUR_FIG = (("rl", "Approx-LE"), ("rules", "Rules"), ("floor", "Floor"),
-            ("ga", "GA"), ("evoapprox", "EvoApproxLib"),
+            ("nsga2r", "Seeded NSGA-II"), ("evoapprox", "EvoApproxLib"),
             ("opact", "OPACT"), ("nsga2", "NSGA-II"))
 BLUR_CROP = (slice(70, 310), slice(200, 440))      # cup and spoon, 240 x 240
 

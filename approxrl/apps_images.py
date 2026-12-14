@@ -26,7 +26,7 @@ import apps  # noqa: E402
 import exhaustive  # noqa: E402
 
 R = os.path.join(HERE, "results", "tcad")
-FAMILIES = ("rl", "rules", "floor", "ga", "evoapprox", "opact", "nsga2")
+FAMILIES = ("rl", "rules", "floor", "nsga2r", "evoapprox", "opact", "nsga2")
 
 
 def main():
