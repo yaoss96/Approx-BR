@@ -56,35 +56,20 @@ and in `make_cont_jobs.py` for the next 5120, queried with
 exhaustive error, repair and simulated power in `run_exhaustive.py`,
 `run_repair.py` and `run_glpower.py`.
 
-## The blur datapath
+## Applications and the FPGA (ZCU104)
 
-The application section of the manuscript synthesizes the 5x5 blur with the
-multiplier of each design of the budget table in the flow above (the 25
-multipliers and the adder tree of one output pixel), and evaluates both
-image kernels on scikit-image's coffee photograph:
-
-```bash
-cd approxrl
-python fpga/select_designs.py      # the designs of the budget table
-python blur_pe.py 3                # area and delay of each datapath
-python run_apps_tcad.py <lists>    # PSNR of the blend and the blur
-python apps_images.py              # the blur outputs of the figure
-```
-
-## FPGA (ZCU104)
-
-An earlier evaluation, not in the manuscript any more.
-
-`approxrl/fpga/` implements the designs of the budget table on the XCZU7EV
-of a ZCU104 board with Vivado 2024.2 and runs both image kernels on the board
-under PYNQ; the results are in `approxrl/results/tcad/fpga/`.
+The application section of the manuscript runs both image kernels with every
+design on the central 512 columns of scikit-image's coffee photograph
+(`apps.load_tcad_image`), and implements the 5x5 blur as an FPGA engine with
+the multiplier of each design of the budget table (`fpga/blur_engine.v`) on
+the XCZU7EV of a ZCU104 board with Vivado 2024.2, run under PYNQ; the results
+are in `approxrl/results/tcad/fpga/`.
 
 ```bash
 cd approxrl
+python run_apps_tcad.py <lists>             # PSNR of the blend and the blur
 python fpga/select_designs.py               # the designs of the budget table
-python fpga/run_ooc.py <work dir>           # each multiplier alone: LUTs, Fmax
 python fpga/board_inputs.py <dir>           # test image, expected digests
-# the 5x5 blur of the paper as an FPGA engine per design (blur_engine.v)
 python fpga/sim_blur.py <work dir> <id>     # simulation against the AIG
 python fpga/run_blur_ooc.py <work dir> 4 0 1 2 3 4 5 6 7   # LUTs, Fmax
 python fpga/run_blur_ooc.py merge
@@ -93,9 +78,13 @@ PYNQ_URL=http://<board>:9090 PYNQ_PASSWORD=<password> \
     python fpga/run_blur_board.py <dir> 0 1 2 3            # run on the board
 ```
 
-The first board study (one multiplier per design in a multiply-accumulate
-element: `pe_top.v`, `build_sys.py` without `--blur`, `run_board.py`) is
-kept for reference.
+Two earlier studies are kept for reference, not in the manuscript: each
+multiplier alone on the FPGA (`fpga/run_ooc.py`), and in a multiply-accumulate
+element on the board (`pe_top.v`, `build_sys.py` without `--blur`,
+`run_board.py`; its results were taken on matplotlib's `grace_hopper.jpg`,
+`apps.load_image`). `blur_pe.py` synthesizes the blur as a datapath in the
+standard-cell flow above (the 25 multipliers and the adder tree of one output
+pixel; `results/tcad/blur_pe.json`), also not in the manuscript.
 
 Vivado needs ASCII paths, and the board design a short one. The netlists of
 the AM-Lib designs are not included (see below); `select_designs.py` writes

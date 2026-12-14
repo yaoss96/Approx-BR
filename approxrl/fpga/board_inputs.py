@@ -1,8 +1,9 @@
 """Inputs of the board run (board_app.py) and the results it must reproduce.
 
-The operand streams of the 16-bit blend and 5x5 Gaussian blur of apps.py,
-in the order pe_top consumes them ({b, a} words, the products of one output
-pixel consecutive: 2 for the blend, 25 for the blur), and 2^20 random operand
+The operand streams of the 16-bit blend and 5x5 Gaussian blur of apps.py on
+the test image (apps.load_tcad_image), in the order pe_top consumes them
+({b, a} words, the products of one output pixel consecutive: 2 for the blend,
+25 for the blur), and 2^20 random operand
 pairs (with all-ones operands mixed in) whose products are checked one by
 one.  For every design, the sums the paper's simulation gives
 (exhaustive.aig_products on its and-inverter graph, as run_apps_tcad.py) are
@@ -40,7 +41,7 @@ GROUP = {"blend": 2, "blur": 25, "check": 1}
 
 def streams():
     """(a, b) operand arrays of each stream, products of an output adjacent."""
-    X = apps.load_image()
+    X = apps.load_tcad_image()
     Y = apps.second_image(X.shape)
     S = {}
 

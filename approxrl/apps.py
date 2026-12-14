@@ -101,10 +101,12 @@ def load_image():
 
 def load_tcad_image():
     """The test image of the journal version: scikit-image's coffee
-    photograph (CC0, 400 x 600), in gray levels as load_image()."""
+    photograph (CC0), in gray levels as load_image(), its central 512
+    columns (400 x 512), the row length of the FPGA engines' line buffer."""
     from skimage import data
     im = data.coffee().astype(np.float64)
     im = 0.299 * im[..., 0] + 0.587 * im[..., 1] + 0.114 * im[..., 2]
+    im = im[:, 44:556]
     return np.clip(np.round(im), 0, 255).astype(np.uint8)
 
 

@@ -27,7 +27,7 @@ def main():
     pad = os.path.join(inputs, "blur_pad.npy")
     if not os.path.exists(pad):
         # the padding of apps.smooth16
-        np.save(pad, np.pad(apps.load_image(), 2, mode="reflect")
+        np.save(pad, np.pad(apps.load_tcad_image(), 2, mode="reflect")
                 .astype(np.uint8))
     b = pynq_remote.Board()
     for batch in sys.argv[2:]:
