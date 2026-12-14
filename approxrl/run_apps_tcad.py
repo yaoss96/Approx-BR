@@ -1,7 +1,7 @@
 """Application quality of every design through its and-inverter graph.
 
-The 16-bit blend and 5x5 Gaussian-blur kernels of apps.py are run with the
-products of each netlist (exhaustive.aig_products), so the policy's designs,
+The 16-bit blend and 5x5 Gaussian-blur kernels of apps.py are run on the
+journal's test image (apps.load_tcad_image) with the products of each netlist (exhaustive.aig_products), so the policy's designs,
 the rule-based floor and the library designs go through the same path.  For
 each design: PSNR of both kernels and the mean signed error of the products
 the kernel issued, relative to their mean (the bias that accumulates in the
@@ -56,7 +56,7 @@ def quality(src, X, Y, ref_b, ref_s, incdirs=()):
 
 
 def main():
-    X = apps.load_image()
+    X = apps.load_tcad_image()
     Y = apps.second_image(X.shape)
     ref_b = np.clip(apps.blend16(apps.exact_mul, X, Y), 0, 255)
     ref_s = np.clip(apps.smooth16(apps.exact_mul, X), 0, 255)

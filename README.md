@@ -56,7 +56,24 @@ and in `make_cont_jobs.py` for the next 5120, queried with
 exhaustive error, repair and simulated power in `run_exhaustive.py`,
 `run_repair.py` and `run_glpower.py`.
 
+## The blur datapath
+
+The application section of the manuscript synthesizes the 5x5 blur with the
+multiplier of each design of the budget table in the flow above (the 25
+multipliers and the adder tree of one output pixel), and evaluates both
+image kernels on scikit-image's coffee photograph:
+
+```bash
+cd approxrl
+python fpga/select_designs.py      # the designs of the budget table
+python blur_pe.py 3                # area and delay of each datapath
+python run_apps_tcad.py <lists>    # PSNR of the blend and the blur
+python apps_images.py              # the blur outputs of the figure
+```
+
 ## FPGA (ZCU104)
+
+An earlier evaluation, not in the manuscript any more.
 
 `approxrl/fpga/` implements the designs of the budget table on the XCZU7EV
 of a ZCU104 board with Vivado 2024.2 and runs both image kernels on the board

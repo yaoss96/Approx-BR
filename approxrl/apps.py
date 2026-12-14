@@ -99,6 +99,15 @@ def load_image():
     return np.clip(np.round(im), 0, 255).astype(np.uint8)
 
 
+def load_tcad_image():
+    """The test image of the journal version: scikit-image's coffee
+    photograph (CC0, 400 x 600), in gray levels as load_image()."""
+    from skimage import data
+    im = data.coffee().astype(np.float64)
+    im = 0.299 * im[..., 0] + 0.587 * im[..., 1] + 0.114 * im[..., 2]
+    return np.clip(np.round(im), 0, 255).astype(np.uint8)
+
+
 def second_image(shape, seed=3):
     """A deterministic second operand for blending: a smoothed noise field with
     structure, so the blend is not dominated by one source."""
