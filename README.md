@@ -78,12 +78,18 @@ python fpga/build_sys.py <work dir> 4 200 --blur <k>       # board designs 0..3
 PYNQ_URL=http://<board>:9090 PYNQ_PASSWORD=<password> \
     python fpga/run_blur_board.py <dir> 0 1 2 3            # run on the board
 PYNQ_URL=http://<board>:9090 PYNQ_PASSWORD=<password> \
-    python fpga/run_blur_board.py --power <dir> 0 1 2 3    # power (PMBus)
+    python fpga/run_blur_board.py --trace <dir> 3 d66      # power trace: engine vs A53
+PYNQ_URL=http://<board>:9090 PYNQ_PASSWORD=<password> \
+    python fpga/run_blur_board.py --power <dir> 0 1 2 3    # power of every engine (not in the manuscript)
 ```
 
-The power is that of the board's 0.85 V core rail VCCINT, from the PMBus
-telemetry of its regulator (output voltage times current), while each engine
-blurs the test image 1000 times in a row (`fpga/board_power.py`).
+The power is that of the board's 0.85 V core rail VCCINT, which feeds both the
+programmable logic and the processor's cores, from the PMBus telemetry of its
+regulator (output voltage times current). `fpga/board_trace.py` traces it
+while the engine of the policy's design at 10% and the same blur in software
+on the A53 cores (`fpga/blur_a53.c`, compiled on the board with gcc -O3) each
+blur the test image 100 times, with 2 s of sleep before and after;
+`fpga/board_power.py` measures every engine over 1000 images in a row.
 
 Two earlier studies are kept for reference, not in the manuscript: each
 multiplier alone on the FPGA (`fpga/run_ooc.py`), and in a multiply-accumulate

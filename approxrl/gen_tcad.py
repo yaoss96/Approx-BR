@@ -663,6 +663,7 @@ def policy_stats(D, mask="sim", sfx=""):
     # training curves, timing and the evaluator's out-of-sample errors
     hold, tms, tt, nsyn, neps = [], [], [], [], []
     feas_it, cap_it, lam_end, cost_end = [], [], [], []
+    cost_first, ten_ep, early, feas_first = [], [], [], []
     for s in SEEDS:
         lg = TD._load(os.path.join(HERE, "runs", "tcad", run_fmt.format(s),
                                    "log.json"))
@@ -687,6 +688,15 @@ def policy_stats(D, mask="sim", sfx=""):
         # final value
         feas_it += [r["feas"] for r in L_[20:]]
         cost_end.append(float(np.mean([r["cost"] for r in L_[-10:]])))
+        # the cost of the first iteration, the first episode at which the
+        # moving average comes within 10% of the cost at the end of the run,
+        # and the calibration's predictions of the first 50 synthesized
+        # designs (the first 8 have no calibration yet)
+        cost_first.append(L_[0]["cost"])
+        feas_first.append(L_[0]["feas"])
+        ten_ep.append(next(r["ep"] for i, r in enumerate(L_)
+                           if cs[i] <= 1.1 * cost_end[-1]))
+        early += [h for h in lg.get("holdout", []) if 8 <= h["n_before"] < 50]
         lam = [float(np.mean(r["lam"])) for r in L_ if r.get("lam") is not None]
         hit = [i for i, v in enumerate(lam) if v >= 0.99 * 8.0]
         cap_it.append(hit[0] if hit else None)
@@ -705,6 +715,14 @@ def policy_stats(D, mask="sim", sfx=""):
         mac("LamCapIt" + sfx, max(cap_it))
     if cost_end:                    # normalized training cost, last 10 iters
         mac("TrainCostEnd" + sfx, f(float(np.median(cost_end)), 2))
+    if feas_first:
+        mac("TrainFeasFirstLo" + sfx, f(100 * min(feas_first), 0))
+        mac("TrainFeasFirstHi" + sfx, f(100 * max(feas_first), 0))
+    if cost_first and not sfx:
+        mac("TrainCostFirstLo", f(min(cost_first), 2))
+        mac("TrainCostFirstHi", f(max(cost_first), 2))
+        mac("TrainTenLo", min(ten_ep))
+        mac("TrainTenHi", max(ten_ep))
     if lam_end:
         v = float(np.median(lam_end))
         if v >= 0.01:
@@ -732,6 +750,7 @@ def policy_stats(D, mask="sim", sfx=""):
         cont = {"sim": ("sim08c_s{}", "trainc"), "sim10": ("simc_s{}", "trainsc")}
         cfmt, cdat = cont[mask]
         tl, ce_long, lam_cmin = [], [], []
+        slack_end, cost_sd, late = [], [], []
         for s in SEEDS:
             lg = TD._load(os.path.join(HERE, "runs", "tcad", cfmt.format(s),
                                        "log.json"))
@@ -753,6 +772,13 @@ def policy_stats(D, mask="sim", sfx=""):
                       ["ep", "cost", "feas", "lam", "cost_s", "feas_s"])
             tl.append(l0["log"][-1]["t"] + L_[-1]["t"])
             ce_long.append(float(np.mean([r["cost"] for r in L_[-10:]])))
+            # the unused fraction of the budget, (eps - MRED) / eps, over
+            # the last ten iterations, the spread of the cost over the last
+            # 40, and the calibration's predictions of the designs
+            # synthesized in this run
+            slack_end.append(float(np.mean([r["slack"] for r in L_[-10:]])))
+            cost_sd.append(float(np.std([r["cost"] for r in L_[-40:]])))
+            late += lg.get("holdout", [])
             lam_c = [float(np.mean(r["lam"])) for r in L_
                      if r.get("lam") is not None]
             if lam_c:
@@ -764,10 +790,27 @@ def policy_stats(D, mask="sim", sfx=""):
             # and the lowest mean multiplier over the continuation
             mac("TrainCostEndLongS", f(float(np.median(ce_long)), 2))
             mac("LamContMinS", f(min(lam_cmin), 2))
+            # the text: the mean MRED of the episodes exceeds the budget at
+            # the end of training in every seed
+            assert all(v < 0 for v in slack_end), slack_end
         if len(tl) == len(SEEDS) and mask == "sim":
             mac("TtrainLong", f(float(np.median(tl)) / 60, 0))
             # normalized training cost of the last ten iterations
             mac("TrainCostEndLong", f(float(np.median(ce_long)), 2))
+            mac("TrainSlackLo", f(100 * min(slack_end), 0))
+            mac("TrainSlackHi", f(100 * max(slack_end), 0))
+            mac("TrainCostSd", f(float(np.median(cost_sd)), 2))
+            # out-of-sample errors of the calibration early in the first
+            # run and over the second; the text says that they fall
+            for t, T in (("area", "Area"), ("delay", "Delay"),
+                         ("power", "Power")):
+                v = []
+                for name, H in (("Early", early), ("Late", late)):
+                    pr = np.array([h["pred"][t] for h in H])
+                    y = np.array([h["real"][t] for h in H])
+                    v.append(100 * float(np.mean(np.abs(pr - y) / y)))
+                    mac(f"Cal{name}{T}", f(v[-1], 1))
+                assert v[1] < v[0], t
     if hold:
         from scipy.stats import spearmanr, kendalltau
         for t, T in (("area", "Area"), ("delay", "Delay"), ("power", "Power")):
@@ -1851,9 +1894,9 @@ def applications(D):
 def fpga():
     """The blur of Section VI-F as an FPGA engine with the multiplier of each
     design of Table V (fpga/): Fmax of the whole engine (run_blur_ooc.py),
-    its power on the ZCU104 (board_power.py), its outputs on the board
-    checked against the simulation (board_blur.py), and the figure of blur
-    outputs."""
+    its outputs on the board checked against the simulation (board_blur.py),
+    the figure of blur outputs, and the power over time of one engine and of
+    the blur in software (trace(), board_trace.py)."""
     R = os.path.join(TD.TC, "fpga")
     sel = TD._load(os.path.join(R, "designs.json"))
     bo = TD._load(os.path.join(R, "blur_ooc.json"))
@@ -1870,17 +1913,6 @@ def fpga():
         nbits += 1
         clocks.add(round(r["pl_clock_mhz"], 1))
         board.update(r["designs"])
-    power, pmeta = {}, []
-    for path in sorted(glob.glob(os.path.join(R, "blur_board", "b*",
-                                              "board_power_results.json"))):
-        r = TD._load(path)
-        pmeta.append(r)
-        power.update(r["designs"])
-
-    def watts(i, key="power_w"):
-        """The mean over the passes (runs of N images) of an engine."""
-        return float(np.mean([p[key] for p in power[i].values()]))
-
     def engine(r):
         """The engine of a table entry (OPACT: of the adder it was built
         with, run_blur_ooc.engines)."""
@@ -1889,10 +1921,7 @@ def fpga():
     cols = BUDGET_COLS
     grid = {(r["eps"], r["col"]): engine(r) for r in sel["rows"] if r["id"]}
     budgets = sorted({r["eps"] for r in sel["rows"]})
-    spec = [("$F_\\mathrm{max}$ (MHz)", lambda i: E[i]["fmax"], max, 0)]
-    if power:
-        spec.append(("Power on the board (mW)", lambda i: 1e3 * watts(i),
-                     min, 0))
+    spec = [("$F_\\mathrm{max}$ (MHz)", lambda i: E[i]["fmax"], max, 2)]
     blocks = []
     for name, val, better, nd in spec:
         L = [f"\\multicolumn{{{len(cols) + 1}}}{{l}}{{\\emph{{{name}}}}}\\\\"]
@@ -1911,13 +1940,10 @@ def fpga():
         blocks.append("\n".join(L))
     write_tex("tab_fpga.tex", TAB_FPGA.replace("@@HEAD@@", budget_head(cols))
               .replace("@@ROWS@@", "\n\\midrule\n".join(blocks))
-              .replace("@@COLS@@", "r" * (len(cols) + 1))
-              .replace("@@NIMG@@", str(pmeta[0]["images"]) if pmeta else ""))
+              .replace("@@COLS@@", "r" * (len(cols) + 1)))
     # the policy against the other families, budget by budget
     others = [c for c, _ in cols if c != "rl"]
     comp = [("Fmax", lambda i: E[i]["fmax"], False)]
-    if power:
-        comp.append(("Power", watts, True))
     for tag, val, lower in comp:
         win = 0
         for e in budgets:
@@ -1983,40 +2009,7 @@ def fpga():
                                             "board_blur_results.json"))[0])
     mac("FpgaNsPerPixel", f(1e6 * ms / first["words"], 2))
     mac("FpgaClockNs", f(1e3 / clk, 2))
-    if power:
-        # every engine measured, in every pass checked against the
-        # simulation (first and last image) and on the same clock
-        assert set(power) >= set(E), "engines missing in the power runs"
-        assert all(p["match_first"] and p["match_last"]
-                   for r in power.values() for p in r.values())
-        assert {round(m["pl_clock_mhz"], 1) for m in pmeta} == {clk}
-        imgs = {m["images"] for m in pmeta}
-        assert len(imgs) == 1
-        mac("FpgaPowerImages", imgs.pop())
-        mac("FpgaPowerPasses", min(m["passes"] for m in pmeta))
-        mac("FpgaPmbusRate",
-            f"{round(min(m['samples_per_s'] for m in pmeta), -2):.0f}")
-        mac("FpgaPowerRepro", f(1e3 * max(
-            max(p["power_w"] for p in r.values())
-            - min(p["power_w"] for p in r.values()) for r in power.values()),
-            0))
-        tab = sorted(set(grid.values()))
-        mac("FpgaPowerLo", f(min(watts(i) for i in tab), 2))
-        mac("FpgaPowerHi", f(max(watts(i) for i in tab), 2))
-        idle = [watts(i, "idle_w") for i in E]
-        mac("FpgaIdleLo", f(min(idle), 2))
-        mac("FpgaIdleHi", f(max(idle), 2))
-        add = [1e3 * (watts(i) - watts(i, "idle_w")) for i in tab]
-        mac("FpgaPowerAddLo", f(min(add), 0))
-        mac("FpgaPowerAddHi", f(max(add), 0))
-        # the text says that the families differ by about one percent on
-        # average, and that the floor's engine draws less than the
-        # policy's at every budget
-        for c in others:
-            pairs = [(watts(grid[(e, "rl")]), watts(grid[(e, c)]))
-                     for e in budgets if (e, "rl") in grid and (e, c) in grid]
-            assert abs(np.mean([a / b - 1 for a, b in pairs])) < 0.02, c
-            assert c != "floor" or all(a > b for a, b in pairs)
+    trace(R, grid, clk)
     blur_figure(R, grid, board)
 
 
@@ -2072,6 +2065,136 @@ the whole image.}
 """
 
 
+# the pass of board_trace.py that Fig. (fig:trace) shows (the other has a
+# stray blip of background activity in the engine's second sleep), and the
+# width of the bins of the trace
+TRACE_PASS = 1
+TRACE_BIN_S = 0.01
+
+
+def trace(R, grid, clk):
+    """The power of the board's core rail over time while one A53 core and
+    the engine of the policy's design at the loosest budget blur the test
+    image (board_trace.py): Fig. (fig:trace), and the numbers of the text,
+    means of the passes."""
+    paths = glob.glob(os.path.join(R, "blur_board", "b*",
+                                   "board_trace_results.json"))
+    if not paths:
+        return
+    assert len(paths) == 1, "more than one trace"
+    res = TD._load(paths[0])
+    Z = np.load(paths[0].replace("_results.json", "_samples.npz"))
+    assert res["design"] == grid[(max(e for e, _ in grid), "rl")]
+    assert round(res["pl_clock_mhz"], 1) == clk
+    runs = res["runs"]
+    assert all(r["match_first"] and r["match_last"] for r in runs)
+
+    def m(kind, key):
+        return float(np.mean([r[key] for r in runs if r["kind"] == kind]))
+
+    sw = ("a53", "a53x4", "a53_plslow")
+    # the text: while it runs, the engine draws more than one A53 core, but
+    # it is faster and needs less energy than every software run
+    assert m("engine", "power_w") > m("a53", "power_w")
+    assert all(m("engine", "s") < m(k, "s")
+               and m("engine", "energy_j") < m(k, "energy_j") for k in sw)
+    mac("FpgaTraceImages", res["images"])
+    mac("FpgaTraceSleep", f(res["sleep_s"], 0))
+    mac("FpgaTraceRuns", res["passes"])
+    mac("FpgaTraceGHz", f(res["a53_mhz"] / 1e3, 1))
+    mac("FpgaTraceGcc", re.search(r"(\d+\.\d+)\.\d+$", res["gcc"]).group(1))
+    mac("FpgaTraceSlowMHz", f(res["slow_mhz"], 0))
+    mac("FpgaPmbusRate", f"{round(res['samples_per_s'], -2):.0f}")
+    for kind, tag in (("engine", "Eng"), ("a53", "A"), ("a53x4", "Afour"),
+                      ("a53_plslow", "Slow")):
+        mac(f"FpgaTrace{tag}S", f(m(kind, "s"), 3))
+        mac(f"FpgaTrace{tag}W", f(m(kind, "power_w"), 2))
+        mac(f"FpgaTrace{tag}J", f"{m(kind, 'energy_j'):.3g}")
+        if kind != "engine":
+            mac(f"FpgaTrace{tag}Time", f(m(kind, "s") / m("engine", "s"), 1))
+            mac(f"FpgaTrace{tag}Energy",
+                f(m(kind, "energy_j") / m("engine", "energy_j"), 1))
+    mac("FpgaTraceSleepW", f(float(np.mean(
+        [r["sleep_w"] for r in runs if r["kind"] != "a53_plslow"])), 2))
+    mac("FpgaTraceSlowSleepW", f(m("a53_plslow", "sleep_w"), 2))
+    # the passes of a kind differ by at most this much in energy (%)
+    mac("FpgaTraceRepro", f(100 * max(
+        np.ptp([r["energy_j"] for r in runs if r["kind"] == k])
+        / m(k, "energy_j") for k in ("engine",) + sw), 0))
+    # the figure: the power in bins from the start of the first sleep
+    t, pw = Z["t"], Z["v_mv"] * Z["i_ma"] / 1e6
+    shown = {}
+    for (t0, t1, t2, t3), kind, ps in zip(Z["spans"], Z["span_kind"],
+                                          Z["span_pass"]):
+        if ps != TRACE_PASS or kind not in ("a53", "engine"):
+            continue
+        w = (t >= t0) & (t < t3)
+        b = ((t[w] - t0) // TRACE_BIN_S).astype(int)
+        n = np.bincount(b)
+        mu = np.bincount(b, pw[w]) / np.maximum(n, 1)
+        k = np.nonzero(n)[0]
+        write_dat(f"trace_{kind}.dat",
+                  [((i + 0.5) * TRACE_BIN_S, float(mu[i])) for i in k],
+                  ["t", "p"])
+        r = next(x for x in runs if x["kind"] == kind and x["pass_"] == ps)
+        shown[str(kind)] = dict(a=t1 - t0, b=t2 - t0, end=t3 - t0,
+                                lo=float(mu[k].min()), hi=float(mu[k].max()),
+                                s=r["s"], j=r["energy_j"])
+    A, E_ = shown["a53"], shown["engine"]
+    xmax = np.ceil(max(A["end"], E_["end"]) * 10) / 10
+    ymin = np.floor((min(A["lo"], E_["lo"]) - 0.02) * 20) / 20
+    ymax = np.ceil((max(A["hi"], E_["hi"]) + 0.12) * 20) / 20
+    body = (FIG_TRACE.replace("@@XMAX@@", f"{xmax:g}")
+            .replace("@@YMIN@@", f"{ymin:g}").replace("@@YMAX@@", f"{ymax:g}")
+            .replace("@@N@@", str(res["images"]))
+            .replace("@@TX@@", f(A["s"] / E_["s"], 1))
+            .replace("@@EX@@", f(A["j"] / E_["j"], 1)))
+    for v, tag in ((A, "A"), (E_, "E")):
+        body = (body.replace(f"@@{tag}1@@", f"{v['a']:.4f}")
+                .replace(f"@@{tag}2@@", f"{v['b']:.4f}")
+                .replace(f"@@{tag}S@@", f(v["s"], 3))
+                .replace(f"@@{tag}J@@", f"{v['j']:.3g}"))
+    write_tex("fig_trace.tex", body)
+
+
+FIG_TRACE = r"""\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=1 by 2, vertical sep=15mm},
+  width=\columnwidth, height=3.3cm, xmin=0, xmax=@@XMAX@@,
+  ymin=@@YMIN@@, ymax=@@YMAX@@, xlabel={time (s)}, ylabel={power (W)},
+  xlabel style={font=\scriptsize,yshift=1mm},
+  ylabel style={font=\scriptsize,yshift=-1mm},
+  tick label style={font=\tiny}, grid=both, grid style={gray!16},
+  yticklabel style={/pgf/number format/fixed zerofill,
+                    /pgf/number format/precision=1},
+]
+\nextgroupplot
+\fill[yellow!35] (axis cs:@@A1@@,@@YMIN@@) rectangle (axis cs:@@A2@@,@@YMAX@@);
+\addplot[thick,blue!65!black] table[x=t,y=p] {tcad/data/trace_a53.dat};
+\node[font=\scriptsize,anchor=north east] at (rel axis cs:0.99,0.96)
+  {@@N@@ images in @@AS@@\,s: @@AJ@@\,J};
+\nextgroupplot
+\fill[yellow!35] (axis cs:@@E1@@,@@YMIN@@) rectangle (axis cs:@@E2@@,@@YMAX@@);
+\addplot[thick,red!75!black] table[x=t,y=p] {tcad/data/trace_engine.dat};
+\node[font=\scriptsize,anchor=north east,align=right]
+  at (rel axis cs:0.99,0.96) {@@N@@ images in @@ES@@\,s: @@EJ@@\,J\\
+  \textbf{@@TX@@$\times$ less time, @@EX@@$\times$ less energy}};
+\end{groupplot}
+\node[font=\scriptsize,anchor=north] at ([yshift=-0.5mm]group c1r1.outer south)
+  {(a) One A53 core};
+\node[font=\scriptsize,anchor=north] at ([yshift=-0.5mm]group c1r2.outer south)
+  {(b) Approx-LE engine};
+\end{tikzpicture}
+\caption{Power of the board's core rail while one A53 core (a) and the
+engine of the policy at $\epsilon{=}10\%$ (b) blur the image @@N@@ times
+(shaded).}
+\label{fig:trace}
+\end{figure}
+"""
+
+
 TAB_FPGA_TAGS = {"library": "Lib", "evoapprox": "Evo", "floor": "Floor",
                  "rules": "Rules", "ga": "Ga", "opact": "Opact",
                  "nsga2": "Nsga", "nsga2r": "NsgaRules"}
@@ -2079,8 +2202,7 @@ TAB_FPGA_TAGS = {"library": "Lib", "evoapprox": "Evo", "floor": "Floor",
 TAB_FPGA = r"""\begin{table*}[t]
 \caption{The blur as an FPGA engine with the multiplier of each design of
 Table~\ref{tab:budget} (ZCU104, Vivado 2024.2): $F_\mathrm{max}$ of the
-engine, its clock constraint tightened, and the mean power of the board's core
-rail while it blurs @@NIMG@@ images (bold: best of the row).}
+engine, its clock constraint tightened (bold: best of the row).}
 \label{tab:fpga}
 \centering\footnotesize
 \setlength{\tabcolsep}{5pt}
