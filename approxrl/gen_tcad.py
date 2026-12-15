@@ -386,18 +386,22 @@ def budget_table(res_adp, res_eop):
     if res_adp is None:
         return
     cols = BUDGET_COLS
-    head = budget_head(cols)
-    blocks = [budget_rows(res_adp, "ADP")]
+    # the cost of each block, rotated, in a first column; the second header
+    # row gets its empty cell too
+    head = budget_head(cols).replace("\\\\\n & ", "\\\\\n & & ", 1)
+    blocks = [("ADP\\\\($\\mu$m$^2{\\cdot}$ns)", budget_rows(res_adp, "ADP"))]
     if res_eop is not None:
-        blocks.append(budget_rows(res_eop, "EOP"))
-    rows = (f"\\multicolumn{{{len(cols) + 1}}}{{l}}{{\\emph{{ADP}} "
-            f"($\\mu$m$^2{{\\cdot}}$ns)}}\\\\\n" + "\n".join(blocks[0]))
-    if len(blocks) > 1:
-        rows += (f"\n\\midrule\n\\multicolumn{{{len(cols) + 1}}}{{l}}"
-                 f"{{\\emph{{Energy per operation}} $E_\\mathrm{{op}}$ (pJ)}}"
-                 f"\\\\\n" + "\n".join(blocks[1]))
-    write_tex("tab_budget.tex", TAB_BUDGET.replace("@@HEAD@@", head).replace(
-        "@@ROWS@@", rows).replace("@@COLS@@", "r" * (len(cols) + 1)))
+        blocks.append(("Energy per\\\\operation (pJ)",
+                       budget_rows(res_eop, "EOP")))
+    parts = []
+    for label, rows in blocks:
+        first = (f"\\multirow{{{len(rows)}}}{{*}}{{\\rotatebox[origin=c]{{90}}"
+                 f"{{\\shortstack{{{label}}}}}}}")
+        parts.append("\n".join((first if k == 0 else "") + " & " + r
+                               for k, r in enumerate(rows)))
+    write_tex("tab_budget.tex", TAB_BUDGET.replace("@@HEAD@@", head)
+              .replace("@@ROWS@@", "\n\\midrule\n".join(parts))
+              .replace("@@COLS@@", "c" + "r" * (len(cols) + 1)))
 
 
 # the references of the baselines in the tables by family
@@ -447,7 +451,7 @@ def budget_rows(res, cname):
 
 
 TAB_BUDGET = r"""\begin{table*}[t]
-\caption{Lowest ADP and energy per operation meeting $\MRED\le\epsilon$ under
+\caption{Lowest ADP and energy per operation that meet the MRED budget under
 P1, with exhaustive error, in bold the lowest of the row (both NSGA-II
 variants and the policy: median of three seeds).}
 \label{tab:budget}
@@ -455,7 +459,7 @@ variants and the policy: median of three seeds).}
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{@@COLS@@}
 \toprule
-$\epsilon$ (\%) & @@HEAD@@\\
+ & $\epsilon$ (\%) & @@HEAD@@\\
 \midrule
 @@ROWS@@
 \bottomrule
@@ -578,7 +582,7 @@ def methodology(D):
 
 
 TAB_EXACT = r"""\begin{table}[t]
-\caption{Exact $16\times16$ multipliers in the identical flow and with the
+\caption{Exact 16-bit multipliers in the identical flow and with the
 identical CPA.}
 \label{tab:exact}
 \centering\footnotesize
@@ -932,7 +936,7 @@ def protocol_table(D, res):
 
 TAB_PROTO = r"""\begin{table}[t]
 \caption{Inference protocol and training length (three seeds, P1, both query
-sets, against the rules \cite{ref:momeni,ref:strollo} over the $32$ budgets).}
+sets, against the rules \cite{ref:momeni,ref:strollo} over the 32 budgets).}
 \label{tab:proto}
 \centering\footnotesize
 \setlength{\tabcolsep}{2.5pt}
@@ -1925,6 +1929,14 @@ def fpga():
     cols = BUDGET_COLS
     grid = {(r["eps"], r["col"]): engine(r) for r in sel["rows"] if r["id"]}
     budgets = sorted({r["eps"] for r in sel["rows"]})
+    # the table and the comparisons of the text leave out the loosest
+    # budget, where the block RAM caps several engines at the same
+    # frequency (the user, 2026-12-15); the figures still use its designs
+    omit = budgets.pop()
+    capped = [c for c, _ in cols if (omit, c) in grid
+              and E[grid[(omit, c)]]["wpws"] < E[grid[(omit, c)]]["wns"]]
+    mac("FpgaOmitEps", f"{100 * omit:.2g}")
+    mac("FpgaOmitBram", len(capped))
     # one column of the page: a row per family, a column per budget, the
     # fastest engine of each budget in bold
     fm = {k: round(E[i]["fmax"], 2) for k, i in grid.items()}
@@ -1972,11 +1984,11 @@ def fpga():
     mac("FpgaVsFarMinFmax", min(
         sum(fmax[(e, "rl")] > fmax[(e, c)] for e in budgets
             if (e, "rl") in fmax and (e, c) in fmax) for c in far))
-    # the text says that the policy's engine is as fast as the rules' on
-    # average
-    assert abs(np.mean([fmax[(e, "rl")] / fmax[(e, "rules")] - 1
-                        for e in budgets if (e, "rl") in fmax
-                        and (e, "rules") in fmax])) < 5e-4
+    # the text says that the policy's engine is faster than the rules' and
+    # the seeded NSGA-II's on average
+    for c in ("rules", "nsga2r"):
+        assert np.mean([fmax[(e, "rl")] / fmax[(e, c)] - 1 for e in budgets
+                        if (e, "rl") in fmax and (e, c) in fmax]) > 0, c
     mac("FpgaNbudget", len(budgets))
     mac("FpgaNdesigns", len(set(grid.values())))
     mac("FpgaNimpl", len(E))
@@ -2064,7 +2076,7 @@ FIG_BLUR = r"""\begin{figure}[t]
 \centering
 @@BODY@@
 \caption{Blur of a detail of the test image on the board, with the
-multiplier each family returns at $\epsilon{=}@@EPS@@\%$, and the PSNR of
+multiplier each family returns at the @@EPS@@\% budget, and the PSNR of
 the whole image.}
 \label{fig:blur}
 \end{figure}
@@ -2209,7 +2221,7 @@ FIG_TRACE = r"""\begin{figure}[t]
   {(b) Approx-LE engine};
 \end{tikzpicture}
 \caption{Power of the board's core rail while a Cortex-A53 core (a) and
-the engine of the policy at $\epsilon{=}10\%$ (b) blur the image @@N@@ times.}
+the engine of the policy at the 10\% budget (b) blur the image @@N@@ times.}
 \label{fig:trace}
 \end{figure}
 """
@@ -2220,7 +2232,7 @@ TAB_FPGA_TAGS = {"library": "Lib", "evoapprox": "Evo", "floor": "Floor",
                  "nsga2": "Nsga", "nsga2r": "NsgaRules"}
 
 TAB_FPGA = r"""\begin{table}[t]
-\caption{$F_\mathrm{max}$ (MHz) of the blur engine with each design of
+\caption{Maximum frequency (MHz) of the blur engine with each design of
 Table~\ref{tab:budget} on the ZCU104 (bold: fastest per budget).}
 \label{tab:fpga}
 \centering\scriptsize
