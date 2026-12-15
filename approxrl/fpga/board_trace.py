@@ -32,7 +32,8 @@ from pynq import Clocks, Overlay, allocate
 
 DESIGN = TRACE_DESIGN               # noqa: F821 (set by run_blur_board.py)
 N = 100                             # images per run
-SLEEP_S = 1.0
+SLEEP_S = 0.5
+SETTLE_S = min(0.5, SLEEP_S / 5)    # not counted at the start of a sleep
 PASSES = 2
 SLOW_MHZ = 1.0
 KINDS = ("engine", "a53", "a53x4", "a53_plslow")
@@ -237,8 +238,8 @@ res = dict(design=DESIGN, pl_clock_mhz=pl_mhz, images=N, sleep_s=SLEEP_S,
 for r in runs:
     s = r["t2"] - r["t1"]
     a, n = mean(S["t"], pw, r["t1"], r["t2"])
-    b, _ = mean(S["t"], pw, r["t0"] + 0.5, r["t1"])
-    c, _ = mean(S["t"], pw, r["t2"] + 0.5, r["t3"])
+    b, _ = mean(S["t"], pw, r["t0"] + SETTLE_S, r["t1"])
+    c, _ = mean(S["t"], pw, r["t2"] + SETTLE_S, r["t3"])
     p12 = S["p12"] / 1e6
     out = dict(kind=r["kind"], threads=r["threads"], pass_=r["pass_"],
                pl_mhz=r["pl_mhz"], t0=r["t0"], t1=r["t1"], t2=r["t2"],
@@ -246,7 +247,7 @@ for r in runs:
                sleep_w=b, sleep_after_w=c, energy_j=a * s,
                added_j=(a - b) * s,
                board12v_w=mean(S["t8"], p12, r["t1"], r["t2"])[0],
-               board12v_sleep_w=mean(S["t8"], p12, r["t0"] + 0.5,
+               board12v_sleep_w=mean(S["t8"], p12, r["t0"] + SETTLE_S,
                                      r["t1"])[0],
                match_first=r["first"], match_last=r["last"],
                temps=r["temps"])

@@ -88,7 +88,7 @@ programmable logic and the processor's cores, from the PMBus telemetry of its
 regulator (output voltage times current). `fpga/board_trace.py` traces it
 while the engine of the policy's design at 10% and the same blur in software
 on the A53 cores (`fpga/blur_a53.c`, compiled on the board with gcc -O3) each
-blur the test image 100 times, with 1 s of sleep before and after;
+blur the test image 100 times, with 0.5 s of sleep before and after;
 `fpga/board_power.py` measures every engine over 1000 images in a row.
 
 Two earlier studies are kept for reference, not in the manuscript: each

@@ -400,15 +400,19 @@ def budget_table(res_adp, res_eop):
         "@@ROWS@@", rows).replace("@@COLS@@", "r" * (len(cols) + 1)))
 
 
+# the references of the baselines in the tables by family
+BUDGET_REFS = {"library": "ref:amlib,ref:mulapprox",
+               "evoapprox": "ref:evoapproxlib", "floor": "ref:dadda,ref:wallace",
+               "rules": "ref:momeni,ref:strollo", "ga": "ref:goldberg",
+               "nsga2": "ref:nsga2", "nsga2r": "ref:nsga2", "opact": "ref:opact"}
+
+
 def budget_head(cols):
     """Header of the tables by budget and family: the names, and the
     references of the baselines on a second row."""
-    refs = {"library": "ref:amlib,ref:mulapprox", "evoapprox": "ref:evoapproxlib",
-            "floor": "ref:dadda,ref:wallace", "rules": "ref:momeni,ref:strollo",
-            "ga": "ref:goldberg", "nsga2": "ref:nsga2", "nsga2r": "ref:nsga2",
-            "opact": "ref:opact"}
     return " & ".join(n for _, n in cols) + " \\\\\n & " + " & ".join(
-        f"\\cite{{{refs[c]}}}" if c in refs else "" for c, _ in cols)
+        f"\\cite{{{BUDGET_REFS[c]}}}" if c in BUDGET_REFS else ""
+        for c, _ in cols)
 
 
 def budget_rows(res, cname):
@@ -444,8 +448,8 @@ def budget_rows(res, cname):
 
 TAB_BUDGET = r"""\begin{table*}[t]
 \caption{Lowest ADP and energy per operation meeting $\MRED\le\epsilon$ under
-P1, with exhaustive error (both NSGA-II variants and the policy: median of
-three seeds; bold: lowest of the row).}
+P1, with exhaustive error, in bold the lowest of the row (both NSGA-II
+variants and the policy: median of three seeds).}
 \label{tab:budget}
 \centering\footnotesize
 \setlength{\tabcolsep}{5pt}
@@ -928,7 +932,7 @@ def protocol_table(D, res):
 
 TAB_PROTO = r"""\begin{table}[t]
 \caption{Inference protocol and training length (three seeds, P1, both query
-sets; against the rules \cite{ref:momeni,ref:strollo} over the $32$ budgets).}
+sets, against the rules \cite{ref:momeni,ref:strollo} over the $32$ budgets).}
 \label{tab:proto}
 \centering\footnotesize
 \setlength{\tabcolsep}{2.5pt}
@@ -1921,26 +1925,28 @@ def fpga():
     cols = BUDGET_COLS
     grid = {(r["eps"], r["col"]): engine(r) for r in sel["rows"] if r["id"]}
     budgets = sorted({r["eps"] for r in sel["rows"]})
-    spec = [("$F_\\mathrm{max}$ (MHz)", lambda i: E[i]["fmax"], max, 2)]
-    blocks = []
-    for name, val, better, nd in spec:
-        L = [f"\\multicolumn{{{len(cols) + 1}}}{{l}}{{\\emph{{{name}}}}}\\\\"]
+    # one column of the page: a row per family, a column per budget, the
+    # fastest engine of each budget in bold
+    fm = {k: round(E[i]["fmax"], 2) for k, i in grid.items()}
+    rows = []
+    for c, name in cols:
+        cite = f"~\\cite{{{BUDGET_REFS[c]}}}" if c in BUDGET_REFS else ""
+        cells = [name + cite]
         for e in budgets:
-            v = {c: round(val(grid[(e, c)]), nd) for c, _ in cols
-                 if (e, c) in grid}
-            top = better(v.values()) if better else None
-            cells = [f"{100 * e:.2g}"]
-            for c, _ in cols:
-                if c not in v:
-                    cells.append("---")
-                    continue
-                s = "$\\infty$" if not np.isfinite(v[c]) else f"{v[c]:.{nd}f}"
-                cells.append(f"\\textbf{{{s}}}" if v[c] == top else s)
-            L.append(" & ".join(cells) + " \\\\")
-        blocks.append("\n".join(L))
-    write_tex("tab_fpga.tex", TAB_FPGA.replace("@@HEAD@@", budget_head(cols))
-              .replace("@@ROWS@@", "\n\\midrule\n".join(blocks))
-              .replace("@@COLS@@", "r" * (len(cols) + 1)))
+            if (e, c) not in fm:
+                cells.append("---")
+                continue
+            top = max(v for (b_, _), v in fm.items() if b_ == e)
+            s_ = f"{fm[(e, c)]:.2f}"
+            cells.append(f"\\textbf{{{s_}}}" if fm[(e, c)] == top else s_)
+        rows.append(" & ".join(cells) + " \\\\")
+    write_tex("tab_fpga.tex", TAB_FPGA
+              .replace("@@NB@@", str(len(budgets)))
+              .replace("@@NB1@@", str(len(budgets) + 1))
+              .replace("@@HEAD@@", " & ".join(f"{100 * e:.2g}"
+                                              for e in budgets))
+              .replace("@@ROWS@@", "\n".join(rows))
+              .replace("@@COLS@@", "l" + "r" * len(budgets)))
     # the policy against the other families, budget by budget
     others = [c for c, _ in cols if c != "rl"]
     comp = [("Fmax", lambda i: E[i]["fmax"], False)]
@@ -2065,9 +2071,9 @@ the whole image.}
 """
 
 
-# the pass of board_trace.py that Fig. (fig:trace) shows (in the other, a
-# burst of background activity in the engine's first sleep looks like a run
-# of the engine), and the width of the bins of the trace
+# the pass of board_trace.py that Fig. (fig:trace) shows (in the other,
+# background activity adds small blips to the sleeps of both runs shown),
+# and the width of the bins of the trace
 TRACE_PASS = 0
 TRACE_BIN_S = 0.01
 
@@ -2099,7 +2105,7 @@ def trace(R, grid, clk):
     assert all(m("engine", "s") < m(k, "s")
                and m("engine", "energy_j") < m(k, "energy_j") for k in sw)
     mac("FpgaTraceImages", res["images"])
-    mac("FpgaTraceSleep", f(res["sleep_s"], 0))
+    mac("FpgaTraceSleep", f"{res['sleep_s']:g}")
     mac("FpgaTraceRuns", res["passes"])
     mac("FpgaTraceGHz", f(res["a53_mhz"] / 1e3, 1))
     mac("FpgaTraceGcc", re.search(r"(\d+\.\d+)\.\d+$", res["gcc"]).group(1))
@@ -2109,7 +2115,7 @@ def trace(R, grid, clk):
                       ("a53_plslow", "Slow")):
         mac(f"FpgaTrace{tag}S", f(m(kind, "s"), 3))
         mac(f"FpgaTrace{tag}W", f(m(kind, "power_w"), 2))
-        mac(f"FpgaTrace{tag}J", f"{m(kind, 'energy_j'):.3g}")
+        mac(f"FpgaTrace{tag}J", f"{m(kind, 'energy_j'):#.3g}")
         if kind != "engine":
             mac(f"FpgaTrace{tag}Time", f(m(kind, "s") / m("engine", "s"), 1))
             mac(f"FpgaTrace{tag}Energy",
@@ -2137,31 +2143,41 @@ def trace(R, grid, clk):
                   [((i + 0.5) * TRACE_BIN_S, float(mu[i])) for i in k],
                   ["t", "p"])
         r = next(x for x in runs if x["kind"] == kind and x["pass_"] == ps)
+        mid = (k + 0.5) * TRACE_BIN_S
         shown[str(kind)] = dict(a=t1 - t0, b=t2 - t0, end=t3 - t0,
                                 lo=float(mu[k].min()), hi=float(mu[k].max()),
+                                idle=float(np.median(mu[k][mid < t1 - t0])),
                                 s=r["s"], j=r["energy_j"])
     A, E_ = shown["a53"], shown["engine"]
     xmax = np.ceil(max(A["end"], E_["end"]) * 10) / 10
     ymin = np.floor((min(A["lo"], E_["lo"]) - 0.02) * 20) / 20
-    ymax = np.ceil((max(A["hi"], E_["hi"]) + 0.12) * 20) / 20
+    # the arrows over the runs, their labels above or beside them, and the
+    # labels of the sleeps just above the idle power
+    yarr = max(A["hi"], E_["hi"]) + 0.04
+    ymax = np.ceil((yarr + 0.13) * 20) / 20
+    ysl = float(np.median([A["idle"], E_["idle"]])) + 0.012
     body = (FIG_TRACE.replace("@@XMAX@@", f"{xmax:g}")
             .replace("@@YMIN@@", f"{ymin:g}").replace("@@YMAX@@", f"{ymax:g}")
+            .replace("@@YARR@@", f"{yarr:.3f}").replace("@@YSL@@", f"{ysl:.3f}")
             .replace("@@N@@", str(res["images"]))
             .replace("@@TX@@", f(A["s"] / E_["s"], 1))
             .replace("@@EX@@", f(A["j"] / E_["j"], 1)))
     for v, tag in ((A, "A"), (E_, "E")):
         body = (body.replace(f"@@{tag}1@@", f"{v['a']:.4f}")
                 .replace(f"@@{tag}2@@", f"{v['b']:.4f}")
+                .replace(f"@@{tag}MID@@", f"{(v['a'] + v['b']) / 2:.4f}")
+                .replace(f"@@{tag}SL1@@", f"{v['a'] / 2:.4f}")
+                .replace(f"@@{tag}SL2@@", f"{(v['b'] + v['end']) / 2:.4f}")
                 .replace(f"@@{tag}S@@", f(v["s"], 3))
-                .replace(f"@@{tag}J@@", f"{v['j']:.3g}"))
+                .replace(f"@@{tag}J@@", f"{v['j']:#.3g}"))
     write_tex("fig_trace.tex", body)
 
 
 FIG_TRACE = r"""\begin{figure}[t]
 \centering
-\begin{tikzpicture}
+\begin{tikzpicture}[>=stealth]
 \begin{groupplot}[
-  group style={group size=1 by 2, vertical sep=15mm}, set layers,
+  group style={group size=1 by 2, vertical sep=15mm},
   width=\columnwidth, height=3.3cm, xmin=0, xmax=@@XMAX@@,
   ymin=@@YMIN@@, ymax=@@YMAX@@, xlabel={time (s)}, ylabel={power (W)},
   xlabel style={font=\scriptsize,yshift=1mm},
@@ -2171,18 +2187,21 @@ FIG_TRACE = r"""\begin{figure}[t]
                     /pgf/number format/precision=1},
 ]
 \nextgroupplot
-\fill[yellow!35,on layer=axis background]
-  (axis cs:@@A1@@,@@YMIN@@) rectangle (axis cs:@@A2@@,@@YMAX@@);
 \addplot[thick,blue!65!black] table[x=t,y=p] {tcad/data/trace_a53.dat};
-\node[font=\scriptsize,anchor=north east,align=right]
-  at (rel axis cs:0.99,0.96) {@@N@@ images\\in @@AS@@\,s: @@AJ@@\,J};
+\draw[<->] (axis cs:@@A1@@,@@YARR@@) -- (axis cs:@@A2@@,@@YARR@@);
+\node[font=\scriptsize,anchor=south] at (axis cs:@@AMID@@,@@YARR@@)
+  {@@N@@ images in @@AS@@\,s: @@AJ@@\,J};
+\node[font=\tiny,anchor=south] at (axis cs:@@ASL1@@,@@YSL@@) {sleep};
+\node[font=\tiny,anchor=south] at (axis cs:@@ASL2@@,@@YSL@@) {sleep};
 \nextgroupplot
-\fill[yellow!35,on layer=axis background]
-  (axis cs:@@E1@@,@@YMIN@@) rectangle (axis cs:@@E2@@,@@YMAX@@);
 \addplot[thick,red!75!black] table[x=t,y=p] {tcad/data/trace_engine.dat};
-\node[font=\scriptsize,anchor=north east,align=right]
-  at (rel axis cs:0.99,0.96) {@@N@@ images\\in @@ES@@\,s: @@EJ@@\,J\\
-  \textbf{@@TX@@$\times$ less time, @@EX@@$\times$ less energy}};
+\draw[<->] (axis cs:@@E1@@,@@YARR@@) -- (axis cs:@@E2@@,@@YARR@@);
+\node[font=\scriptsize,anchor=west] at (axis cs:@@E2@@,@@YARR@@)
+  {@@N@@ images in @@ES@@\,s: @@EJ@@\,J};
+\node[font=\scriptsize,anchor=east] at (rel axis cs:0.99,0.45)
+  {\textbf{@@TX@@$\times$ less time, @@EX@@$\times$ less energy}};
+\node[font=\tiny,anchor=south] at (axis cs:@@ESL1@@,@@YSL@@) {sleep};
+\node[font=\tiny,anchor=south] at (axis cs:@@ESL2@@,@@YSL@@) {sleep};
 \end{groupplot}
 \node[font=\scriptsize,anchor=north] at ([yshift=-0.5mm]group c1r1.outer south)
   {(a) Cortex-A53 core};
@@ -2190,8 +2209,7 @@ FIG_TRACE = r"""\begin{figure}[t]
   {(b) Approx-LE engine};
 \end{tikzpicture}
 \caption{Power of the board's core rail while a Cortex-A53 core (a) and
-the engine of the policy at $\epsilon{=}10\%$ (b) blur the image @@N@@ times
-(shaded).}
+the engine of the policy at $\epsilon{=}10\%$ (b) blur the image @@N@@ times.}
 \label{fig:trace}
 \end{figure}
 """
@@ -2201,21 +2219,22 @@ TAB_FPGA_TAGS = {"library": "Lib", "evoapprox": "Evo", "floor": "Floor",
                  "rules": "Rules", "ga": "Ga", "opact": "Opact",
                  "nsga2": "Nsga", "nsga2r": "NsgaRules"}
 
-TAB_FPGA = r"""\begin{table*}[t]
-\caption{The blur as an FPGA engine with the multiplier of each design of
-Table~\ref{tab:budget} (ZCU104, Vivado 2024.2): $F_\mathrm{max}$ of the
-engine, its clock constraint tightened (bold: best of the row).}
+TAB_FPGA = r"""\begin{table}[t]
+\caption{$F_\mathrm{max}$ (MHz) of the blur engine with each design of
+Table~\ref{tab:budget} on the ZCU104 (bold: fastest per budget).}
 \label{tab:fpga}
-\centering\footnotesize
-\setlength{\tabcolsep}{5pt}
+\centering\scriptsize
+\setlength{\tabcolsep}{1.8pt}
 \begin{tabular}{@@COLS@@}
 \toprule
-$\epsilon$ (\%) & @@HEAD@@ \\
+ & \multicolumn{@@NB@@}{c}{$\epsilon$ (\%)}\\
+\cmidrule(l){2-@@NB1@@}
+ & @@HEAD@@ \\
 \midrule
 @@ROWS@@
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 """
 
 
