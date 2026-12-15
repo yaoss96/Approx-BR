@@ -10,8 +10,10 @@ Results: results/tcad/fpga/blur_ooc.json.
 
     python fpga/run_blur_ooc.py <work dir (ASCII)> <threads> <batch> [<batch>...]
     python fpga/run_blur_ooc.py merge
+    python fpga/run_blur_ooc.py slices <work dir>
 (batches 0..NB-1, balanced by estimated LUTs; each batch is written to
-blur_ooc_b<batch>.json and skipped when that file exists; merge joins them.
+blur_ooc_b<batch>.json and skipped when that file exists; merge joins them;
+slices adds the slices of each engine, counted on the routed batches.
 The board designs, build_sys.py --blur, take the engines of two batches.)
 """
 
@@ -111,6 +113,35 @@ def run_batch(root, threads, b, ids, O):
     return res
 
 
+def slices(root):
+    """Slices of every engine, counted on the routed batches
+    (ooc_slices.tcl), into the batch files; then merge."""
+    for b in range(NB):
+        out = OUT.replace(".json", f"_b{b}.json")
+        with open(out) as fh:
+            res = json.load(fh)
+        if all("slices" in r for r in res.values()):
+            continue
+        work = os.path.join(root, f"batch{b}")
+        shutil.copy(os.path.join(HERE, "ooc_slices.tcl"), work)
+        R.vivado(work, "ooc_slices.tcl", ["routed_r1.dcp", "slices_r1.txt"],
+                 "slices.log")
+        with open(os.path.join(work, "slices_r1.txt")) as fh:
+            for ln in fh:
+                i, clb, clbl, clbm, sites = ln.split()
+                # Vivado's count and the slice sites holding the engine
+                assert int(clb) == int(sites), (i, clb, sites)
+                res[i].update(slices=int(clb), slicel=int(clbl),
+                              slicem=int(clbm))
+        assert all("slices" in r for r in res.values()), f"batch {b}"
+        with open(out, "w") as fh:
+            json.dump(res, fh, indent=1)
+        for i, r in sorted(res.items()):
+            print(f"batch {b} {i} LUT={r['luts']:6d} slices={r['slices']:5d}",
+                  flush=True)
+    merge()
+
+
 def merge():
     """The batch files into blur_ooc.json, once all batches are done."""
     allres = {}
@@ -125,6 +156,8 @@ def merge():
 def main():
     if sys.argv[1] == "merge":
         return merge()
+    if sys.argv[1] == "slices":
+        return slices(os.path.abspath(sys.argv[2]))
     root = os.path.abspath(sys.argv[1])
     threads = int(sys.argv[2])
     B, O = batches()

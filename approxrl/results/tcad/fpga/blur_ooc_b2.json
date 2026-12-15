@@ -10,7 +10,10 @@
   "ffs": 2823,
   "brams": 1,
   "dsps": 0,
-  "carry8": 247
+  "carry8": 247,
+  "slices": 1418,
+  "slicel": 733,
+  "slicem": 685
  },
  "d15": {
   "batch": 2,
@@ -23,7 +26,10 @@
   "ffs": 2834,
   "brams": 1,
   "dsps": 0,
-  "carry8": 247
+  "carry8": 247,
+  "slices": 1737,
+  "slicel": 893,
+  "slicem": 844
  },
  "d27": {
   "batch": 2,
@@ -36,7 +42,10 @@
   "ffs": 1771,
   "brams": 1,
   "dsps": 0,
-  "carry8": 123
+  "carry8": 123,
+  "slices": 802,
+  "slicel": 446,
+  "slicem": 356
  },
  "d37": {
   "batch": 2,
@@ -49,7 +58,10 @@
   "ffs": 1877,
   "brams": 1,
   "dsps": 0,
-  "carry8": 163
+  "carry8": 163,
+  "slices": 645,
+  "slicel": 321,
+  "slicem": 324
  },
  "d48": {
   "batch": 2,
@@ -62,7 +74,10 @@
   "ffs": 2823,
   "brams": 1,
   "dsps": 0,
-  "carry8": 247
+  "carry8": 247,
+  "slices": 1531,
+  "slicel": 858,
+  "slicem": 673
  },
  "d50": {
   "batch": 2,
@@ -75,7 +90,10 @@
   "ffs": 2087,
   "brams": 1,
   "dsps": 0,
-  "carry8": 186
+  "carry8": 186,
+  "slices": 591,
+  "slicel": 351,
+  "slicem": 240
  },
  "d53": {
   "batch": 2,
@@ -88,7 +106,10 @@
   "ffs": 1402,
   "brams": 1,
   "dsps": 0,
-  "carry8": 111
+  "carry8": 111,
+  "slices": 375,
+  "slicel": 192,
+  "slicem": 183
  },
  "d55": {
   "batch": 2,
@@ -101,6 +122,9 @@
   "ffs": 2753,
   "brams": 1,
   "dsps": 0,
-  "carry8": 272
+  "carry8": 272,
+  "slices": 1138,
+  "slicel": 572,
+  "slicem": 566
  }
 }
