@@ -1,14 +1,15 @@
-# Approx-LE
+# Approx-BR
 
-**Learning to synthesize approximate multipliers under error constraints.**
+**Amortized design space exploration of approximate multipliers via
+budget-conditioned reinforcement learning.**
 
 Code, trained policies, generated designs and measurements of the manuscript
-"Approx-LE: Learning to Synthesize Approximate Multipliers Under Error
-Constraints". Given a mean relative error distance (MRED) budget and an
-area-delay or power-delay preference, one budget-conditioned policy builds the
-compressor tree of a 16x16 approximate multiplier, and every answer is
-verified on all 2^32 operand pairs. An earlier version of this code is at
-https://github.com/yaoss96/Approx-RL.
+"Approx-BR: Amortized Design Space Exploration of Approximate Multipliers
+via Budget-Conditioned Reinforcement Learning". Given a mean relative error
+distance (MRED) budget and an area-delay or power-delay preference, one
+budget-conditioned policy builds the compressor tree of a 16x16 approximate
+multiplier, and every answer is verified on all 2^32 operand pairs. An
+earlier version of this code is at https://github.com/yaoss96/Approx-RL.
 
 * a column-wise constrained MDP over exact cells, approximate 2:2, 3:2 and
   4:2 cells and partial-product truncation;

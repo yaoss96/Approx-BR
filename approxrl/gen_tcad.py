@@ -2033,7 +2033,7 @@ def fpga():
 
 # the outputs shown in Fig. (fig:blur): the loosest budget of the table,
 # where the differences are visible, for these families
-BLUR_FIG = (("rl", "Approx-LE"), ("rules", "Rules"), ("floor", "Floor"),
+BLUR_FIG = (("rl", "Approx-BR"), ("rules", "Rules"), ("floor", "Floor"),
             ("nsga2r", "Seeded NSGA-II"), ("evoapprox", "EvoApproxLib"),
             ("opact", "OPACT"), ("nsga2", "NSGA-II"))
 BLUR_CROP = (slice(70, 310), slice(156, 396))      # cup and spoon, 240 x 240
@@ -2218,7 +2218,7 @@ FIG_TRACE = r"""\begin{figure}[t]
 \node[font=\scriptsize,anchor=north] at ([yshift=-0.5mm]group c1r1.outer south)
   {(a) Cortex-A53 core};
 \node[font=\scriptsize,anchor=north] at ([yshift=-0.5mm]group c1r2.outer south)
-  {(b) Approx-LE engine};
+  {(b) Approx-BR engine};
 \end{tikzpicture}
 \caption{Power of the board's core rail while a Cortex-A53 core (a) and
 the engine of the policy at the 10\% budget (b) blur the image @@N@@ times.}
