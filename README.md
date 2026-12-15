@@ -73,7 +73,7 @@ python fpga/board_inputs.py <dir>           # test image, expected digests
 python fpga/sim_blur.py <work dir> <id>     # simulation against the AIG
 python fpga/run_blur_ooc.py <work dir> 4 0 1 2 3 4 5 6 7   # LUTs, Fmax
 python fpga/run_blur_ooc.py merge
-python fpga/run_blur_ooc.py slices <work dir>              # slices
+python fpga/run_blur_ooc.py slices <work dir>              # slices (not in the manuscript)
 python fpga/build_sys.py <work dir> 4 200 --blur <k>       # board designs 0..3
 PYNQ_URL=http://<board>:9090 PYNQ_PASSWORD=<password> \
     python fpga/run_blur_board.py <dir> 0 1 2 3            # run on the board

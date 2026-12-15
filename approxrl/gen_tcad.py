@@ -1850,17 +1850,17 @@ def applications(D):
 
 def fpga():
     """The blur of Section VI-F as an FPGA engine with the multiplier of each
-    design of Table V (fpga/): slices and Fmax of the whole engine
-    (run_blur_ooc.py), its power on the ZCU104 (board_power.py), its outputs
-    on the board checked against the simulation (board_blur.py), and the
-    figure of blur outputs."""
+    design of Table V (fpga/): Fmax of the whole engine (run_blur_ooc.py),
+    its power on the ZCU104 (board_power.py), its outputs on the board
+    checked against the simulation (board_blur.py), and the figure of blur
+    outputs."""
     R = os.path.join(TD.TC, "fpga")
     sel = TD._load(os.path.join(R, "designs.json"))
     bo = TD._load(os.path.join(R, "blur_ooc.json"))
     if not sel or not bo:
         return
     E = bo["designs"]
-    # the text says that the engines use no DSP slice
+    # the text says that the engines use no DSP block
     assert all(e["dsps"] == 0 for e in E.values()), "an engine uses DSPs"
     mac("FpgaBufgMHz", f(1e3 / bo["bufg_min_ns"], 0))
     board, clocks, nbits = {}, set(), 0
@@ -1877,9 +1877,6 @@ def fpga():
         pmeta.append(r)
         power.update(r["designs"])
 
-    def slicens(i):
-        return E[i]["slices"] * 1e3 / E[i]["fmax"]
-
     def watts(i, key="power_w"):
         """The mean over the passes (runs of N images) of an engine."""
         return float(np.mean([p[key] for p in power[i].values()]))
@@ -1892,8 +1889,7 @@ def fpga():
     cols = BUDGET_COLS
     grid = {(r["eps"], r["col"]): engine(r) for r in sel["rows"] if r["id"]}
     budgets = sorted({r["eps"] for r in sel["rows"]})
-    spec = [("Slices", lambda i: E[i]["slices"], min, 0),
-            ("$F_\\mathrm{max}$ (MHz)", lambda i: E[i]["fmax"], max, 0)]
+    spec = [("$F_\\mathrm{max}$ (MHz)", lambda i: E[i]["fmax"], max, 0)]
     if power:
         spec.append(("Power on the board (mW)", lambda i: 1e3 * watts(i),
                      min, 0))
@@ -1919,9 +1915,7 @@ def fpga():
               .replace("@@NIMG@@", str(pmeta[0]["images"]) if pmeta else ""))
     # the policy against the other families, budget by budget
     others = [c for c, _ in cols if c != "rl"]
-    comp = [("Slice", lambda i: E[i]["slices"], True),
-            ("Fmax", lambda i: E[i]["fmax"], False),
-            ("SliceNs", slicens, True)]
+    comp = [("Fmax", lambda i: E[i]["fmax"], False)]
     if power:
         comp.append(("Power", watts, True))
     for tag, val, lower in comp:
@@ -1942,15 +1936,18 @@ def fpga():
             mac(f"FpgaVs{TAB_FPGA_TAGS[c]}{tag}Gain", f(gain, 1))
             mac(f"FpgaVs{TAB_FPGA_TAGS[c]}{tag}Excess", f(-gain, 1))
     far = ("library", "evoapprox", "floor", "ga", "opact", "nsga2")
-    mac("FpgaVsFarMinSliceNs", min(
-        sum(slicens(grid[(e, "rl")]) < slicens(grid[(e, c)]) for e in budgets
-            if (e, "rl") in grid and (e, c) in grid) for c in far))
+    fmax = {k: E[i]["fmax"] for k, i in grid.items()}
+    mac("FpgaVsFarMinFmax", min(
+        sum(fmax[(e, "rl")] > fmax[(e, c)] for e in budgets
+            if (e, "rl") in fmax and (e, c) in fmax) for c in far))
+    # the text says that the policy's engine is as fast as the rules' on
+    # average
+    assert abs(np.mean([fmax[(e, "rl")] / fmax[(e, "rules")] - 1
+                        for e in budgets if (e, "rl") in fmax
+                        and (e, "rules") in fmax])) < 5e-4
     mac("FpgaNbudget", len(budgets))
     mac("FpgaNdesigns", len(set(grid.values())))
     mac("FpgaNimpl", len(E))
-    sl = [E[i]["slices"] for i in set(grid.values())]
-    mac("FpgaEngSliceLo", min(sl))
-    mac("FpgaEngSliceHi", max(sl))
     brams = {E[i]["brams"] for i in E}
     assert len(brams) == 1, "engines differ in block RAM"
     mac("FpgaEngBram", brams.pop())
@@ -1963,23 +1960,12 @@ def fpga():
     # exact references
     for r in sel["refs"]:
         tag = "Dadda" if "Dadda" in r["name"] else "Vivado"
-        mac(f"Fpga{tag}Slice", E[r["id"]]["slices"])
         mac(f"Fpga{tag}Fmax", f(E[r["id"]]["fmax"], 0))
     viv = next(r["id"] for r in sel["refs"] if "Vivado" in r["name"])
     mine = [grid[(e, "rl")] for e in budgets if (e, "rl") in grid]
-    less = [100 * (1 - E[i]["slices"] / E[viv]["slices"]) for i in mine]
     fast = [100 * (E[i]["fmax"] / E[viv]["fmax"] - 1) for i in mine]
-    mac("FpgaRlSliceLessVivadoLo", f(min(less), 0))
-    mac("FpgaRlSliceLessVivadoHi", f(max(less), 0))
     mac("FpgaRlFmaxOverVivadoLo", f(min(fast), 0))
     mac("FpgaRlFmaxOverVivadoHi", f(max(fast), 0))
-    # how the ASIC cost ranks the engines
-    from scipy.stats import spearmanr
-    asic = {grid[(r["eps"], r["col"])]: r["adp"] for r in sel["rows"]
-            if r["id"]}
-    ks = sorted(asic)
-    mac("FpgaSpearman", f(spearmanr([asic[k] for k in ks],
-                                    [slicens(k) for k in ks]).statistic, 2))
     if not board:
         return
     # the board: every engine reproduces the simulation (the text says so)
@@ -2031,10 +2017,6 @@ def fpga():
                      for e in budgets if (e, "rl") in grid and (e, c) in grid]
             assert abs(np.mean([a / b - 1 for a, b in pairs])) < 0.02, c
             assert c != "floor" or all(a > b for a, b in pairs)
-        ks = sorted(E)
-        mac("FpgaPowerSliceSpearman", f(spearmanr(
-            [E[k]["slices"] for k in ks], [watts(k) for k in ks]).statistic,
-            2))
     blur_figure(R, grid, board)
 
 
@@ -2096,9 +2078,9 @@ TAB_FPGA_TAGS = {"library": "Lib", "evoapprox": "Evo", "floor": "Floor",
 
 TAB_FPGA = r"""\begin{table*}[t]
 \caption{The blur as an FPGA engine with the multiplier of each design of
-Table~\ref{tab:budget} (ZCU104, Vivado 2024.2): slices and $F_\mathrm{max}$
-of the engine, its clock constraint tightened, and the mean power of the
-board's core rail while it blurs @@NIMG@@ images (bold: best of the row).}
+Table~\ref{tab:budget} (ZCU104, Vivado 2024.2): $F_\mathrm{max}$ of the
+engine, its clock constraint tightened, and the mean power of the board's core
+rail while it blurs @@NIMG@@ images (bold: best of the row).}
 \label{tab:fpga}
 \centering\footnotesize
 \setlength{\tabcolsep}{5pt}
