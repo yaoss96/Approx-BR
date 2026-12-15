@@ -2065,10 +2065,10 @@ the whole image.}
 """
 
 
-# the pass of board_trace.py that Fig. (fig:trace) shows (the other has a
-# stray blip of background activity in the engine's second sleep), and the
-# width of the bins of the trace
-TRACE_PASS = 1
+# the pass of board_trace.py that Fig. (fig:trace) shows (in the other, a
+# burst of background activity in the engine's first sleep looks like a run
+# of the engine), and the width of the bins of the trace
+TRACE_PASS = 0
 TRACE_BIN_S = 0.01
 
 
@@ -2161,7 +2161,7 @@ FIG_TRACE = r"""\begin{figure}[t]
 \centering
 \begin{tikzpicture}
 \begin{groupplot}[
-  group style={group size=1 by 2, vertical sep=15mm},
+  group style={group size=1 by 2, vertical sep=15mm}, set layers,
   width=\columnwidth, height=3.3cm, xmin=0, xmax=@@XMAX@@,
   ymin=@@YMIN@@, ymax=@@YMAX@@, xlabel={time (s)}, ylabel={power (W)},
   xlabel style={font=\scriptsize,yshift=1mm},
@@ -2171,24 +2171,26 @@ FIG_TRACE = r"""\begin{figure}[t]
                     /pgf/number format/precision=1},
 ]
 \nextgroupplot
-\fill[yellow!35] (axis cs:@@A1@@,@@YMIN@@) rectangle (axis cs:@@A2@@,@@YMAX@@);
+\fill[yellow!35,on layer=axis background]
+  (axis cs:@@A1@@,@@YMIN@@) rectangle (axis cs:@@A2@@,@@YMAX@@);
 \addplot[thick,blue!65!black] table[x=t,y=p] {tcad/data/trace_a53.dat};
-\node[font=\scriptsize,anchor=north east] at (rel axis cs:0.99,0.96)
-  {@@N@@ images in @@AS@@\,s: @@AJ@@\,J};
+\node[font=\scriptsize,anchor=north east,align=right]
+  at (rel axis cs:0.99,0.96) {@@N@@ images\\in @@AS@@\,s: @@AJ@@\,J};
 \nextgroupplot
-\fill[yellow!35] (axis cs:@@E1@@,@@YMIN@@) rectangle (axis cs:@@E2@@,@@YMAX@@);
+\fill[yellow!35,on layer=axis background]
+  (axis cs:@@E1@@,@@YMIN@@) rectangle (axis cs:@@E2@@,@@YMAX@@);
 \addplot[thick,red!75!black] table[x=t,y=p] {tcad/data/trace_engine.dat};
 \node[font=\scriptsize,anchor=north east,align=right]
-  at (rel axis cs:0.99,0.96) {@@N@@ images in @@ES@@\,s: @@EJ@@\,J\\
+  at (rel axis cs:0.99,0.96) {@@N@@ images\\in @@ES@@\,s: @@EJ@@\,J\\
   \textbf{@@TX@@$\times$ less time, @@EX@@$\times$ less energy}};
 \end{groupplot}
 \node[font=\scriptsize,anchor=north] at ([yshift=-0.5mm]group c1r1.outer south)
-  {(a) One A53 core};
+  {(a) Cortex-A53 core};
 \node[font=\scriptsize,anchor=north] at ([yshift=-0.5mm]group c1r2.outer south)
   {(b) Approx-LE engine};
 \end{tikzpicture}
-\caption{Power of the board's core rail while one A53 core (a) and the
-engine of the policy at $\epsilon{=}10\%$ (b) blur the image @@N@@ times
+\caption{Power of the board's core rail while a Cortex-A53 core (a) and
+the engine of the policy at $\epsilon{=}10\%$ (b) blur the image @@N@@ times
 (shaded).}
 \label{fig:trace}
 \end{figure}

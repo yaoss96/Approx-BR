@@ -32,7 +32,7 @@ from pynq import Clocks, Overlay, allocate
 
 DESIGN = TRACE_DESIGN               # noqa: F821 (set by run_blur_board.py)
 N = 100                             # images per run
-SLEEP_S = 2.0
+SLEEP_S = 1.0
 PASSES = 2
 SLOW_MHZ = 1.0
 KINDS = ("engine", "a53", "a53x4", "a53_plslow")
